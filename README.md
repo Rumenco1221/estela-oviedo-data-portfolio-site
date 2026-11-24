@@ -40,7 +40,7 @@ Un sitio de una página que lee `projects.json` y genera tarjetas filtrables por
 ## ⚙️ Instalación
 
 ```bash
-git clone https://github.com/estela-oviedo/estela-oviedo-data-portfolio-site.git
+git clone https://github.com/Rumenco1221/estela-oviedo-data-portfolio-site.git
 cd estela-oviedo-data-portfolio-site
 python -m http.server 8000      # abrir http://localhost:8000
 ```
@@ -74,7 +74,7 @@ projects.json ──► assets/app.js (fetch + render + filtros) ──► index
 
 ## 📬 Contacto
 
-**Estela Oviedo** — [LinkedIn](https://www.linkedin.com/in/estela-oviedo) · [GitHub](https://github.com/estela-oviedo)
+**Estela Oviedo** — [LinkedIn](https://www.linkedin.com/in/estela-oviedo) · [GitHub](https://github.com/Rumenco1221)
 
 ---
 <sub>Licencia MIT.</sub>

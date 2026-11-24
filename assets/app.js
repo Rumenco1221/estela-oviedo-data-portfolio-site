@@ -1,5 +1,5 @@
 // Portafolio dinámico: los proyectos viven en projects.json → agregar un proyecto = agregar un objeto.
-const GITHUB_USER = "estela-oviedo"; // ← cambiá por tu usuario de GitHub
+const GITHUB_USER = "Rumenco1221"; // ← cambiá por tu usuario de GitHub
 
 const grid = document.getElementById("grid");
 const filters = document.getElementById("filters");
