@@ -74,7 +74,7 @@ projects.json ──► assets/app.js (fetch + render + filtros) ──► index
 
 ## 📬 Contacto
 
-**Estela Oviedo** — [LinkedIn](https://www.linkedin.com/in/estela-oviedo) · [GitHub](https://github.com/Rumenco1221)
+**Estela Oviedo** — [LinkedIn](https://www.linkedin.com/in/estela-oviedo-cortez-796303228) · [GitHub](https://github.com/Rumenco1221)
 
 ---
 <sub>Licencia MIT.</sub>
