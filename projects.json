@@ -1,0 +1,47 @@
+[
+  {
+    "name": "AI Data Analyst Agent",
+    "repo": "ai-data-analyst-agent-text-to-sql",
+    "area": "IA",
+    "summary": "Preguntas en español → SQL seguro → respuesta de negocio. Guardrails, autocorrección, auditoría y evaluaciones en CI.",
+    "tech": ["Python", "Claude API", "SQLite", "GitHub Actions"],
+    "metric": "9/9 ataques bloqueados",
+    "date": "2026-11-23"
+  },
+  {
+    "name": "Retail KPI Semantic Model",
+    "repo": "powerbi-retail-kpi-semantic-model",
+    "area": "Power BI",
+    "summary": "Modelo estrella listo para Copilot: Power Query parametrizado, 24 medidas DAX, tema corporativo y valores de validación.",
+    "tech": ["Power BI", "DAX", "Power Query", "Python"],
+    "metric": "24 medidas DAX",
+    "date": "2026-11-23"
+  },
+  {
+    "name": "SQL Revenue Intelligence",
+    "repo": "sql-revenue-intelligence-cohorts-rfm",
+    "area": "SQL",
+    "summary": "Cohortes, RFM, LTV por canal, crecimiento MoM y Pareto con funciones de ventana. Consultas testeadas.",
+    "tech": ["SQL", "SQLite", "Python", "pytest"],
+    "metric": "5 análisis core",
+    "date": "2026-11-23"
+  },
+  {
+    "name": "Excel Report Autopilot",
+    "repo": "excel-report-autopilot-python",
+    "area": "Automatización",
+    "summary": "Consolida Excel/CSV de sucursales con encabezados distintos, valida calidad y genera el reporte ejecutivo y el email.",
+    "tech": ["Python", "pandas", "openpyxl", "Jinja2"],
+    "metric": "Horas → segundos",
+    "date": "2026-11-23"
+  },
+  {
+    "name": "Data Portfolio Site",
+    "repo": "estela-oviedo-data-portfolio-site",
+    "area": "Web",
+    "summary": "Este sitio: portafolio estático, accesible y sin dependencias, alimentado por un JSON y publicado con GitHub Pages.",
+    "tech": ["HTML", "CSS", "JavaScript", "GitHub Pages"],
+    "metric": "0 dependencias",
+    "date": "2026-11-23"
+  }
+]
