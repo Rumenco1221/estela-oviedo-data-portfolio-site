@@ -1,39 +1,86 @@
 [
   {
+    "name": "ElectroHogar · Dashboard de ventas",
+    "repo": "ElectroHogar-Dashboard-Ventas",
+    "area": "Power BI",
+    "summary": "22.000 transacciones de una cadena de electrodomésticos: limpieza de datos en Python y Power Query (duplicados, 3 formatos de fecha, metas mal cargadas), KPIs en DAX y pronóstico a 12 meses.",
+    "tech": ["Power BI", "DAX", "Power Query", "Python", "pandas"],
+    "metric": "350 duplicados detectados",
+    "date": "2026-11-23"
+  },
+  {
     "name": "AI Data Analyst Agent",
     "repo": "ai-data-analyst-agent-text-to-sql",
     "area": "IA",
-    "summary": "Preguntas en español → SQL seguro → respuesta de negocio. Guardrails, autocorrección, auditoría y evaluaciones en CI.",
-    "tech": ["Python", "Claude API", "SQLite", "GitHub Actions"],
+    "summary": "Preguntas en español → SQL seguro → respuesta de negocio. Capa semántica, abstención cuando faltan datos, guardrails, auditoría y evaluaciones en CI.",
+    "tech": ["Python", "SQL", "Claude API", "SQLite", "GitHub Actions"],
     "metric": "9/9 ataques bloqueados",
-    "date": "2026-11-23"
+    "date": "2026-11-24"
   },
   {
     "name": "Retail KPI Semantic Model",
     "repo": "powerbi-retail-kpi-semantic-model",
     "area": "Power BI",
-    "summary": "Modelo estrella listo para Copilot: Power Query parametrizado, 24 medidas DAX, tema corporativo y valores de validación.",
-    "tech": ["Power BI", "DAX", "Power Query", "Python"],
+    "summary": "Modelo estrella listo para Copilot: Power Query parametrizado, calendario dinámico, 24 medidas DAX y valores de validación calculados en Python.",
+    "tech": ["Power BI", "DAX", "Power Query", "Modelado de datos"],
     "metric": "24 medidas DAX",
-    "date": "2026-11-23"
+    "date": "2026-11-24"
   },
   {
     "name": "SQL Revenue Intelligence",
     "repo": "sql-revenue-intelligence-cohorts-rfm",
     "area": "SQL",
-    "summary": "Cohortes, RFM, LTV por canal, crecimiento MoM y Pareto con funciones de ventana. Consultas testeadas.",
-    "tech": ["SQL", "SQLite", "Python", "pytest"],
-    "metric": "5 análisis core",
-    "date": "2026-11-23"
+    "summary": "Retención por cohortes, segmentación RFM, LTV por canal, crecimiento mensual y Pareto con CTE y funciones de ventana. Consultas documentadas y testeadas.",
+    "tech": ["SQL", "Window functions", "SQLite", "Python", "pytest"],
+    "metric": "5 análisis de negocio",
+    "date": "2026-11-24"
   },
   {
     "name": "Excel Report Autopilot",
     "repo": "excel-report-autopilot-python",
     "area": "Automatización",
-    "summary": "Consolida Excel/CSV de sucursales con encabezados distintos, valida calidad y genera el reporte ejecutivo y el email.",
-    "tech": ["Python", "pandas", "openpyxl", "Jinja2"],
+    "summary": "Consolida Excel y CSV de sucursales con encabezados distintos, valida 5 reglas de calidad de datos y genera el reporte ejecutivo con formato y el resumen para email.",
+    "tech": ["Python", "pandas", "openpyxl", "Jinja2", "Excel"],
     "metric": "Horas → segundos",
-    "date": "2026-11-23"
+    "date": "2026-11-24"
+  },
+  {
+    "name": "SQL Ventas Analytics",
+    "repo": "sql-ventas-analytics",
+    "area": "SQL",
+    "summary": "15 consultas de negocio sobre una base de ventas: JOIN, CTE, subconsultas y funciones de ventana, con tests automatizados.",
+    "tech": ["SQL", "SQLite", "Python"],
+    "metric": "15 consultas",
+    "date": "2026-11-22"
+  },
+  {
+    "name": "API de Tareas",
+    "repo": "api-tareas-fastapi",
+    "area": "Backend",
+    "summary": "API REST en Python con registro e inicio de sesión (JWT), base de datos SQLite, CRUD de tareas y tests con pytest.",
+    "tech": ["Python", "FastAPI", "JWT", "SQLite", "pytest"],
+    "metric": "API REST con login",
+    "date": "2026-11-22"
+  },
+  {
+    "name": "Fuga Neón",
+    "repo": "fuga-neon",
+    "demo": "https://rumenco1221.github.io/fuga-neon/",
+    "area": "Web",
+    "summary": "Juego arcade en JavaScript puro y Canvas: ciudad generada con semilla, patrulleros con pathfinding (BFS) y 30 tests con integración continua.",
+    "tech": ["JavaScript", "Canvas", "Testing", "GitHub Actions"],
+    "metric": "30 tests automáticos",
+    "date": "2026-11-22"
+  },
+  {
+    "name": "Portfolio Neón",
+    "repo": "portfolio-neon",
+    "demo": "https://rumenco1221.github.io/portfolio-neon/",
+    "area": "Web",
+    "summary": "Mi portfolio de desarrollo web, hecho desde cero: proyectos filtrables, animaciones en canvas y diseño responsive.",
+    "tech": ["HTML", "CSS", "JavaScript"],
+    "metric": "0 frameworks",
+    "date": "2026-11-26"
   },
   {
     "name": "Data Portfolio Site",
@@ -42,6 +89,6 @@
     "summary": "Este sitio: portafolio estático, accesible y sin dependencias, alimentado por un JSON y publicado con GitHub Pages.",
     "tech": ["HTML", "CSS", "JavaScript", "GitHub Pages"],
     "metric": "0 dependencias",
-    "date": "2026-11-23"
+    "date": "2026-11-26"
   }
 ]
