@@ -10,13 +10,17 @@ const escapeHtml = (s) => String(s).replace(/[&<>"']/g, (c) =>
   ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
 function card(p) {
+  // Si el proyecto tiene una demo publicada, se muestra un segundo enlace
+  const demo = p.demo
+    ? `<a class="repo" href="${escapeHtml(p.demo)}" target="_blank" rel="noopener">Ver demo →</a>`
+    : "";
   return `<article class="card">
     <span class="area">${escapeHtml(p.area)}</span>
     <h3>${escapeHtml(p.name)}</h3>
     <p>${escapeHtml(p.summary)}</p>
     <div class="metric">${escapeHtml(p.metric)}</div>
     <div class="tags">${p.tech.map((t) => `<span>${escapeHtml(t)}</span>`).join("")}</div>
-    <a class="repo" href="https://github.com/${GITHUB_USER}/${encodeURIComponent(p.repo)}" target="_blank" rel="noopener">Ver código →</a>
+    <div class="links">${demo}<a class="repo" href="https://github.com/${GITHUB_USER}/${encodeURIComponent(p.repo)}" target="_blank" rel="noopener">Ver código →</a></div>
   </article>`;
 }
 
