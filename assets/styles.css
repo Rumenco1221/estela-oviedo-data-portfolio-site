@@ -63,3 +63,11 @@ h2 { font-size: 1.8rem; margin: 0 0 1.5rem; }
 .contact .cta { justify-content: center; }
 footer { text-align: center; color: var(--muted); font-size: .85rem; padding: 2rem; border-top: 1px solid var(--line); }
 @media (prefers-reduced-motion: reduce) { .card { transition: none; } }
+
+/* Enlaces de cada tarjeta (demo + código) y sección "Sobre mí" */
+.card .links { display: flex; gap: 1.2rem; flex-wrap: wrap; }
+.about { display: grid; grid-template-columns: 1.4fr 1fr; gap: 2rem; align-items: start; }
+.about p { color: var(--muted); margin: 0 0 1rem; }
+.about strong { color: var(--ink); }
+.about .stack { grid-template-columns: 1fr; }
+@media (max-width: 800px) { .about { grid-template-columns: 1fr; } .nav a { margin-left: .9rem; } }
