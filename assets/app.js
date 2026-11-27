@@ -14,13 +14,17 @@ function card(p) {
   const demo = p.demo
     ? `<a class="repo" href="${escapeHtml(p.demo)}" target="_blank" rel="noopener">Ver demo →</a>`
     : "";
+  // Repositorios privados: en lugar del enlace (daría 404) se muestra una nota
+  const codigo = p.private
+    ? `<span class="private">Código privado · disponible bajo solicitud</span>`
+    : `<a class="repo" href="https://github.com/${GITHUB_USER}/${encodeURIComponent(p.repo)}" target="_blank" rel="noopener">Ver código →</a>`;
   return `<article class="card">
     <span class="area">${escapeHtml(p.area)}</span>
     <h3>${escapeHtml(p.name)}</h3>
     <p>${escapeHtml(p.summary)}</p>
     <div class="metric">${escapeHtml(p.metric)}</div>
     <div class="tags">${p.tech.map((t) => `<span>${escapeHtml(t)}</span>`).join("")}</div>
-    <div class="links">${demo}<a class="repo" href="https://github.com/${GITHUB_USER}/${encodeURIComponent(p.repo)}" target="_blank" rel="noopener">Ver código →</a></div>
+    <div class="links">${demo}${codigo}</div>
   </article>`;
 }
 

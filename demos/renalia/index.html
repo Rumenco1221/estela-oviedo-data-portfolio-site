@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="RENALIA - Acompañamiento digital para pacientes renales">
+  <meta name="theme-color" content="#0b6e6e">
+  <title>RENALIA · Tu compañera renal</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- ===================== CABECERA ===================== -->
+  <header class="app-header">
+    <div class="brand">
+      <span class="brand-logo" aria-hidden="true">💧</span>
+      <span class="brand-name">RENALIA</span>
+    </div>
+    <button id="btn-text-size" class="icon-btn" aria-label="Cambiar tamaño de letra">A+</button>
+  </header>
+
+  <!-- Aviso legal permanente -->
+  <div class="disclaimer" role="note">
+    RENALIA es educativa. No diagnostica ni reemplaza a su nefrólogo.
+  </div>
+
+  <!-- ===================== CONTENIDO ===================== -->
+  <main id="app">
+
+    <!-- ===== VISTA: INICIO (Dashboard) ===== -->
+    <section id="view-inicio" class="view active" aria-labelledby="t-inicio">
+      <h1 id="t-inicio">Hola <span id="saludo-nombre">Estela</span></h1>
+      <p class="sub" id="fecha-hoy"></p>
+
+      <div id="alertas" class="alert-list" aria-live="polite"></div>
+
+      <div class="card-grid">
+        <article class="card stat" data-go="peso">
+          <h2>Peso actual</h2>
+          <p class="big" id="dash-peso">—</p>
+          <p class="hint" id="dash-peso-seco"></p>
+        </article>
+
+        <article class="card stat" data-go="liquidos">
+          <h2>Líquidos hoy</h2>
+          <p class="big" id="dash-liquidos">0 / 0 ml</p>
+          <div class="progress" aria-hidden="true"><div id="dash-liq-bar" class="progress-bar"></div></div>
+        </article>
+
+        <article class="card stat" data-go="dialisis">
+          <h2>Próxima diálisis</h2>
+          <p class="big" id="dash-dialisis">Sin agendar</p>
+        </article>
+
+        <article class="card stat" data-go="peso">
+          <h2>Presión arterial</h2>
+          <p class="big" id="dash-presion">—</p>
+        </article>
+
+        <article class="card stat" data-go="medicacion">
+          <h2>Medicación hoy</h2>
+          <p class="big" id="dash-meds">—</p>
+        </article>
+      </div>
+
+      <div class="quick-actions">
+        <button class="btn primary" data-go="peso">⚖️ Registrar peso</button>
+        <button class="btn primary" data-go="liquidos">💧 Registrar líquidos</button>
+        <button class="btn primary" data-go="sintomas">📝 Registrar síntomas</button>
+      </div>
+    </section>
+
+    <!-- ===== VISTA: LÍQUIDOS ===== -->
+    <section id="view-liquidos" class="view" aria-labelledby="t-liq">
+      <h1 id="t-liq">Control de líquidos</h1>
+
+      <div class="card">
+        <div class="ring-wrap">
+          <svg class="ring" viewBox="0 0 120 120" aria-hidden="true">
+            <circle class="ring-bg" cx="60" cy="60" r="52"></circle>
+            <circle id="ring-fg" class="ring-fg" cx="60" cy="60" r="52"></circle>
+          </svg>
+          <div class="ring-text">
+            <span id="liq-consumido" class="big">0</span>
+            <span>de <span id="liq-objetivo">0</span> ml</span>
+          </div>
+        </div>
+        <p class="center">Le quedan <strong id="liq-restante">0</strong> ml hoy</p>
+      </div>
+
+      <h2>Añadir bebida</h2>
+      <div class="fluid-buttons">
+        <button class="btn fluid" data-fluid="Agua" data-ml="200">🥛 Agua<br><small>200 ml</small></button>
+        <button class="btn fluid" data-fluid="Café" data-ml="150">☕ Café<br><small>150 ml</small></button>
+        <button class="btn fluid" data-fluid="Té" data-ml="150">🍵 Té<br><small>150 ml</small></button>
+        <button class="btn fluid" data-fluid="Sopa" data-ml="250">🍲 Sopa<br><small>250 ml</small></button>
+      </div>
+
+      <form id="form-liquido" class="card form">
+        <label for="liq-tipo">Otro líquido</label>
+        <select id="liq-tipo">
+          <option>Agua</option><option>Café</option><option>Té</option>
+          <option>Gaseosa</option><option>Sopa</option><option>Otros</option>
+        </select>
+        <label for="liq-ml">Cantidad (ml)</label>
+        <input id="liq-ml" type="number" min="10" max="2000" step="10" required>
+        <button class="btn primary" type="submit">Guardar</button>
+      </form>
+
+      <h2>Historial de hoy</h2>
+      <ul id="liq-historial" class="list"></ul>
+    </section>
+
+    <!-- ===== VISTA: PESO, PRESIÓN Y GLUCEMIA ===== -->
+    <section id="view-peso" class="view" aria-labelledby="t-peso">
+      <h1 id="t-peso">Peso y signos</h1>
+
+      <form id="form-peso" class="card form">
+        <label for="peso-valor">Peso (kg)</label>
+        <input id="peso-valor" type="number" min="20" max="250" step="0.1" required>
+        <label for="peso-tipo">Momento</label>
+        <select id="peso-tipo">
+          <option value="DAILY">Diario</option>
+          <option value="PRE_DIALYSIS">Antes de diálisis</option>
+          <option value="POST_DIALYSIS">Después de diálisis</option>
+        </select>
+        <button class="btn primary" type="submit">Guardar peso</button>
+      </form>
+
+      <div class="card">
+        <div class="chart-head">
+          <h2>Evolución del peso</h2>
+          <div class="seg" role="group" aria-label="Periodo">
+            <button class="seg-btn active" data-days="7">7 d</button>
+            <button class="seg-btn" data-days="30">30 d</button>
+            <button class="seg-btn" data-days="90">90 d</button>
+          </div>
+        </div>
+        <div id="chart-peso" class="chart"></div>
+      </div>
+
+      <form id="form-presion" class="card form">
+        <h2>Presión arterial</h2>
+        <div class="row">
+          <div><label for="pa-sis">Sistólica</label><input id="pa-sis" type="number" min="60" max="250" required></div>
+          <div><label for="pa-dia">Diastólica</label><input id="pa-dia" type="number" min="30" max="150" required></div>
+          <div><label for="pa-pulso">Pulso</label><input id="pa-pulso" type="number" min="30" max="200"></div>
+        </div>
+        <button class="btn primary" type="submit">Guardar presión</button>
+      </form>
+
+      <form id="form-glucemia" class="card form">
+        <h2>Glucemia</h2>
+        <label for="glu-valor">Glucosa (mg/dl)</label>
+        <input id="glu-valor" type="number" min="20" max="600" required>
+        <button class="btn primary" type="submit">Guardar glucemia</button>
+      </form>
+
+      <h2>Últimos registros</h2>
+      <ul id="signos-historial" class="list"></ul>
+    </section>
+
+    <!-- ===== VISTA: MEDICACIÓN ===== -->
+    <section id="view-medicacion" class="view" aria-labelledby="t-med">
+      <h1 id="t-med">Medicación</h1>
+      <p class="sub">Registre solo lo que su médico le indicó. RENALIA no modifica tratamientos.</p>
+      <ul id="med-lista" class="list meds"></ul>
+
+      <form id="form-med" class="card form">
+        <h2>Añadir medicamento</h2>
+        <label for="med-nombre">Nombre</label>
+        <input id="med-nombre" type="text" maxlength="80" required>
+        <label for="med-dosis">Dosis</label>
+        <input id="med-dosis" type="text" maxlength="40" placeholder="Ej: 1 comprimido">
+        <label for="med-hora">Hora</label>
+        <input id="med-hora" type="time" required>
+        <button class="btn primary" type="submit">Añadir</button>
+      </form>
+    </section>
+
+    <!-- ===== VISTA: DIÁLISIS ===== -->
+    <section id="view-dialisis" class="view" aria-labelledby="t-dia">
+      <h1 id="t-dia">Agenda de diálisis</h1>
+
+      <form id="form-dialisis" class="card form">
+        <label for="dia-fecha">Fecha y hora</label>
+        <input id="dia-fecha" type="datetime-local" required>
+        <label for="dia-tipo">Tipo</label>
+        <select id="dia-tipo">
+          <option value="HD">Hemodiálisis</option>
+          <option value="DP">Diálisis peritoneal</option>
+        </select>
+        <label for="dia-notas">Notas</label>
+        <input id="dia-notas" type="text" maxlength="120">
+        <button class="btn primary" type="submit">Agendar sesión</button>
+      </form>
+
+      <h2>Sesiones</h2>
+      <ul id="dia-lista" class="list"></ul>
+    </section>
+
+    <!-- ===== VISTA: SÍNTOMAS ===== -->
+    <section id="view-sintomas" class="view" aria-labelledby="t-sin">
+      <h1 id="t-sin">Registro de síntomas</h1>
+
+      <form id="form-sintoma" class="card form">
+        <label>¿Qué siente?</label>
+        <div id="sintoma-chips" class="chips" role="radiogroup"></div>
+        <label for="sin-int">Intensidad: <strong id="sin-int-val">5</strong> / 10</label>
+        <input id="sin-int" type="range" min="0" max="10" value="5">
+        <label for="sin-notas">Notas (opcional)</label>
+        <input id="sin-notas" type="text" maxlength="140">
+        <button class="btn primary" type="submit">Guardar síntoma</button>
+      </form>
+
+      <h2>Historial</h2>
+      <ul id="sin-historial" class="list"></ul>
+    </section>
+
+    <!-- ===== VISTA: NUTRICIÓN ===== -->
+    <section id="view-nutricion" class="view" aria-labelledby="t-nut">
+      <h1 id="t-nut">Guía nutricional</h1>
+      <label for="nut-buscar" class="sr-only">Buscar alimento</label>
+      <input id="nut-buscar" type="search" placeholder="🔍 Buscar alimento (ej: banana)">
+      <p class="legend">🟢 Bajo · 🟡 Medio · 🔴 Alto (por porción habitual)</p>
+      <div id="nut-resultados"></div>
+    </section>
+
+    <!-- ===== VISTA: LABORATORIO ===== -->
+    <section id="view-laboratorio" class="view" aria-labelledby="t-lab">
+      <h1 id="t-lab">Mis análisis</h1>
+      <form id="form-lab" class="card form">
+        <label for="lab-test">Análisis</label>
+        <select id="lab-test"></select>
+        <label for="lab-valor">Resultado</label>
+        <input id="lab-valor" type="number" step="0.01" required>
+        <label for="lab-fecha">Fecha</label>
+        <input id="lab-fecha" type="date" required>
+        <button class="btn primary" type="submit">Guardar</button>
+      </form>
+      <ul id="lab-lista" class="list"></ul>
+    </section>
+
+    <!-- ===== VISTA: ASISTENTE IA ===== -->
+    <section id="view-asistente" class="view" aria-labelledby="t-ia">
+      <h1 id="t-ia">Asistente RENALIA</h1>
+      <p class="sub">Respuestas educativas. Nunca diagnostica ni cambia su tratamiento.</p>
+      <div id="chat" class="chat" aria-live="polite"></div>
+      <div class="chips" id="chat-sugerencias"></div>
+      <form id="form-chat" class="chat-form">
+        <label for="chat-input" class="sr-only">Escriba su pregunta</label>
+        <input id="chat-input" type="text" placeholder="Escriba su pregunta…" autocomplete="off" required>
+        <button class="btn primary" type="submit">Enviar</button>
+      </form>
+    </section>
+
+    <!-- ===== VISTA: PANEL NEFRÓLOGO ===== -->
+    <section id="view-medico" class="view" aria-labelledby="t-medico">
+      <h1 id="t-medico">Panel del equipo médico</h1>
+      <p class="sub">Vista de demostración con pacientes ficticios.</p>
+      <div class="card-grid" id="medico-kpis"></div>
+      <div class="card table-wrap">
+        <table class="table">
+          <thead><tr><th>Paciente</th><th>Tratamiento</th><th>Adherencia</th><th>Ganancia interdiálisis</th><th>Alertas</th></tr></thead>
+          <tbody id="medico-tabla"></tbody>
+        </table>
+      </div>
+      <div class="quick-actions">
+        <button class="btn" id="btn-csv">⬇️ Exportar mis datos (CSV)</button>
+        <button class="btn" id="btn-informe">🖨️ Informe para mi médico</button>
+      </div>
+    </section>
+
+    <!-- ===== VISTA: PERFIL ===== -->
+    <section id="view-perfil" class="view" aria-labelledby="t-perfil">
+      <h1 id="t-perfil">Mi perfil</h1>
+      <form id="form-perfil" class="card form">
+        <label for="pf-nombre">Nombre</label>
+        <input id="pf-nombre" type="text" maxlength="60" required>
+        <label for="pf-trat">Tratamiento</label>
+        <select id="pf-trat">
+          <option value="HD">Hemodiálisis</option>
+          <option value="DP">Diálisis peritoneal</option>
+          <option value="ERC">ERC pre-diálisis</option>
+          <option value="TX">Lista de trasplante</option>
+        </select>
+        <label for="pf-seco">Peso seco indicado por su médico (kg)</label>
+        <input id="pf-seco" type="number" step="0.1" min="20" max="250">
+        <label for="pf-liq">Límite diario de líquidos indicado (ml)</label>
+        <input id="pf-liq" type="number" step="50" min="300" max="5000">
+        <button class="btn primary" type="submit">Guardar perfil</button>
+      </form>
+      <button class="btn danger" id="btn-reset">Borrar todos mis datos</button>
+    </section>
+
+    <!-- ===== VISTA: MÁS ===== -->
+    <section id="view-mas" class="view" aria-labelledby="t-mas">
+      <h1 id="t-mas">Más opciones</h1>
+      <div class="menu-grid">
+        <button class="btn tile" data-go="sintomas">📝<br>Síntomas</button>
+        <button class="btn tile" data-go="nutricion">🥗<br>Nutrición</button>
+        <button class="btn tile" data-go="laboratorio">🧪<br>Análisis</button>
+        <button class="btn tile" data-go="asistente">🤖<br>Asistente IA</button>
+        <button class="btn tile" data-go="medico">🩺<br>Panel médico</button>
+        <button class="btn tile" data-go="perfil">👤<br>Perfil</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== NAVEGACIÓN INFERIOR ===================== -->
+  <nav class="bottom-nav" aria-label="Navegación principal">
+    <button class="nav-btn active" data-go="inicio"><span>🏠</span>Inicio</button>
+    <button class="nav-btn" data-go="liquidos"><span>💧</span>Líquidos</button>
+    <button class="nav-btn" data-go="peso"><span>⚖️</span>Peso</button>
+    <button class="nav-btn" data-go="medicacion"><span>💊</span>Medicación</button>
+    <button class="nav-btn" data-go="dialisis"><span>📅</span>Diálisis</button>
+    <button class="nav-btn" data-go="mas"><span>☰</span>Más</button>
+  </nav>
+
+  <!-- Mensaje flotante de confirmación -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- ===================== SCRIPTS ===================== -->
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -71,3 +71,4 @@ footer { text-align: center; color: var(--muted); font-size: .85rem; padding: 2r
 .about strong { color: var(--ink); }
 .about .stack { grid-template-columns: 1fr; }
 @media (max-width: 800px) { .about { grid-template-columns: 1fr; } .nav a { margin-left: .9rem; } }
+.card .private { font-size: .85rem; color: var(--muted); }

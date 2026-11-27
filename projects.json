@@ -1,5 +1,16 @@
 [
   {
+    "name": "RENALIA · App para pacientes renales",
+    "repo": "renalia",
+    "demo": "https://rumenco1221.github.io/estela-oviedo-data-portfolio-site/demos/renalia/",
+    "private": true,
+    "area": "HealthTech",
+    "summary": "MVP de salud digital para pacientes en diálisis: control de líquidos, peso con gráfico, medicación, agenda, síntomas, guía nutricional y asistente educativo con guardrails (no diagnostica). Diseño accesible para adultos mayores y esquema PostgreSQL.",
+    "tech": ["HTML", "CSS", "JavaScript", "PostgreSQL", "Accesibilidad", "IA con guardrails"],
+    "metric": "10 módulos · 0 dependencias",
+    "date": "2026-11-26"
+  },
+  {
     "name": "ElectroHogar · Dashboard de ventas",
     "repo": "ElectroHogar-Dashboard-Ventas",
     "area": "Power BI",

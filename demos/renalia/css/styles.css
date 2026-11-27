@@ -1,0 +1,241 @@
+/* =========================================================
+   RENALIA · Hoja de estilos
+   Diseñada para adultos mayores: letra grande, alto contraste,
+   botones amplios (mínimo 48 px) y navegación inferior fija.
+   ========================================================= */
+
+/* ---------- 1. Variables de diseño (tokens) ---------- */
+:root {
+  --c-primary: #0b6e6e;      /* verde azulado: calma y salud */
+  --c-primary-dark: #084f4f;
+  --c-bg: #f4f7f7;
+  --c-card: #ffffff;
+  --c-text: #14232a;
+  --c-muted: #4a5a60;
+  --c-border: #d3dddd;
+  --c-ok: #1e7b34;
+  --c-warn: #a86400;
+  --c-bad: #b3261e;
+  --radius: 16px;
+  --shadow: 0 2px 8px rgba(0, 0, 0, .08);
+  --font-base: 18px;         /* se cambia con el botón A+ */
+}
+
+/* ---------- 2. Base ---------- */
+* { box-sizing: border-box; }
+
+html { font-size: var(--font-base); }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--c-bg);
+  color: var(--c-text);
+  line-height: 1.5;
+  padding-bottom: 96px;      /* espacio para la barra inferior */
+}
+
+h1 { font-size: 1.6rem; margin: .4rem 0 .2rem; }
+h2 { font-size: 1.1rem; margin: 1rem 0 .5rem; }
+.sub { color: var(--c-muted); margin-top: 0; }
+.center { text-align: center; }
+.hint { color: var(--c-muted); font-size: .85rem; margin: 0; }
+
+/* Texto solo para lectores de pantalla */
+.sr-only {
+  position: absolute; width: 1px; height: 1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+/* Foco visible para quien navega con teclado */
+:focus-visible { outline: 3px solid #f2b01e; outline-offset: 2px; }
+
+/* ---------- 3. Cabecera y aviso ---------- */
+.app-header {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: .6rem 1rem;
+  background: var(--c-primary); color: #fff;
+}
+.brand { display: flex; gap: .5rem; align-items: center; font-weight: 800; font-size: 1.2rem; letter-spacing: .05em; }
+.icon-btn {
+  min-width: 48px; min-height: 48px;
+  border: 2px solid #fff; border-radius: 12px;
+  background: transparent; color: #fff; font-size: 1rem; font-weight: 700; cursor: pointer;
+}
+.disclaimer {
+  background: #e7f2f2; color: var(--c-primary-dark);
+  font-size: .8rem; text-align: center; padding: .4rem 1rem;
+}
+
+/* ---------- 4. Vistas (pantallas) ---------- */
+main { max-width: 760px; margin: 0 auto; padding: 0 1rem; }
+.view { display: none; animation: aparecer .25s ease; }
+.view.active { display: block; }
+@keyframes aparecer { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; } }
+
+/* ---------- 5. Tarjetas ---------- */
+.card {
+  background: var(--c-card);
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+.card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: .8rem; }
+.card.stat { cursor: pointer; margin: 0; }
+.card.stat h2 { margin: 0; font-size: .95rem; color: var(--c-muted); font-weight: 600; }
+.big { font-size: 1.6rem; font-weight: 800; margin: .2rem 0; }
+
+/* ---------- 6. Botones ---------- */
+.btn {
+  min-height: 52px; padding: .6rem 1rem;
+  border: 2px solid var(--c-primary); border-radius: 14px;
+  background: #fff; color: var(--c-primary);
+  font-size: 1rem; font-weight: 700; cursor: pointer;
+}
+.btn:active { transform: scale(.98); }
+.btn.primary { background: var(--c-primary); color: #fff; }
+.btn.primary:hover { background: var(--c-primary-dark); }
+.btn.danger { border-color: var(--c-bad); color: var(--c-bad); width: 100%; }
+.btn.small { min-height: 44px; padding: .3rem .8rem; font-size: .9rem; }
+.quick-actions { display: grid; gap: .7rem; margin: 1.2rem 0; }
+
+/* ---------- 7. Formularios ---------- */
+.form label { display: block; font-weight: 600; margin: .7rem 0 .25rem; }
+input, select {
+  width: 100%; min-height: 52px; padding: .5rem .8rem;
+  font-size: 1rem; color: var(--c-text);
+  border: 2px solid var(--c-border); border-radius: 12px; background: #fff;
+}
+input:focus, select:focus { border-color: var(--c-primary); }
+input[type="range"] { padding: 0; border: none; accent-color: var(--c-primary); }
+.form .btn { width: 100%; margin-top: 1rem; }
+.row { display: grid; grid-template-columns: repeat(3, 1fr); gap: .6rem; }
+
+/* ---------- 8. Alertas ---------- */
+.alert-list { display: grid; gap: .5rem; margin: .8rem 0; }
+.alert {
+  border-left: 6px solid var(--c-warn);
+  background: #fff6e8; padding: .7rem .9rem; border-radius: 10px;
+}
+.alert.bad { border-color: var(--c-bad); background: #fdecea; }
+.alert.ok { border-color: var(--c-ok); background: #e9f6ec; }
+.alert small { display: block; color: var(--c-muted); }
+
+/* ---------- 9. Barra de progreso y anillo de líquidos ---------- */
+.progress { height: 12px; background: #e2eaea; border-radius: 99px; overflow: hidden; }
+.progress-bar { height: 100%; width: 0; background: var(--c-primary); transition: width .4s; }
+.progress-bar.over { background: var(--c-bad); }
+
+.ring-wrap { position: relative; width: 220px; margin: 0 auto; }
+.ring { width: 100%; transform: rotate(-90deg); }
+.ring-bg, .ring-fg { fill: none; stroke-width: 12; }
+.ring-bg { stroke: #e2eaea; }
+.ring-fg { stroke: var(--c-primary); stroke-linecap: round; transition: stroke-dashoffset .5s; }
+.ring-fg.over { stroke: var(--c-bad); }
+.ring-text {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+}
+.fluid-buttons { display: grid; grid-template-columns: repeat(2, 1fr); gap: .7rem; }
+.fluid { min-height: 84px; font-size: 1.1rem; }
+
+/* ---------- 10. Listas ---------- */
+.list { list-style: none; padding: 0; margin: 0 0 1rem; }
+.list li {
+  display: flex; justify-content: space-between; align-items: center; gap: .5rem;
+  background: #fff; border: 1px solid var(--c-border); border-radius: 12px;
+  padding: .7rem .9rem; margin-bottom: .5rem;
+}
+.list li.empty { justify-content: center; color: var(--c-muted); }
+.meds li.done { background: #e9f6ec; border-color: #b8dfc2; }
+
+/* ---------- 11. Chips (opciones táctiles) ---------- */
+.chips { display: flex; flex-wrap: wrap; gap: .5rem; margin: .4rem 0; }
+.chip {
+  min-height: 48px; padding: .4rem .9rem;
+  border: 2px solid var(--c-border); border-radius: 99px;
+  background: #fff; font-size: .95rem; cursor: pointer;
+}
+.chip.selected { background: var(--c-primary); color: #fff; border-color: var(--c-primary); }
+
+/* ---------- 12. Gráfico ---------- */
+.chart-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+.seg { display: flex; gap: .3rem; }
+.seg-btn { min-height: 44px; min-width: 56px; border: 2px solid var(--c-primary); background: #fff; color: var(--c-primary); border-radius: 10px; font-weight: 700; cursor: pointer; }
+.seg-btn.active { background: var(--c-primary); color: #fff; }
+.chart svg { width: 100%; height: auto; }
+.chart .line { fill: none; stroke: var(--c-primary); stroke-width: 3; }
+.chart .dot { fill: var(--c-primary); }
+.chart .dry { stroke: var(--c-warn); stroke-dasharray: 6 4; }
+.chart text { font-size: 18px; fill: var(--c-muted); }
+
+/* ---------- 13. Nutrición ---------- */
+.legend { color: var(--c-muted); font-size: .9rem; }
+.food { display: grid; gap: .3rem; }
+.food h3 { margin: 0; }
+.nutrients { display: grid; grid-template-columns: repeat(3, 1fr); gap: .4rem; font-size: .95rem; }
+
+/* ---------- 14. Chat IA ---------- */
+.chat {
+  display: flex; flex-direction: column; gap: .6rem;
+  min-height: 240px; max-height: 50vh; overflow-y: auto;
+  padding: .6rem; background: #fff; border: 1px solid var(--c-border); border-radius: var(--radius);
+}
+.msg { max-width: 85%; padding: .6rem .9rem; border-radius: 14px; white-space: pre-line; }
+.msg.user { align-self: flex-end; background: var(--c-primary); color: #fff; }
+.msg.ai { align-self: flex-start; background: #eef4f4; }
+.msg.ai .src { display: block; font-size: .75rem; color: var(--c-muted); margin-top: .4rem; }
+.chat-form { display: flex; gap: .5rem; margin-top: .6rem; }
+.chat-form .btn { flex-shrink: 0; }
+
+/* ---------- 15. Panel médico ---------- */
+.table-wrap { overflow-x: auto; }
+.table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+.table th, .table td { text-align: left; padding: .5rem; border-bottom: 1px solid var(--c-border); }
+.badge { padding: .1rem .5rem; border-radius: 99px; font-size: .8rem; font-weight: 700; }
+.badge.ok { background: #e9f6ec; color: var(--c-ok); }
+.badge.warn { background: #fff6e8; color: var(--c-warn); }
+.badge.bad { background: #fdecea; color: var(--c-bad); }
+
+/* ---------- 16. Menú "Más" ---------- */
+.menu-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: .8rem; }
+.tile { min-height: 110px; font-size: 1.05rem; }
+
+/* ---------- 17. Navegación inferior ---------- */
+.bottom-nav {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 20;
+  display: grid; grid-template-columns: repeat(6, 1fr);
+  background: #fff; border-top: 1px solid var(--c-border);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.nav-btn {
+  min-height: 68px; border: none; background: none;
+  font-size: .72rem; color: var(--c-muted); cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+}
+.nav-btn span { font-size: 1.4rem; }
+.nav-btn.active { color: var(--c-primary); font-weight: 800; box-shadow: inset 0 3px 0 var(--c-primary); }
+
+/* ---------- 18. Toast ---------- */
+.toast {
+  position: fixed; left: 50%; bottom: 90px; transform: translateX(-50%) translateY(20px);
+  background: var(--c-text); color: #fff; padding: .7rem 1.2rem; border-radius: 12px;
+  opacity: 0; pointer-events: none; transition: all .3s; z-index: 30;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* ---------- 19. Adaptación a pantallas grandes ---------- */
+@media (min-width: 700px) {
+  .quick-actions { grid-template-columns: repeat(3, 1fr); }
+  .fluid-buttons { grid-template-columns: repeat(4, 1fr); }
+  .menu-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* ---------- 20. Impresión (informe para el médico) ---------- */
+@media print {
+  .app-header, .bottom-nav, .disclaimer, .quick-actions, .toast { display: none !important; }
+  body { padding: 0; background: #fff; }
+}
