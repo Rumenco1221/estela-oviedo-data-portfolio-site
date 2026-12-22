@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.2.0] - 2026-12-22
+### Added
+- Proyecto Pupitos Petshop · Inicio 3D (three.js) con demo en vivo
+
 ## [1.1.0] - 2026-11-26
 ### Added
 - Proyecto RENALIA (HealthTech) con demo en vivo en `demos/renalia/`

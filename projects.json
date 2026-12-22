@@ -1,5 +1,15 @@
 [
   {
+    "name": "Pupitos Petshop · Inicio 3D",
+    "repo": "pupitos-petshop",
+    "demo": "https://rumenco1221.github.io/pupitos-petshop/inicio-3d/",
+    "area": "Web",
+    "summary": "Página de inicio en 3D para un petshop: partículas que forman una galaxia espiral, un planeta con anillo y el nombre del local, con viajes en remolino, resplandor (bloom) y diseño responsive.",
+    "tech": ["three.js", "WebGL", "GLSL", "JavaScript", "CSS"],
+    "metric": "70.000 partículas",
+    "date": "2026-12-22"
+  },
+  {
     "name": "RENALIA · App para pacientes renales",
     "repo": "renalia",
     "demo": "https://rumenco1221.github.io/estela-oviedo-data-portfolio-site/demos/renalia/",
