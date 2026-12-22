@@ -2,7 +2,7 @@
   {
     "name": "Pupitos Petshop · Inicio 3D",
     "repo": "pupitos-petshop",
-    "demo": "https://rumenco1221.github.io/pupitos-petshop/inicio-3d/",
+    "demo": "https://estela-oviedo-data.github.io/pupitos-petshop/inicio-3d/",
     "area": "Web",
     "summary": "Página de inicio en 3D para un petshop: partículas que forman una galaxia espiral, un planeta con anillo y el nombre del local, con viajes en remolino, resplandor (bloom) y diseño responsive.",
     "tech": ["three.js", "WebGL", "GLSL", "JavaScript", "CSS"],
@@ -12,7 +12,7 @@
   {
     "name": "RENALIA · App para pacientes renales",
     "repo": "renalia",
-    "demo": "https://rumenco1221.github.io/estela-oviedo-data-portfolio-site/demos/renalia/",
+    "demo": "https://estela-oviedo-data.github.io/estela-oviedo-data-portfolio-site/demos/renalia/",
     "private": true,
     "area": "HealthTech",
     "summary": "MVP de salud digital para pacientes en diálisis: control de líquidos, peso con gráfico, medicación, agenda, síntomas, guía nutricional y asistente educativo con guardrails (no diagnostica). Diseño accesible para adultos mayores y esquema PostgreSQL.",
@@ -86,7 +86,7 @@
   {
     "name": "Fuga Neón",
     "repo": "fuga-neon",
-    "demo": "https://rumenco1221.github.io/fuga-neon/",
+    "demo": "https://estela-oviedo-data.github.io/fuga-neon/",
     "area": "Web",
     "summary": "Juego arcade en JavaScript puro y Canvas: ciudad generada con semilla, patrulleros con pathfinding (BFS) y 30 tests con integración continua.",
     "tech": ["JavaScript", "Canvas", "Testing", "GitHub Actions"],
@@ -96,7 +96,7 @@
   {
     "name": "Portfolio Neón",
     "repo": "portfolio-neon",
-    "demo": "https://rumenco1221.github.io/portfolio-neon/",
+    "demo": "https://estela-oviedo-data.github.io/portfolio-neon/",
     "area": "Web",
     "summary": "Mi portfolio de desarrollo web, hecho desde cero: proyectos filtrables, animaciones en canvas y diseño responsive.",
     "tech": ["HTML", "CSS", "JavaScript"],
