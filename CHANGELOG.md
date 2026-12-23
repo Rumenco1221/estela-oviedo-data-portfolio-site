@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.4.0] - 2026-12-23
+### Added
+- Proyecto Nexus Digital (agencia ficticia en 3D) con demo en vivo en `demos/nexus-digital/`
+
 ## [1.3.0] - 2026-12-23
 ### Added
 - Proyecto Leona Café (web 3D para una cafetería) con demo en vivo en `demos/leona-cafe/`

@@ -11,6 +11,17 @@
     "date": "2026-12-23"
   },
   {
+    "name": "Nexus Digital · Agencia 3D",
+    "repo": "nexus-digital",
+    "demo": "https://estela-oviedo-data.github.io/estela-oviedo-data-portfolio-site/demos/nexus-digital/",
+    "private": true,
+    "area": "Web",
+    "summary": "Sitio de una agencia digital ficticia: esfera holográfica que responde al ratón, cinco objetos 3D que se giran arrastrando, galería curva de proyectos y menú adaptable a celulares.",
+    "tech": ["Three.js", "WebGL", "GLSL", "JavaScript", "Vite"],
+    "metric": "14.000 puntos interactivos",
+    "date": "2026-12-23"
+  },
+  {
     "name": "Pupitos Petshop · Inicio 3D",
     "repo": "pupitos-petshop",
     "demo": "https://estela-oviedo-data.github.io/pupitos-petshop/inicio-3d/",

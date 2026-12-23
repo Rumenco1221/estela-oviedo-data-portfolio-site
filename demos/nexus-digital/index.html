@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nexus Digital</title>
+<meta name="claude:search" content="Web 3D de Nexus Digital, una agencia de tecnología ficticia. Una esfera holográfica de partículas responde al ratón, cinco servicios tienen un objeto 3D que se gira arrastrando, y una galería curva muestra proyectos web. Diseño futurista oscuro en azul, violeta y cian. Landing page y portafolio hecho con Three.js y Vite.">
+<meta name="description" content="Nexus Digital: desarrollo web, inteligencia artificial, diseño UX/UI, automatización y visualización de datos. Proyecto de portafolio de Estela Oviedo Cortez.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Nexus Digital">
+<meta property="og:description" content="Web 3D interactiva de una agencia digital ficticia. Proyecto de Estela Oviedo Cortez.">
+<meta property="og:url" content="https://estela-oviedo-data.github.io/estela-oviedo-data-portfolio-site/demos/nexus-digital/">
+<meta property="og:image" content="https://estela-oviedo-data.github.io/estela-oviedo-data-portfolio-site/demos/nexus-digital/compartir.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#090D21">
+<link rel="icon" href="./icono.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Michroma&display=swap">
+  <script type="module" crossorigin src="./assets/index-y_SM1e-A.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-C_zRfAh5.css">
+</head>
+<body>
+<canvas id="escena" aria-hidden="true"></canvas>
+<a class="saltar" href="#servicios">Saltar al contenido</a>
+
+<header class="barra">
+  <a class="marca" href="#inicio">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 31V9l24 22V9" fill="none" stroke="currentColor" stroke-width="3.500" stroke-linejoin="round"/><circle cx="8" cy="31" r="4.500" fill="#5CE1ED"/><circle cx="8" cy="9" r="4.500" fill="#537BFF"/><circle cx="32" cy="31" r="4.500" fill="#8E5BFF"/><circle cx="32" cy="9" r="4.500" fill="#5CE1ED"/></svg>
+    Nexus Digital</a>
+  <button id="abrir-menu" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú"><i></i><i></i></button>
+  <nav id="menu" aria-label="Principal">
+    <a href="#servicios">Servicios</a><a href="#proyectos">Proyectos</a><a href="#contacto">Contacto</a>
+  </nav>
+</header>
+
+<main>
+  <section id="inicio" class="portada">
+    <div class="portada-texto">
+      <h1><span><b>Software que</b></span> <span><b>se ve, se mueve</b></span> <span><b>y responde</b></span></h1>
+      <p>Nexus Digital diseña y desarrolla webs, sistemas con inteligencia artificial y tableros de datos para empresas que quieren crecer.</p>
+      <div class="acciones"><a class="boton" href="#proyectos">Ver proyectos</a><a class="boton linea" href="#contacto">Contanos tu idea</a></div>
+      <button id="pausa" class="texto" type="button">Pausar animación</button>
+    </div>
+    <div id="hueco-esfera"></div>
+  </section>
+
+  <section id="servicios">
+    <div class="titulo"><h2>Cinco servicios, un mismo equipo</h2><p>Arrastrá cada objeto para girarlo.</p></div>
+    <article class="servicio">
+      <div class="hueco" data-objeto="web" tabindex="0" role="img" aria-label="Signos de código en tres dimensiones. Se gira con las flechas."></div>
+      <div><h3>Desarrollo web</h3><p>Sitios y aplicaciones rápidas, que funcionan igual de bien en el celular y en la computadora.</p>
+      <ul><li>Páginas institucionales y tiendas</li><li>Experiencias 3D con Three.js</li><li>Conexión con bases de datos y APIs</li></ul></div>
+    </article>
+    <article class="servicio">
+      <div class="hueco" data-objeto="ia" tabindex="0" role="img" aria-label="Red neuronal en tres dimensiones. Se gira con las flechas."></div>
+      <div><h3>Inteligencia artificial</h3><p>Asistentes y herramientas que leen, responden y ordenan información con reglas claras.</p>
+      <ul><li>Asistentes para atención al cliente</li><li>Preguntas en español sobre tus datos</li><li>Controles para evitar respuestas inventadas</li></ul></div>
+    </article>
+    <article class="servicio">
+      <div class="hueco" data-objeto="ux" tabindex="0" role="img" aria-label="Pantalla separada en capas en tres dimensiones. Se gira con las flechas."></div>
+      <div><h3>Diseño UX/UI</h3><p>Pantallas fáciles de entender, probadas con personas antes de escribir la primera línea de código.</p>
+      <ul><li>Prototipos navegables</li><li>Sistema de diseño con colores y componentes</li><li>Accesibilidad desde el inicio</li></ul></div>
+    </article>
+    <article class="servicio">
+      <div class="hueco" data-objeto="automatizacion" tabindex="0" role="img" aria-label="Tres engranajes en tres dimensiones. Se gira con las flechas."></div>
+      <div><h3>Automatización empresarial</h3><p>Las tareas que se repiten todos los días pasan a hacerse solas y sin errores de copiado.</p>
+      <ul><li>Reportes que se arman y se envían solos</li><li>Planillas unificadas y validadas</li><li>Sistemas que se hablan entre sí</li></ul></div>
+    </article>
+    <article class="servicio">
+      <div class="hueco" data-objeto="datos" tabindex="0" role="img" aria-label="Gráfico de barras en tres dimensiones. Se gira con las flechas."></div>
+      <div><h3>Visualización de datos</h3><p>Tableros que contestan preguntas del negocio de un vistazo, con números en los que se puede confiar.</p>
+      <ul><li>Dashboards en Power BI y en la web</li><li>Indicadores definidos con tu equipo</li><li>Limpieza y control de los datos</li></ul></div>
+    </article>
+  </section>
+
+  <section id="proyectos">
+    <div class="titulo"><h2>Proyectos en movimiento</h2><p>Trabajos reales de Estela Oviedo Cortez. Arrastrá las tarjetas para recorrerlos.</p></div>
+    <div id="pista" tabindex="0" role="group" aria-label="Galería 3D de proyectos. Se recorre con las flechas."></div>
+    <div class="ficha">
+      <button id="antes" class="flecha" type="button" aria-label="Proyecto anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg></button>
+      <div aria-live="polite"><h3 id="p-nombre"></h3><p id="p-texto"></p><p id="p-tec"></p>
+        <div class="acciones"><a class="boton" id="p-demo" target="_blank" rel="noopener">Abrir demo</a><a class="boton linea" id="p-codigo" target="_blank" rel="noopener">Ver código</a><span id="p-privado" hidden>Código privado</span></div></div>
+      <button id="despues" class="flecha" type="button" aria-label="Proyecto siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg></button>
+    </div>
+    <ul id="lista-proyectos"></ul>
+  </section>
+
+  <section id="contacto">
+    <div class="contacto-texto"><h2>Contanos qué querés construir</h2>
+      <p>Completá los datos y te armamos el mensaje listo para mandar por LinkedIn.</p>
+      <div class="redes"><a href="https://www.linkedin.com/in/estela-oviedo-cortez-796303228/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/estela-oviedo-data" target="_blank" rel="noopener">GitHub</a></div></div>
+    <form id="form">
+      <label for="f-nombre">Nombre</label><input id="f-nombre" name="nombre" autocomplete="name" required>
+      <label for="f-mail">Correo</label><input id="f-mail" name="correo" type="email" autocomplete="email" required>
+      <label for="f-servicio">Servicio</label>
+      <select id="f-servicio" name="servicio"><option>Desarrollo web</option><option>Inteligencia artificial</option><option>Diseño UX/UI</option><option>Automatización empresarial</option><option>Visualización de datos</option></select>
+      <label for="f-mensaje">Tu idea</label><textarea id="f-mensaje" name="mensaje" rows="4" required></textarea>
+      <button class="boton" type="submit">Preparar mensaje</button>
+      <div id="mensaje-listo" tabindex="-1" hidden><p>Tu mensaje está listo. Copialo y pegalo en LinkedIn:</p><pre id="mensaje-texto"></pre>
+        <div class="acciones"><button id="copiar" class="boton" type="button">Copiar mensaje</button><a class="boton linea" href="https://www.linkedin.com/in/estela-oviedo-cortez-796303228/" target="_blank" rel="noopener">Abrir LinkedIn</a></div></div>
+    </form>
+  </section>
+</main>
+
+<footer><p class="marca">Nexus Digital</p><p>Agencia ficticia. Proyecto de portafolio de Estela Oviedo Cortez, hecho con Three.js y Vite.</p></footer>
+</body>
+</html>
