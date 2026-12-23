@@ -21,7 +21,7 @@
   <script type="importmap">{"imports":{"three":"./assets/lib/three.module.min.js"}}</script>
   <link rel="modulepreload" href="assets/lib/three.module.min.js">
   <link rel="modulepreload" href="assets/lib/three.core.min.js">
-  <link rel="modulepreload" href="assets/hola.js?v=6">
+  <link rel="modulepreload" href="assets/hola.js?v=7">
   <link rel="modulepreload" href="assets/neon.js">
   <link rel="modulepreload" href="assets/telon.js">
   <link rel="modulepreload" href="assets/lib/postprocessing/EffectComposer.js">
@@ -155,7 +155,7 @@
   addEventListener("scroll", escena, { passive: true });
   addEventListener("hola-lista", escena);
   if (scrollY > 0 || location.hash) escena();
-  import("./assets/hola.js?v=6").catch(escena);
+  import("./assets/hola.js?v=7").catch(escena);
 </script>
 </body>
 </html>

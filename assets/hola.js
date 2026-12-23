@@ -266,7 +266,7 @@ function medir() {
   const vertical = innerWidth / innerHeight < 0.85;
   if (vertical !== girada) { girada = vertical; escribir(); macizas(vertical); }
   render.setPixelRatio(densidad); render.setSize(W, H, false); comp.setPixelRatio(densidad); comp.setSize(W, H);
-  brillo.setSize(W * densidad * 0.5, H * densidad * 0.5); fondo.medir(W, H, modo === 1 ? densidad : Math.min(0.5, densidad * 0.4));      // las letras líquidas sí van a tamaño real
+  const fino = W * densidad < 1000 ? 1 : 0.6; brillo.setSize(W * densidad * fino, H * densidad * fino); fondo.medir(W, H, modo === 1 ? densidad : Math.min(0.5, densidad * 0.4));      // las letras líquidas sí van a tamaño real
   camara.aspect = W / H; camara.updateProjectionMatrix();
   const tan = Math.tan((camara.fov * Math.PI) / 360); lejos = Math.max((ancho * 1.3) / (2 * tan * camara.aspect), (alto * 1.75) / (2 * tan));
   const medioAlto = lejos * tan;                              // media pantalla, en unidades del mundo
