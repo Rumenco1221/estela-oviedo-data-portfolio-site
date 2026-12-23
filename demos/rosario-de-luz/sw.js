@@ -1,8 +1,9 @@
 /* Guarda la app en el dispositivo para que abra sin internet.
-   Al cambiar cualquier archivo, subí el número de VERSION. */
-const VERSION = 'rosario-de-luz-2';
+   Al cambiar cualquier archivo, subí el número de VERSION
+   (y el de app.js?v= acá y en index.html, si cambió app.js). */
+const VERSION = 'rosario-de-luz-3';
 const A = './lib/three/addons/';
-const ARCHIVOS = ['./', './app.js', './manifest.webmanifest', './iconos/icono.svg', './iconos/icono-192.png',
+const ARCHIVOS = ['./', './app.js?v=3', './manifest.webmanifest', './iconos/icono.svg', './iconos/icono-192.png',
   './fuentes/marcellus-latin-400-normal.woff2', ...[400, 600, 700].map(p => `./fuentes/mulish-latin-${p}-normal.woff2`),
   './lib/three/three.module.min.js', './lib/three/three.core.min.js',
   ...['EffectComposer', 'RenderPass', 'UnrealBloomPass', 'OutputPass', 'Pass', 'ShaderPass', 'MaskPass'].map(n => `${A}postprocessing/${n}.js`),
