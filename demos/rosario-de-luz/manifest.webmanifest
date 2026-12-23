@@ -1,0 +1,27 @@
+{
+  "id": "./",
+  "name": "Rosario de Luz",
+  "short_name": "Rosario",
+  "description": "Un rosario 3D que se ilumina cuenta por cuenta, con los 20 misterios, las oraciones completas y rezo guiado.",
+  "lang": "es-AR",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0C1930",
+  "theme_color": "#0C1930",
+  "categories": ["lifestyle", "books"],
+  "icons": [
+    { "src": "iconos/icono-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "iconos/icono-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "iconos/icono-recortable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "screenshots": [
+    { "src": "iconos/captura-ancha.jpg", "sizes": "1280x760", "type": "image/jpeg", "form_factor": "wide", "label": "Portada con los cuatro grupos de misterios" },
+    { "src": "iconos/captura-celular.jpg", "sizes": "390x780", "type": "image/jpeg", "form_factor": "narrow", "label": "Portada en el celular" }
+  ],
+  "shortcuts": [
+    { "name": "Rezar el rosario", "url": "./?ir=rezar", "icons": [{ "src": "iconos/icono-192.png", "sizes": "192x192" }] },
+    { "name": "Solo meditaciones", "url": "./?ir=meditar", "icons": [{ "src": "iconos/icono-192.png", "sizes": "192x192" }] }
+  ]
+}

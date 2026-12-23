@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Rosario de Luz</title>
+<meta name="description" content="Un rosario 3D que se ilumina cuenta por cuenta, con los 20 misterios, las oraciones completas y rezo guiado.">
+<meta name="author" content="Estela Oviedo Cortez">
+<meta name="theme-color" content="#0C1930">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="iconos/icono.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="iconos/icono-180.png">
+<meta name="apple-mobile-web-app-title" content="Rosario de Luz">
+<meta property="og:title" content="Rosario de Luz">
+<meta property="og:description" content="Un rosario 3D que se ilumina cuenta por cuenta, con los 20 misterios, las oraciones completas y rezo guiado.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_AR">
+<meta property="og:url" content="https://estela-oviedo-data.github.io/estela-oviedo-data-portfolio-site/demos/rosario-de-luz/">
+<meta property="og:image" content="https://estela-oviedo-data.github.io/estela-oviedo-data-portfolio-site/demos/rosario-de-luz/compartir.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+@font-face{font-family:Marcellus;src:url(fuentes/marcellus-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Mulish;font-weight:400;src:url(fuentes/mulish-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Mulish;font-weight:600;src:url(fuentes/mulish-latin-600-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Mulish;font-weight:700;src:url(fuentes/mulish-latin-700-normal.woff2) format("woff2");font-display:swap}
+:root{color-scheme:dark;--mar:#0C1930;--hondo:#070f1f;--cielo:#9BDCFF;--lavanda:#E9B6FF;--oro:#F2CF86;--tinta:#F3F7FF;--suave:#B9C8E3;--luz:var(--oro)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(90% 70% at 35% 20%,#1d3a68,var(--mar) 60%,var(--hondo));color:var(--tinta);font:400 17px/1.6 Mulish,"Segoe UI",sans-serif;overflow:hidden}
+h1,h2,h3,p,ol{margin:0;padding:0}
+h1,h2,h3{font-family:Marcellus,"Palatino Linotype",Georgia,serif;font-weight:400;line-height:1.1;text-wrap:balance}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:44px}
+:focus-visible{outline:3px solid var(--cielo);outline-offset:3px;border-radius:8px}
+[hidden]{display:none!important}
+#cielo{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+#cielo:active{cursor:grabbing}
+.panel{background:linear-gradient(90deg,transparent,#0b172ee6 14%,#0a152bf2);position:fixed;z-index:2;display:flex;flex-direction:column;right:0;top:0;bottom:0;width:min(46vw,540px);padding:clamp(20px,4vh,44px) max(clamp(20px,3.4vw,52px),env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) clamp(34px,4vw,64px)}
+
+/* Portada */
+#inicio{gap:clamp(14px,2.6vh,26px);overflow:auto}
+#inicio>:first-child{margin-top:auto}#inicio>:last-child{margin-bottom:auto}
+h1{font-size:clamp(38px,5vw,62px);color:var(--oro)}
+.lema{font-size:clamp(18px,1.7vw,22px);color:var(--tinta);margin-top:8px}
+.familias{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.familias button{text-align:left;padding:12px 16px;border-radius:14px;background:#14284a;border:1.5px solid #2b4573;transition:background .3s,border-color .3s}
+.familias b{display:block;font:400 21px/1.2 Marcellus,Georgia,serif}
+.familias span{font-size:14px;color:var(--suave)}
+.familias button:hover{background:#1b3560}
+.familias [aria-pressed=true]{background:#213f70;border-color:var(--luz)}
+.familias [aria-pressed=true] b{color:var(--luz)}
+.principal{background:var(--luz);color:#0C1930;font-weight:700;border-radius:999px;padding:12px 28px;min-height:52px;transition:background .5s}
+.principal:hover{filter:brightness(1.08)}
+.fila{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.otro{border-radius:999px;padding:10px 22px;border:1.5px solid #4a679a;min-height:52px}
+.otro:hover{border-color:var(--tinta)}
+.nota{font-size:14px;line-height:1.5;color:var(--suave)}
+.nota a{color:var(--cielo)}
+
+/* Oraciones desplegables */
+dialog{color:var(--tinta);background:#10213f;border:1.5px solid var(--oro);border-radius:20px;width:min(640px,calc(100vw - 28px));max-height:min(86vh,760px);padding:0;overflow:hidden}
+dialog[open]{display:flex;flex-direction:column}
+dialog::backdrop{background:#050b18cc}
+dialog header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 14px 12px 24px}
+dialog h2{color:var(--oro);font-size:28px}
+dialog header button{padding:0 14px;color:var(--suave)}
+.lista{overflow:auto;padding:0 24px 22px;scrollbar-width:thin;scrollbar-color:#3a5688 transparent}
+details{border-top:1px solid #2b4573}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;min-height:54px;font:400 21px/1.2 Marcellus,Georgia,serif}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";width:10px;height:10px;margin-right:6px;border:solid var(--oro);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .25s}
+[open]>summary{color:var(--oro)}[open]>summary::after{transform:rotate(-135deg)}
+details>div{padding:0 0 20px}details p+p,details li+li{margin-top:.7em}details ol{padding-left:1.3em}
+.r{color:var(--cielo)}
+.musica{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;font-size:15px;color:var(--suave)}
+.musica a,.musica button{color:var(--cielo);text-decoration:underline;text-underline-offset:3px;padding:0;min-height:36px;display:inline-flex;align-items:center}
+#estampa{position:fixed;left:0;top:0;width:54vw;height:100%;object-fit:contain;padding:3vh}
+
+.letania{list-style:none;margin:.3em 0 1em;padding:0;columns:2 200px;column-gap:24px}.letania li{break-inside:avoid;margin:0!important;padding:3px 0}
+.texto b{color:var(--luz);font-weight:600}
+.elegir{display:grid;gap:8px;margin-top:14px}
+.elegir label{display:flex;align-items:center;gap:12px;min-height:48px;padding:6px 16px;border-radius:14px;background:#14284a;border:1.5px solid #2b4573;cursor:pointer}
+.elegir label:has(:checked){border-color:var(--luz);background:#213f70}
+.elegir input{width:20px;height:20px;accent-color:var(--oro);flex:none}
+
+/* Rezo */
+.barra{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.barra button{color:var(--suave);font-size:15px;padding:0 10px;margin-left:-10px;border-radius:8px}
+.barra button:hover{color:var(--tinta)}
+.barra div button{margin:0 0 0 2px}
+.misterios{display:flex;gap:8px;list-style:none;margin:6px 0 clamp(14px,3vh,30px)}
+.misterios li{flex:1}
+.misterios button{width:100%;font:400 18px/1 Marcellus,Georgia,serif;color:var(--suave);padding:0 0 9px;display:flex;align-items:end;justify-content:center;position:relative}
+.misterios button::after{content:"";position:absolute;inset:auto 0 0;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--luz) var(--p,0%),#2b4573 var(--p,0%))}
+.misterios [aria-current=step]{color:var(--luz)}
+.misterios button:hover{color:var(--tinta)}
+.donde{color:var(--suave);font-size:15px}
+#titulo{font-size:clamp(28px,3vw,40px);color:var(--luz);margin-top:4px;transition:color .5s}
+.cuenta{display:flex;gap:7px;margin-top:14px;height:12px}
+.cuenta i{width:12px;height:12px;border-radius:50%;background:#2b4573}
+.cuenta i.ya{background:var(--luz)}
+.cuenta i.hoy{background:var(--tinta);box-shadow:0 0 0 3px var(--luz)}
+.texto{flex:1;overflow:auto;margin-top:16px;padding-right:10px;font-size:clamp(17px,1.35vw,20px);line-height:1.62;scrollbar-width:thin;scrollbar-color:#3a5688 transparent}
+.texto{mask-image:linear-gradient(#000 calc(100% - 26px),transparent);padding-bottom:24px}
+.texto p+p{margin-top:.8em}
+.texto .r{color:var(--cielo)}
+.texto .cita{color:var(--suave);font-size:15px}
+.texto .guia{color:var(--lavanda)}
+.manos{padding-top:16px;flex-wrap:nowrap}
+.manos .principal{flex:1}
+#solo{white-space:nowrap}
+#solo[aria-pressed=true]{border-color:var(--luz);color:var(--luz);background:linear-gradient(90deg,#28467a var(--a,0%),transparent var(--a,0%))}
+.manos .otro:disabled{opacity:.35;cursor:default}
+.entra{animation:entra .6s ease-out}
+@keyframes entra{from{opacity:0;transform:translateY(8px)}}
+
+@media (max-width:820px){
+ .panel{left:0;width:auto;top:auto;height:57%;padding:14px max(18px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left));background:linear-gradient(transparent,#0b172e 34px)}
+ #estampa{width:100%;height:42%}
+ .barra button{font-size:14px;padding:0 5px;margin-left:-5px}
+ .manos .otro{padding:10px 14px}.manos .principal{padding:12px 10px;font-size:16px;white-space:nowrap}
+ #inicio{height:62%;gap:11px;padding-top:26px}#inicio .fila{flex-wrap:nowrap}#inicio .fila>*{flex:1;padding-inline:10px;font-size:16px}
+ h1{font-size:clamp(34px,9vw,46px)}.lema{margin-top:2px;font-size:17px}
+ .familias{gap:8px}.familias button{padding:8px 13px}.familias b{font-size:19px}
+ .misterios{margin-bottom:12px}
+ #titulo{font-size:27px}.cuenta{margin-top:9px}.texto{margin-top:10px;font-size:17px;line-height:1.52}.manos{padding-top:10px}
+}
+@media (max-height:640px) and (min-width:821px){.panel{padding-block:14px}.misterios{margin-bottom:10px}.familias button{padding-block:7px}.texto{margin-top:8px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="cielo" aria-hidden="true"></canvas>
+
+<img id="estampa" alt="Ilustración de la Virgen María con las manos juntas, manto azul y doce estrellas" hidden>
+<main>
+<section class="panel" id="inicio">
+  <header><h1>Rosario de Luz</h1><p class="lema">Cada cuenta, una oración</p></header>
+  <p id="hoy"></p>
+  <div class="familias" id="familias" role="group" aria-label="Elegí los misterios"></div>
+  <div class="fila"><button class="principal" id="rezar">Rezar el rosario</button><button class="otro" id="meditar">Solo meditaciones</button></div>
+  <button class="otro" id="seguir" hidden></button>
+  <div class="musica"><button id="instalar" hidden>Instalar la app</button><button id="leer">Leer las oraciones</button><button id="musica0" aria-pressed="false">Música suave: no</button><span>Athenas en <a href="https://www.youtube.com/@athenasmusica" target="_blank" rel="noopener">YouTube</a> o <a href="https://open.spotify.com/artist/71IIrUaZMShJKwuwIZVVwu" target="_blank" rel="noopener">Spotify</a></span></div>
+  <p class="nota">Orden de los misterios, días y citas bíblicas según <a href="https://www.vatican.va/special/rosary/documents/misteri_sp.html" target="_blank" rel="noopener">la página del Santo Rosario de la Santa Sede</a>. Las meditaciones son textos propios.</p>
+</section>
+
+<section class="panel" id="rezo" hidden aria-label="Rezo">
+  <div class="barra"><button id="volver">‹ Misterios</button><div><button id="leer2">Oraciones</button><button id="vista" aria-pressed="false">Ver entero</button><button id="musica1" aria-pressed="false">Música: no</button></div></div>
+  <ol class="misterios" id="misterios"></ol>
+  <div aria-live="polite" id="oracion" style="display:flex;flex-direction:column;flex:1;min-height:0">
+    <p class="donde" id="donde"></p>
+    <h2 id="titulo"></h2>
+    <div class="cuenta" id="cuenta" aria-hidden="true"></div>
+    <div class="texto" id="texto" tabindex="0"></div>
+  </div>
+  <div class="fila manos"><button class="otro" id="antes">Anterior</button><button class="otro" id="solo" aria-pressed="false" title="Avanza sin tocar nada, al ritmo de cada oración">Guiado</button><button class="principal" id="despues">Siguiente</button></div>
+</section>
+</main>
+<dialog id="ayuda" aria-labelledby="ayudaT"><header><h2 id="ayudaT">Instalar en el iPhone o iPad</h2><button id="cerrarAyuda">Cerrar</button></header><div class="lista"><ol style="padding-left:1.3em"><li>Abrí esta página en Safari.</li><li>Tocá el botón Compartir.</li><li>Elegí "Agregar a inicio".</li></ol></div></dialog>
+<dialog id="libro" aria-labelledby="libroT"><header><h2 id="libroT">Oraciones del Rosario</h2><button id="cerrar">Cerrar</button></header><div class="lista" id="lista"></div></dialog>
+
+<script>
+/* ————— Contenido y recorrido ————— */
+const FAMILIAS=[
+ {id:'gozosos',n:'Gozosos',dias:'Lunes y sábado',cuando:[1,6],luz:'#9BDCFF',base:'#5fb4ea',m:[
+  ['La Encarnación del Hijo de Dios','Lc 1, 26-27','Un ángel entra en una casa sencilla de Nazaret y todo el cielo espera una respuesta. María no entiende cada detalle, pero confía.','¿Qué me está pidiendo Dios hoy, en lo más cotidiano?'],
+  ['La Visitación de Nuestra Señora a su prima Santa Isabel','Lc 1, 39-42','María sale enseguida hacia la montaña para acompañar a Isabel. Lleva a Jesús consigo, y su sola llegada llena la casa de alegría.','¿A quién puedo visitar, llamar o ayudar esta semana?'],
+  ['El Nacimiento del Hijo de Dios en el portal de Belén','Lc 2, 1-7','No hubo lugar para ellos en la posada. En la noche, entre pañales y un pesebre, Dios se deja abrazar como cualquier recién nacido.','¿Qué lugar le hago a Jesús en mi casa?'],
+  ['La presentación de Jesús en el Templo','Lc 2, 21-24','María y José llevan al Niño al Templo con la ofrenda de los pobres. Presentan lo más querido que tienen, sin guardarse nada.','¿Qué me cuesta poner en manos de Dios?'],
+  ['El Niño Jesús perdido y hallado en el Templo','Lc 2, 41-47','Tres días de angustia, de volver sobre los pasos y preguntar. Lo encuentran entre los maestros, escuchando y haciendo preguntas.','Cuando siento que perdí a Dios, ¿dónde lo busco?']]},
+ {id:'luminosos',n:'Luminosos',dias:'Jueves',cuando:[4],luz:'#FFE9B8',base:'#9BDCFF',m:[
+  ['El Bautismo en el Jordán','Mt 3, 16-17','Jesús entra en el agua como uno más. Al salir se abre el cielo, y el Padre dice en voz alta cuánto ama a su Hijo.','¿Recuerdo que yo también soy hijo amado, hija amada?'],
+  ['Las bodas de Caná','Jn 2, 1-5','En medio de la fiesta, María nota que falta el vino antes que nadie. Se lo cuenta a Jesús y deja todo en sus manos.','¿Qué me falta hoy y todavía no le conté?'],
+  ['El anuncio del Reino de Dios','Mc 1, 15','Jesús recorre los pueblos con una noticia urgente y buena: Dios está cerca. Invita a cambiar el rumbo y a creer.','¿Qué paso concreto de conversión puedo dar?'],
+  ['La Transfiguración','Mt 17, 1-2','En lo alto del monte, el rostro de Jesús brilla como el sol. Es una luz para guardar en el corazón cuando llegue la noche.','¿Qué momentos de luz me sostienen en lo difícil?'],
+  ['La institución de la Eucaristía','Mt 26, 26','En la última cena, Jesús toma el pan, lo parte y se entrega entero. Se queda para siempre en un gesto simple, en una mesa compartida.','¿Cómo puedo hacer de mi vida un pan que se comparte?']]},
+ {id:'dolorosos',n:'Dolorosos',dias:'Martes y viernes',cuando:[2,5],luz:'#E9B6FF',base:'#a98be0',m:[
+  ['La oración en el Huerto','Mt 26, 36-39','De noche, entre los olivos, Jesús siente tristeza y miedo. No los esconde: los convierte en oración y confía en el Padre.','¿Puedo rezar también con lo que me angustia?'],
+  ['La flagelación de Jesús atado a la columna','Mt 27, 26','Jesús recibe en silencio una violencia que no merece. En él están todos los que hoy sufren injustamente.','¿Por quién que sufre quiero rezar esta decena?'],
+  ['La coronación de espinas','Mt 27, 27-29','Se burlan de él con una corona de espinas. El verdadero Rey responde sin odio, con una dignidad que nadie puede quitarle.','¿Cómo respondo cuando me hieren o me humillan?'],
+  ['Jesús con la Cruz a cuestas camino del Calvario','Mc 15, 21-22','El camino es largo y el peso, enorme. Simón de Cirene, que solo pasaba por ahí, termina llevando la cruz junto a él.','¿A quién puedo aliviarle un poco la carga?'],
+  ['La crucifixión y muerte de Jesús','Lc 23, 33-46','Desde la cruz, Jesús perdona, promete el paraíso y se entrega en las manos del Padre. El amor llega hasta el final.','¿A quién necesito perdonar?']]},
+ {id:'gloriosos',n:'Gloriosos',dias:'Miércoles y domingo',cuando:[3,0],luz:'#F2CF86',base:'#c9a2ee',m:[
+  ['La resurrección del Hijo de Dios','Lc 24, 1-6','Las mujeres llegan de madrugada y encuentran la piedra corrida. No hay que buscar entre los muertos al que vive.','¿Qué esperanza necesita volver a nacer en mí?'],
+  ['La Ascensión del Señor al cielo','Mc 16, 19','Jesús vuelve al Padre y no deja un vacío, sino una misión. El cielo queda abierto para quienes siguen caminando.','¿Cómo puedo ser su presencia donde vivo y trabajo?'],
+  ['La venida del Espíritu Santo','Hch 2, 1-4','Un viento fuerte, unas llamas, y el miedo se vuelve valentía. Los que estaban encerrados salen a hablar para todos.','¿Qué puerta cerrada quiero abrirle al Espíritu?'],
+  ['La Asunción de María al cielo','Lc 1, 48-49','La mujer humilde de Nazaret es llevada en cuerpo y alma a la gloria. En ella vemos el destino al que estamos llamados.','¿Vivo mirando también hacia lo que no termina?'],
+  ['La coronación de María como Reina y Señora de todo lo creado','Ap 12, 1','Vestida de sol y coronada de estrellas, María sigue siendo madre. Reina sirviendo, y cuida de cada uno de sus hijos.','¿Qué quiero dejar hoy en las manos de María?']]}];
+
+const GLORIA='<p>Gloria al Padre, y al Hijo, y al Espíritu Santo.</p><p class="r">Como era en el principio, ahora y siempre, por los siglos de los siglos. Amén.</p>';
+const TEXTO={
+ senal:'<p>En el nombre del Padre, y del Hijo, y del Espíritu Santo. Amén.</p><p>Dios mío, ven en mi auxilio.</p><p class="r">Señor, date prisa en socorrerme.</p>'+GLORIA,
+ credo:'<p>Creo en Dios, Padre todopoderoso, Creador del cielo y de la tierra.</p><p>Creo en Jesucristo, su único Hijo, nuestro Señor, que fue concebido por obra y gracia del Espíritu Santo, nació de Santa María Virgen, padeció bajo el poder de Poncio Pilato, fue crucificado, muerto y sepultado, descendió a los infiernos, al tercer día resucitó de entre los muertos, subió a los cielos y está sentado a la derecha de Dios, Padre todopoderoso. Desde allí ha de venir a juzgar a vivos y muertos.</p><p>Creo en el Espíritu Santo, la santa Iglesia católica, la comunión de los santos, el perdón de los pecados, la resurrección de la carne y la vida eterna. Amén.</p>',
+ pn:'<p>Padre nuestro, que estás en el cielo, santificado sea tu Nombre; venga a nosotros tu Reino; hágase tu voluntad en la tierra como en el cielo.</p><p class="r">Danos hoy nuestro pan de cada día; perdona nuestras ofensas, como también nosotros perdonamos a los que nos ofenden; no nos dejes caer en la tentación, y líbranos del mal. Amén.</p>',
+ am:'<p>Dios te salve, María, llena eres de gracia, el Señor es contigo; bendita tú eres entre todas las mujeres, y bendito es el fruto de tu vientre, Jesús.</p><p class="r">Santa María, Madre de Dios, ruega por nosotros, pecadores, ahora y en la hora de nuestra muerte. Amén.</p>',
+ fatima:'<p>Oh Jesús mío, perdona nuestras culpas, líbranos del fuego del infierno, lleva al cielo a todas las almas y socorre especialmente a las más necesitadas de tu misericordia. Amén.</p>',
+ salve:'<p>Dios te salve, Reina y Madre de misericordia, vida, dulzura y esperanza nuestra; Dios te salve. A ti llamamos los desterrados hijos de Eva; a ti suspiramos, gimiendo y llorando en este valle de lágrimas.</p><p>Ea, pues, Señora, abogada nuestra, vuelve a nosotros esos tus ojos misericordiosos; y después de este destierro, muéstranos a Jesús, fruto bendito de tu vientre. ¡Oh clementísima, oh piadosa, oh dulce Virgen María!</p><p>Ruega por nosotros, Santa Madre de Dios.</p><p class="r">Para que seamos dignos de alcanzar las promesas de nuestro Señor Jesucristo. Amén.</p>',
+ final:'<p class="guia">Oremos.</p><p>Oh Dios, cuyo Unigénito Hijo, con su vida, muerte y resurrección, nos alcanzó el premio de la vida eterna: concédenos, te rogamos, que, meditando los misterios del Santísimo Rosario de la Bienaventurada Virgen María, imitemos lo que contienen y alcancemos lo que prometen.</p><p class="r">Por Cristo, nuestro Señor. Amén.</p>',
+ amparo:'<p>Bajo tu amparo nos acogemos, Santa Madre de Dios; no desprecies las súplicas que te dirigimos en nuestras necesidades; antes bien, líbranos siempre de todo peligro, oh Virgen gloriosa y bendita. Amén.</p>',
+ memorare:'<p>Acuérdate, oh piadosísima Virgen María, que jamás se ha oído decir que ninguno de los que han acudido a tu protección, implorando tu asistencia y reclamando tu socorro, haya sido desamparado.</p><p>Animado con esta confianza, a ti también acudo, oh Madre, Virgen de las vírgenes, y aunque gimiendo bajo el peso de mis pecados, me atrevo a comparecer ante tu presencia soberana. No deseches mis súplicas, oh Madre del Verbo divino; antes bien, escúchalas y acógelas benignamente. Amén.</p>',
+ miguel:'<p>San Miguel Arcángel, defiéndenos en la batalla. Sé nuestro amparo contra la perversidad y las asechanzas del demonio.</p><p>Que Dios manifieste sobre él su poder, es nuestra humilde súplica. Y tú, Príncipe de la milicia celestial, con el poder que Dios te ha conferido, arroja al infierno a Satanás y a los demás espíritus malignos que vagan por el mundo para la perdición de las almas. Amén.</p>',
+ cierres:'<p>Si querés, sumá alguna de estas oraciones antes de despedirte.</p>',
+ fin:'<p>En el nombre del Padre, y del Hijo, y del Espíritu Santo. Amén.</p><p class="guia">Terminaste el rosario. Que esta luz te acompañe el resto del día.</p>'};
+
+/* Letanías lauretanas, con las tres invocaciones que sumó el papa Francisco en 2020 */
+const LETANIAS=[['','Señor, ten piedad.|Cristo, ten piedad.|Señor, ten piedad.|Cristo, óyenos.|Cristo, escúchanos.'],
+ ['Ten piedad de nosotros.','Dios, Padre celestial|Dios Hijo, Redentor del mundo|Dios Espíritu Santo|Santísima Trinidad, un solo Dios'],
+ ['Ruega por nosotros.','Santa María|Santa Madre de Dios|Santa Virgen de las vírgenes|Madre de Cristo|Madre de la Iglesia|Madre de la misericordia|Madre de la divina gracia|Madre de la esperanza|Madre purísima|Madre castísima|Madre siempre virgen|Madre inmaculada|Madre amable|Madre admirable|Madre del buen consejo|Madre del Creador|Madre del Salvador|Virgen prudentísima|Virgen digna de veneración|Virgen digna de alabanza|Virgen poderosa|Virgen clemente|Virgen fiel|Espejo de justicia|Trono de la sabiduría|Causa de nuestra alegría|Vaso espiritual|Vaso digno de honor|Vaso insigne de devoción|Rosa mística|Torre de David|Torre de marfil|Casa de oro|Arca de la alianza|Puerta del cielo|Estrella de la mañana|Salud de los enfermos|Refugio de los pecadores|Consuelo de los migrantes|Consoladora de los afligidos|Auxilio de los cristianos|Reina de los ángeles|Reina de los patriarcas|Reina de los profetas|Reina de los apóstoles|Reina de los mártires|Reina de los confesores|Reina de las vírgenes|Reina de todos los santos|Reina concebida sin pecado original|Reina asunta al cielo|Reina del santísimo Rosario|Reina de la familia|Reina de la paz'],
+ ['Perdónanos, Señor.','Cordero de Dios, que quitas el pecado del mundo'],['Escúchanos, Señor.','Cordero de Dios, que quitas el pecado del mundo'],['Ten misericordia de nosotros.','Cordero de Dios, que quitas el pecado del mundo']];
+TEXTO.letanias=LETANIAS.map(([v,l])=>(v?`<p class="r">Se responde: ${v}</p>`:'')+`<ul class="letania">${l.split('|').map(x=>`<li>${x}</li>`).join('')}</ul>`).join('');
+const HIJA=['Hija de Dios Padre','Madre de Dios Hijo','Esposa de Dios Espíritu Santo'];
+const OPCIONES={letanias:'Letanías lauretanas',amparo:'Bajo tu amparo',memorare:'Acuérdate (Memorare)',miguel:'San Miguel Arcángel'};
+
+/* Piezas: 0 cruz · 1 cuenta grande · 2-4 pequeñas · 5 grande · 6 medalla · 7 en adelante, el lazo.
+   Cada paso del rezo apunta a la pieza que se sostiene en ese momento. */
+const PASOS=[{t:'senal',i:0},{t:'credo',i:0},{t:'pn',i:1},...[2,3,4].map((i,k)=>({t:'am',i,k,de:3})),{t:'gloria',i:4}];
+{let i=7;for(let d=0;d<5;d++){const g=d?i++:5;PASOS.push({t:'mist',i:g,d},{t:'pn',i:g,d});for(let k=0;k<10;k++)PASOS.push({t:'am',i:i++,k,de:10,d});PASOS.push({t:'gloria',i:i-1,d})}}
+/* Cierre: se vuelve a bajar por el colgante. Las oraciones con "op" solo aparecen si se eligen. */
+const CIERRE=PASOS.length;
+PASOS.push({t:'pn',i:5,x:1},...[4,3,2].map((i,k)=>({t:'am',i,k,de:3,x:1})),{t:'gloria',i:1,x:1},{t:'salve',i:6},{t:'final',i:6},{t:'cierres',i:6},...Object.keys(OPCIONES).map(t=>({t,i:6,op:1})),{t:'fin',i:0});
+const TITULOS={senal:'Señal de la Cruz',credo:'Credo',pn:'Padre Nuestro',am:'Ave María',gloria:'Gloria',salve:'Salve',final:'Oración final del Rosario',cierres:'Otras oraciones para terminar',...OPCIONES,fin:'Señal de la Cruz'};
+const LIBRO=[['Señal de la Cruz','<p>En el nombre del Padre, y del Hijo, y del Espíritu Santo. Amén.</p>'],['Credo de los Apóstoles',TEXTO.credo],['Padre Nuestro',TEXTO.pn],['Ave María',TEXTO.am],['Gloria',GLORIA],['Oración de Fátima',TEXTO.fatima],['Salve',TEXTO.salve],['Oración final del Rosario',TEXTO.final],['Letanías lauretanas',TEXTO.letanias],['Bajo tu amparo',TEXTO.amparo],['Acuérdate (Memorare)',TEXTO.memorare],['San Miguel Arcángel',TEXTO.miguel],
+ ['Cómo se reza','<ol><li>En la cruz: la señal de la Cruz y el Credo.</li><li>En las cinco primeras cuentas: un Padre Nuestro, tres Ave Marías y un Gloria.</li><li>En cada misterio: se anuncia, se hace una pausa para meditar y se rezan un Padre Nuestro, diez Ave Marías, un Gloria y la oración de Fátima.</li><li>Después del quinto misterio, por las intenciones del Papa y de la Iglesia: un Padre Nuestro, tres Ave Marías y un Gloria.</li><li>Para terminar: la Salve, la oración final y la señal de la Cruz. Antes de despedirte podés sumar las letanías, Bajo tu amparo, el Acuérdate o la oración a San Miguel.</li></ol>']];
+const VIRTUD=['Para que aumente nuestra fe','Para que aumente nuestra esperanza','Para que aumente nuestra caridad'];
+const ORD=['Primer','Segundo','Tercer','Cuarto','Quinto'],ROM=['I','II','III','IV','V'];
+
+const $=s=>document.getElementById(s), hoyDia=new Date().getDay();
+const E={fam:FAMILIAS.findIndex(f=>f.cuando.includes(hoyDia)),paso:-1,solo:false,entero:false,musica:false,guiado:false,extra:[]};
+try{const x=JSON.parse(localStorage.rosarioCierre);if(Array.isArray(x))E.extra=x.filter(t=>OPCIONES[t])}catch{}
+
+const mudar=[];                                    // la escena 3D se anota acá para enterarse de cada cambio
+const guardar=()=>{try{E.paso>0&&E.paso<PASOS.length-1?localStorage.rosario=JSON.stringify([E.fam,E.paso,E.solo]):localStorage.removeItem('rosario')}catch{}};
+
+$('hoy').textContent=`Hoy, ${['domingo','lunes','martes','miércoles','jueves','viernes','sábado'][hoyDia]}, se rezan los misterios ${FAMILIAS[E.fam].id}.`;
+$('familias').innerHTML=FAMILIAS.map((f,i)=>`<button data-f="${i}"><b>${f.n}</b><span>${f.dias}</span></button>`).join('');
+$('misterios').innerHTML=ROM.map((r,d)=>`<li><button data-d="${d}">${r}</button></li>`).join('')+'<li><button data-d="5">Fin</button></li>';
+
+function pintar(){
+ const f=FAMILIAS[E.fam],p=PASOS[E.paso];
+ document.documentElement.style.setProperty('--luz',f.luz);
+ $('inicio').hidden=!!p;$('rezo').hidden=!p;
+ document.querySelectorAll('[data-f]').forEach((b,i)=>b.setAttribute('aria-pressed',i===E.fam));
+ if(p){
+  const m=p.d>=0?f.m[p.d]:null;
+  document.querySelectorAll('[data-d]').forEach((b,d)=>{
+   const a=7+d*13,n=d<5?13:PASOS.length-CIERRE,h=E.solo&&d<5?(E.paso>=a?100:0):Math.max(0,Math.min(100,(E.paso-a+1)/n*100)),aca=d<5?p.d===d:E.paso>=CIERRE,nom=d<5?`${ORD[d]} misterio: ${f.m[d][0]}`:'Oraciones para terminar';
+   b.style.setProperty('--p',h+'%');aca?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current');
+   b.setAttribute('aria-label',nom);b.title=nom});
+  $('donde').textContent=p.t==='mist'?`${ORD[p.d]} misterio ${f.id.slice(0,-1)}`:m?m[0]:p.x?'Por las intenciones del Papa y de la Iglesia':E.paso>=CIERRE?'Para terminar':'Para comenzar';
+  $('titulo').textContent=p.t==='mist'?m[0]:TITULOS[p.t];
+  $('cuenta').hidden=p.t!=='am';
+  $('cuenta').innerHTML=p.t==='am'?Array.from({length:p.de},(_,k)=>`<i class="${k<p.k?'ya':k===p.k?'hoy':''}"></i>`).join(''):'';
+  $('texto').innerHTML=p.t==='mist'?`<p>${m[2]}</p><p class="guia">${m[3]}</p><p class="cita">Para leer: ${m[1]}</p>`
+   :p.t==='gloria'?GLORIA+(m?TEXTO.fatima:''):(p.de===3&&!p.x?`<p class="guia">${VIRTUD[p.k]}.</p>`:'')+(p.x&&p.t==='am'?TEXTO.am.replace('María,',`María, <b>${HIJA[p.k]}</b>,`):TEXTO[p.t]);
+  if(p.t==='cierres')$('texto').innerHTML+=`<div class="elegir">${Object.entries(OPCIONES).map(([t,n])=>`<label><input type="checkbox" id="op-${t}" value="${t}" ${E.extra.includes(t)?'checked':''}>${n}</label>`).join('')}</div>`;
+  $('texto').scrollTop=0;
+  if(p.t==='am')$('titulo').innerHTML+=` <span class="donde">${p.k+1} de ${p.de}</span>`;
+  $('antes').disabled=vecino(-1)<0;
+  $('despues').textContent=p.t==='fin'?'Volver al inicio':E.solo?(p.d<4?'Siguiente misterio':p.d===4?'Ir a la Salve':'Siguiente'):p.t==='mist'?'Rezar esta decena':'Siguiente';
+  if(p.t!==pintar.t||p.d!==pintar.d){const o=$('oracion');o.classList.remove('entra');void o.offsetWidth;o.classList.add('entra')}
+  pintar.t=p.t;pintar.d=p.d;
+ }
+ mudar.forEach(fn=>fn());
+}
+function vecino(s){let k=E.paso+s;const salta=q=>q&&(q.op&&!E.extra.includes(q.t)||E.solo&&(q.x||E.paso<=CIERRE+5&&k<CIERRE&&q.t!=='mist'));while(salta(PASOS[k]))k+=s;return k>=PASOS.length?-1:k}
+function ir(k){E.paso=k;E.entero=false;$('vista').setAttribute('aria-pressed',false);$('vista').textContent='Ver entero';guardar();pintar();campana();medirEspera()}
+function avanzar(s){const k=vecino(s);if(s>0&&k<0)return inicio();if(k>=0)ir(k)}
+function inicio(){guiado(false);E.paso=-1;E.entero=false;verSeguir();pintar()}
+function verSeguir(){let g;try{g=JSON.parse(localStorage.rosario)}catch{}
+ const v=Array.isArray(g)&&FAMILIAS[g[0]]&&PASOS[g[1]];$('seguir').hidden=!v;if(!v)return;
+ $('seguir').textContent=`Seguir donde quedaste: ${FAMILIAS[g[0]].n.toLowerCase()}, ${PASOS[g[1]].d>=0?ORD[PASOS[g[1]].d].toLowerCase()+' misterio':g[1]>=CIERRE?'cierre':'comienzo'}`;
+ $('seguir').onclick=()=>{E.fam=g[0];E.solo=!!g[2];ir(g[1])}}
+
+/* ————— Música: acordes lentos y campanas, compuestos y tocados acá mismo por el navegador ————— */
+let A=null;
+function armarAudio(){const c=new AudioContext(),sal=c.createGain(),eco=c.createConvolver(),filtro=c.createBiquadFilter(),n=c.sampleRate*4,b=c.createBuffer(2,n,c.sampleRate);
+ for(let k=0;k<2;k++){const d=b.getChannelData(k);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n)**3}
+ eco.buffer=b;filtro.type='lowpass';filtro.frequency.value=1500;const seco=c.createGain(),hum=c.createGain();seco.gain.value=.55;hum.gain.value=.5;
+ filtro.connect(seco).connect(sal);filtro.connect(eco).connect(hum).connect(sal);sal.gain.value=0;sal.connect(c.destination);return{c,sal,filtro,eco,prox:0,k:0}}
+function nota(f,t,dur,v,tipo='sine',sube=2.5){const o=A.c.createOscillator(),g=A.c.createGain();o.type=tipo;o.frequency.value=f;o.detune.value=(Math.random()-.5)*8;
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+sube);g.gain.setTargetAtTime(0,t+dur*.6,dur*.16);o.connect(g).connect(sube<.1?A.eco:A.filtro);if(sube<.1)g.connect(A.sal);o.start(t);o.stop(t+dur*1.7)}
+const hz=m=>440*2**((m-69)/12);
+const ACORDES=[[38,57,62,66,69],[43,55,62,67,71],[47,54,62,66,69],[45,57,61,64,69],[43,59,62,67,74],[42,57,62,66,69],[40,55,59,64,67],[45,57,62,64,69]],CAMPANAS=[74,76,78,81,83,86];
+setInterval(()=>{if(!A||!E.musica)return;while(A.prox<A.c.currentTime+2){const t=Math.max(A.prox,A.c.currentTime+.05),a=ACORDES[A.k%8];
+  a.forEach((m,i)=>{nota(hz(m),t+i*.12,9,i?.045:.09,i?'triangle':'sine');if(i>2)nota(hz(m)*1.003,t,9,.02,'sawtooth',3.5)});
+  for(let i=0;i<3;i++)if(Math.random()<.6)nota(hz(CAMPANAS[Math.random()*6|0]),t+1+i*2.3+Math.random(),2.4,.022,'sine',.01);A.k++;A.prox=t+8}},400);
+function musica(si){E.musica=si;if(si){A??=armarAudio();A.c.resume();A.prox=Math.max(A.prox,A.c.currentTime)}
+ if(A){const g=A.sal.gain,t=A.c.currentTime;g.cancelScheduledValues(t);g.setTargetAtTime(si?.8:0,t,si?.8:.35)}
+ for(const[i,x]of[['musica0','Música suave: '],['musica1','Música: ']]){$(i).textContent=x+(si?'sí':'no');$(i).setAttribute('aria-pressed',si)}}
+function campana(){if(!E.musica||!A)return;const g=PASOS[E.paso]?.t==='am'?78:74;nota(hz(g),A.c.currentTime,2.2,.07,'sine',.01);nota(hz(g+12),A.c.currentTime,1.4,.02,'sine',.01)}
+
+/* ————— Rezo guiado: cada oración espera lo que se tarda en rezarla con calma ————— */
+let guia=0,espera=1;
+function medirEspera(){guia=0;const p=PASOS[E.paso];if(p)espera=$('texto').textContent.split(/\s+/).length/2.1+(p.t==='mist'?14:p.t==='cierres'?8:2.5)+(p.t==='letanias'?120:0)}
+function guiado(si){E.guiado=si;$('solo').setAttribute('aria-pressed',si);$('solo').textContent=si?'Pausar':'Guiado';medirEspera()}
+setInterval(()=>{if(!E.guiado||E.paso<0||$('libro').open||document.hidden)return;guia+=.25;$('solo').style.setProperty('--a',Math.min(100,guia/espera*100)+'%');
+ if(guia>=espera){if(PASOS[E.paso].t==='fin')guiado(false);else avanzar(1)}},250);
+
+$('familias').onclick=e=>{const b=e.target.closest('[data-f]');if(b){E.fam=+b.dataset.f;pintar()}};
+$('misterios').onclick=e=>{const b=e.target.closest('[data-d]');if(b)ir(+b.dataset.d===5&&E.solo?CIERRE+5:7+13*b.dataset.d)};
+$('texto').onchange=()=>{E.extra=[...$('texto').querySelectorAll('input:checked')].map(i=>i.value);try{localStorage.rosarioCierre=JSON.stringify(E.extra)}catch{}medirEspera()};
+$('rezar').onclick=()=>{E.solo=false;ir(0)};
+$('meditar').onclick=()=>{E.solo=true;ir(7)};
+$('volver').onclick=inicio;$('antes').onclick=()=>avanzar(-1);$('despues').onclick=()=>avanzar(1);
+$('vista').onclick=()=>{E.entero=!E.entero;$('vista').setAttribute('aria-pressed',E.entero);$('vista').textContent=E.entero?'Ver de cerca':'Ver entero';mudar.forEach(f=>f())};
+$('musica0').onclick=$('musica1').onclick=()=>musica(!E.musica);
+$('solo').onclick=()=>guiado(!E.guiado);
+$('lista').innerHTML=LIBRO.map(([t,x])=>`<details name="oracion"><summary>${t}</summary><div>${x}</div></details>`).join('');
+$('leer').onclick=$('leer2').onclick=()=>$('libro').showModal();$('cerrar').onclick=()=>$('libro').close();
+$('libro').onclick=e=>{if(e.target===$('libro'))$('libro').close()};
+addEventListener('keydown',e=>{if(E.paso<0||$('libro').open||e.ctrlKey||e.metaKey||e.altKey)return;
+ if(e.key==='ArrowRight'){avanzar(1);e.preventDefault()}else if(e.key==='ArrowLeft'){avanzar(-1);e.preventDefault()}
+ else if(e.key===' '&&!e.target.closest('button,a,label')){avanzar(1);e.preventDefault()}else if(e.key==='Escape')inicio()});
+verSeguir();
+
+/* ————— La Virgen: ilustración propia, dibujada con vectores ————— */
+const VIRGEN=(()=>{const f=(x,y,r,c,o=1)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" opacity="${o}"/>`,
+ est=(x,y,r,c='#ffe7ae',o=1)=>`<path d="${Array.from({length:10},(_,i)=>{const a=i*.62832-1.5708,k=i%2?r*.42:r;return(i?'L':'M')+(x+Math.cos(a)*k).toFixed(1)+','+(y+Math.sin(a)*k).toFixed(1)}).join('')}Z" fill="${c}" opacity="${o}"/>`,
+ rayo=(i)=>{const a=i/64*6.2832,l=i%2?1:.86,c=Math.cos(a),s=Math.sin(a),x=300+c*232*l,y=468+s*400*l,p=5;return`<path d="M${(300+c*120-s*p).toFixed(1)},${(468+s*230+c*p).toFixed(1)}L${x.toFixed(1)},${y.toFixed(1)}L${(300+c*120+s*p).toFixed(1)},${(468+s*230-c*p).toFixed(1)}Z"/>`},
+ rosa=(x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k})"><circle r="17" fill="#d98fc4"/><path d="M-17,0a17,17 0 0,0 34,0q-6,9 -17,9t-17,-9" fill="#b567ad"/><path d="M-10,-3q10,-13 20,0q-3,12 -13,9q-8,-4 -1,-9q7,-2 6,4" fill="none" stroke="#ffe3f6" stroke-width="2.4" stroke-linecap="round"/></g>`,
+ g=(id,a,b,t='x1="0" y1="0" x2="0" y2="1"',m='')=>`<linearGradient id="${id}" ${t}><stop stop-color="${a}"/>${m}<stop offset="1" stop-color="${b}"/></linearGradient>`;
+ const brazo='<path d="M256,330C232,372 214,450 218,556C250,532 280,474 298,424L290,390C282,392 277,372 280,340Z" fill="url(#man)"/><path d="M256,330C232,372 214,450 218,556L230,546C228,460 244,384 268,336Z" fill="#8f6cc2" opacity=".35"/><path d="M218,556C250,532 280,474 298,424" fill="none" stroke="#f2cf86" stroke-width="5" stroke-linecap="round"/><path d="M266,352C250,400 240,460 238,522M276,368C266,412 256,452 252,494" fill="none" stroke="#9a78c9" stroke-width="2.5" stroke-linecap="round" opacity=".6"/>';
+ return`<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 600 900"><defs>
+${g('mz','#6fa6e6','#17336b','x1="0" y1="0" x2="1" y2="1"','<stop offset=".45" stop-color="#2f62b3"/>')}${g('tun','#fbf2ff','#b590e0')}${g('man','#fff8ff','#c9a8ea')}${g('piel','#fbdcc4','#dfa686','x1="0" y1="0" x2=".7" y2="1"')}${g('velo','#ffffff','#cfd8f4')}${g('luna','#fff6d8','#e0ad53')}${g('faja','#c5ecff','#6db7e4')}
+<radialGradient id="ao"><stop stop-color="#fff3cf" stop-opacity=".95"/><stop offset=".55" stop-color="#ffdf9a" stop-opacity=".45"/><stop offset="1" stop-color="#ffdf9a" stop-opacity="0"/></radialGradient>
+<radialGradient id="ma" cx=".5" cy=".5"><stop offset=".25" stop-color="#ffe2a0" stop-opacity=".6"/><stop offset=".6" stop-color="#cfe0f0" stop-opacity=".2"/><stop offset=".85" stop-color="#9BDCFF" stop-opacity=".035"/><stop offset="1" stop-color="#9BDCFF" stop-opacity="0"/></radialGradient>
+<radialGradient id="ry" gradientUnits="userSpaceOnUse" cx="300" cy="468" r="400"><stop offset=".3" stop-color="#ffe6ac" stop-opacity=".85"/><stop offset="1" stop-color="#f2cf86" stop-opacity=".12"/></radialGradient>
+<filter id="b" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14"/></filter><filter id="b2" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
+<clipPath id="cm"><path d="M300,132C234,132 212,182 210,236C208,292 165,330 150,420C130,532 138,690 116,806C180,842 420,842 484,806C462,690 470,532 450,420C435,330 392,292 390,236C388,182 366,132 300,132Z"/></clipPath></defs>
+<ellipse cx="300" cy="468" rx="236" ry="410" fill="url(#ma)"/><g fill="url(#ry)">${Array.from({length:64},(_,i)=>rayo(i)).join('')}</g>
+<g filter="url(#b)" opacity=".75"><ellipse cx="190" cy="850" rx="120" ry="22" fill="#c9d9ff"/><ellipse cx="410" cy="850" rx="120" ry="22" fill="#dcbcff"/><ellipse cx="300" cy="862" rx="150" ry="20" fill="#fff"/></g>
+<path d="M172,800C212,892 388,892 428,800C378,850 222,850 172,800Z" fill="url(#luna)"/>
+<circle cx="300" cy="222" r="150" fill="url(#ao)"/><circle cx="300" cy="222" r="104" fill="none" stroke="#ffe3a3" stroke-width="3.5"/><circle cx="300" cy="222" r="96" fill="none" stroke="#ffe3a3" stroke-width="1" opacity=".7"/>
+${Array.from({length:12},(_,i)=>{const a=(-198+i*216/11)*Math.PI/180;return est(300+Math.cos(a)*131,222+Math.sin(a)*131,11,'#fff1c4')}).join('')}
+<g clip-path="url(#cm)"><rect x="100" y="120" width="400" height="730" fill="url(#mz)"/>
+<path d="M330,120C420,180 410,280 430,360C460,480 440,680 470,850L520,850L520,120Z" fill="#0f2654" opacity=".45"/>
+<path d="M196,340C172,470 184,660 152,830M178,420C166,560 170,690 134,810M404,340C428,470 416,660 448,830M424,420C436,560 430,690 466,810" fill="none" stroke="#0d2350" stroke-width="6" opacity=".45" stroke-linecap="round"/>
+<path d="M208,330C184,450 194,640 166,826" fill="none" stroke="#a9d0ff" stroke-width="4" opacity=".55" stroke-linecap="round"/>
+${[[176,470],[166,560],[182,640],[156,720],[172,780],[424,470],[436,560],[420,640],[444,720],[430,780],[194,390],[408,392]].map(([x,y],i)=>est(x,y,5.5+i%3,'#ffe2a0',.95)).join('')}</g>
+<path d="M300,152C256,152 243,192 245,242C246,290 224,322 213,404C201,524 222,690 210,820C250,842 350,842 390,820C378,690 399,524 387,404C376,322 354,290 355,242C357,192 344,152 300,152Z" fill="#0e2048"/>
+<path d="M264,302C238,330 230,400 235,480C240,600 226,720 214,820C262,846 338,846 386,820C374,720 360,600 365,480C370,400 362,330 336,302Z" fill="url(#tun)"/>
+<path d="M268,520C262,620 252,730 242,824M288,510C286,620 280,730 276,834M314,510C318,620 322,730 328,834M334,520C340,620 350,730 360,822" fill="none" stroke="#8a66bd" stroke-width="4" opacity=".42" stroke-linecap="round"/>
+<path d="M278,520C274,620 266,730 259,826M302,514C303,620 302,730 302,834" fill="none" stroke="#fff" stroke-width="4" opacity=".6" stroke-linecap="round"/>
+<path d="M340,302C362,330 370,400 365,480C360,600 374,720 386,820L350,832C344,700 336,560 340,480Z" fill="#7c58b0" opacity=".28"/>
+<path d="M235,472C270,488 330,488 365,472L365,494C330,508 270,508 235,494Z" fill="url(#faja)"/><path d="M296,500C292,570 284,630 278,690L296,694C302,630 306,570 308,500Z" fill="url(#faja)"/><path d="M308,500C314,560 322,610 332,656L316,662C308,612 302,560 300,500Z" fill="#7fc2ea"/>
+<path d="M213,404C201,524 222,690 210,820M387,404C399,524 378,690 390,820" fill="none" stroke="#f2cf86" stroke-width="5"/>
+<path d="M280,262L279,304C290,322 310,322 321,304L320,262Z" fill="#d79d7e"/>
+<g transform="rotate(-6 300 300)"><path d="M300,146C250,146 238,196 243,246C246,288 236,312 226,342C254,348 280,328 300,332C320,328 346,348 374,342C364,312 354,288 357,246C362,196 350,146 300,146Z" fill="url(#velo)"/>
+<path d="M250,212C248,262 256,292 243,328M350,212C352,262 344,292 357,328" fill="none" stroke="#a9b6dd" stroke-width="3" opacity=".8" stroke-linecap="round"/>
+<path d="M262,222C260,184 276,166 300,166C324,166 340,184 338,222C338,256 319,290 300,290C281,290 262,256 262,222Z" fill="url(#piel)"/>
+<path d="M322,176C346,200 340,262 304,290C322,288 338,254 338,222C338,200 334,184 322,176Z" fill="#c07f63" opacity=".33"/>
+<path d="M259,232C254,184 272,160 300,160C328,160 346,184 341,232C338,204 326,186 300,180C274,186 262,204 259,232Z" fill="#5a3a35"/>
+<path d="M272,214Q282,207 293,212M307,212Q318,207 328,214" fill="none" stroke="#6b443a" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M273,226Q283,220 293,227Q283,236 273,226M307,227Q317,220 327,226Q317,236 307,227" fill="#eebd9f"/><path d="M272,227Q283,237 294,228M306,228Q317,237 328,227" fill="none" stroke="#3a2322" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M300,226C301,240 306,249 300,251Q296,252 294,249" fill="none" stroke="#b67759" stroke-width="2" stroke-linecap="round"/>
+<path d="M289,264Q295,260 300,263Q305,260 311,264Q300,273 289,264Z" fill="#c8606f"/><path d="M289,264Q300,267 311,264" fill="none" stroke="#8f3f4e" stroke-width="1.2"/>
+<g filter="url(#b2)" fill="#ee8f86" opacity=".5"><circle cx="275" cy="246" r="8"/><circle cx="325" cy="246" r="8"/></g></g>
+${brazo}<g transform="matrix(-1 0 0 1 600 0)">${brazo}</g>
+<path d="M300,336C291,352 285,386 286,414C290,430 310,430 314,414C315,386 309,352 300,336Z" fill="url(#piel)"/><path d="M300,340L300,424" stroke="#b67759" stroke-width="2"/><path d="M293,366L290,404M307,366L310,404" stroke="#c98d6f" stroke-width="1.4" opacity=".8"/>
+${rosa(262,838,1)}${rosa(300,846,1.15)}${rosa(338,838,1)}</svg>`})();
+const virgenURL='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(VIRGEN);
+if(!document.createElement('canvas').getContext('webgl2')){$('estampa').src=virgenURL;$('estampa').hidden=false}
+pintar();
+</script>
+
+<script type="importmap">
+{"imports":{"three":"./lib/three/three.module.min.js","three/addons/":"./lib/three/addons/"}}
+</script>
+<script type="module">
+/* ————— Escena 3D. Si el equipo no tiene WebGL, el rezo funciona igual sin ella. ————— */
+import * as THREE from 'three';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+
+const lienzo=$('cielo'),quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const V=(x,y,z=0)=>new THREE.Vector3(x,y,z),K=c=>new THREE.Color(c);
+const render=new THREE.WebGLRenderer({canvas:lienzo,antialias:false,powerPreference:'high-performance'});
+render.toneMapping=THREE.ACESFilmicToneMapping;render.toneMappingExposure=1.05;
+const escena=new THREE.Scene(),camara=new THREE.PerspectiveCamera(32,1,.1,200);
+
+/* Reflejos: una "capilla" de paneles en los colores de la paleta */
+{const s=new THREE.Scene();s.background=K('#0a1730');
+ const panel=(c,f,x,y,z,w,h)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:K(c).multiplyScalar(f),side:2}));m.position.set(x,y,z);m.lookAt(0,0,0);s.add(m)};
+ panel('#fff3d8',9,-6,7,6,5,3);panel('#b9d6ff',2.6,8,3,4,2,8);panel('#E9B6FF',4,-8,-3,2,2,7);panel('#F2CF86',5,0,-8,5,8,2);panel('#fff',3,3,9,-3,6,2);panel('#ffe2a6',3,0,1,-9,7,3);
+ const g=new THREE.PMREMGenerator(render);escena.environment=g.fromScene(s,.03).texture;g.dispose()}
+const sol=new THREE.DirectionalLight('#fff0cf',2.2);sol.position.set(-4,8,7);escena.add(sol);
+
+/* Cielo */
+const uT={value:0},uLuz={value:K('#F2CF86')},uBase={value:K('#c9a2ee')};
+{const m=new THREE.Mesh(new THREE.SphereGeometry(90,32,24),new THREE.ShaderMaterial({side:1,depthWrite:false,uniforms:{uLuz,uT},
+ vertexShader:'varying vec3 d;void main(){d=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+ fragmentShader:`varying vec3 d;uniform vec3 uLuz;uniform float uT;
+ float n(vec3 p){return sin(p.x*1.7+sin(p.y*2.3+uT*.05))*sin(p.y*1.9+sin(p.z*1.3))*.5+.5;}
+ void main(){vec3 v=normalize(d);float a=v.y*.5+.5;vec3 c=mix(vec3(.0022,.0055,.017),vec3(.0045,.0125,.036),a);
+  float g=exp(-5.*length(v.xy-vec2(-.12,.18)));c+=mix(vec3(.02,.06,.14),uLuz*.09,.35)*g*(.6+.4*n(v*5.));
+  c+=vec3(.045,.018,.06)*pow(n(v*3.+4.),3.)*.32;
+  vec2 q=v.xy-vec2(-.2,.62);float an=atan(q.x,-q.y),rz=.5+.5*sin(an*23.+sin(an*9.+uT*.06)*2.+uT*.05);rz*=.6+.4*sin(an*41.-uT*.08);
+  c+=mix(vec3(.10,.17,.30),uLuz*.3,.5)*max(rz,0.)*exp(-length(q)*2.6)*smoothstep(1.1,.1,abs(an))*.5;gl_FragColor=vec4(c,1.);}`}));escena.add(m)}
+
+/* Partículas del fondo */
+const uPx={value:1};
+{const N=700,p=new Float32Array(N*3),q=new Float32Array(N*4);
+ for(let i=0;i<N;i++){p.set([(Math.random()-.5)*46,(Math.random()-.5)*34,-24+Math.random()*31],i*3);q.set([Math.random(),Math.random(),Math.random(),Math.random()],i*4)}
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(p,3));g.setAttribute('q',new THREE.BufferAttribute(q,4));
+ const m=new THREE.Points(g,new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,uniforms:{uT,uPx,uLuz},
+ vertexShader:`attribute vec4 q;uniform float uT,uPx;uniform vec3 uLuz;varying vec3 c;varying float a;
+ void main(){vec3 p=position;p.y=mod(p.y+17.+uT*(.08+q.x*.22),34.)-17.;p.x+=sin(uT*.13+q.y*40.)*.5;p.z+=cos(uT*.11+q.z*40.)*.4;
+ c=q.w<.4?vec3(.33,.72,1.):q.w<.68?vec3(.82,.47,1.):uLuz;vec4 v=modelViewMatrix*vec4(p,1.);
+ a=(.25+.75*pow(.5+.5*sin(uT*(.4+q.y)+q.z*50.),2.))*smoothstep(1.,3.5,-v.z);gl_Position=projectionMatrix*v;gl_PointSize=min(uPx*(.035+.09*q.x*q.x)/-v.z,uPx*.02);}`,
+ fragmentShader:'varying vec3 c;varying float a;void main(){float r=length(gl_PointCoord-.5)*2.;gl_FragColor=vec4(c*exp(-r*r*4.)*a*.8*step(r,1.),1.);}'}));
+ m.frustumCulled=false;escena.add(m)}
+
+/* Estrellas lejanas, con una franja más densa y algunas grandes que titilan en cruz */
+{const N=3400,p=new Float32Array(N*3),q=new Float32Array(N*2);
+ for(let i=0;i<N;i++){let x=(Math.random()-.5)*150,y=(Math.random()-.5)*70;if(i%2){const u=(Math.random()+Math.random()+Math.random()-1.5)*22;y=x*.38+u-4}p.set([x,y,-60-Math.random()*12],i*3);q.set([Math.random(),Math.random()],i*2)}
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(p,3));g.setAttribute('q',new THREE.BufferAttribute(q,2));
+ const m=new THREE.Points(g,new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,uniforms:{uT,uPx},
+ vertexShader:`attribute vec2 q;uniform float uT,uPx;varying vec3 c;varying float g;void main(){g=step(.985,q.x);vec4 v=modelViewMatrix*vec4(position,1.);
+  float b=mix(.18+.8*pow(q.x,5.),1.3,g)*(.72+.28*sin(uT*(.6+q.y*1.6)+q.y*90.));c=mix(vec3(.62,.82,1.),q.y>.75?vec3(1.,.86,.62):vec3(1.),q.y)*b;gl_Position=projectionMatrix*v;gl_PointSize=uPx*mix(.16+.14*pow(q.x,6.),1.5,g)/-v.z;}`,
+ fragmentShader:'varying vec3 c;varying float g;void main(){vec2 u=gl_PointCoord*2.-1.;float r=length(u);float a=mix(exp(-r*r*4.),exp(-r*r*60.)+(exp(-abs(u.x)*26.)*exp(-abs(u.y)*5.)+exp(-abs(u.y)*26.)*exp(-abs(u.x)*5.))*.5,g)*smoothstep(1.,.7,r);gl_FragColor=vec4(c*a,1.);}'}));
+ m.frustumCulled=false;escena.add(m)}
+
+/* ————— El rosario ————— */
+const oro=new THREE.MeshPhysicalMaterial({color:'#e3b65e',metalness:1,roughness:.24,clearcoat:.4});
+const rosario=new THREE.Group(),colgante=new THREE.Group();escena.add(rosario);rosario.add(colgante);colgante.position.y=-4.35;
+const medio=[[.32,-4.12,.0],[1.95,-2.9,.35],[3.35,-.4,.5],[3.35,2.1,.0],[2.05,4,-.45],[0,4.65,-.55]];
+const curva=new THREE.CatmullRomCurve3([...medio.map(p=>V(...p)),...medio.slice(0,5).reverse().map(([x,y,z])=>V(-x,y,-z*.5-.1))]);
+curva.arcLengthDivisions=600;const largo=curva.getLength();
+/* 45 espacios entre pequeñas + 10 junto a grandes o a la medalla */
+const paso=largo/(45+10*1.55),R1=paso*.41,R2=paso*.62;
+const piezas=[{g:colgante,p:V(0,-4.42),r:1},{g:colgante,p:V(0,-2.82),r:R2},{g:colgante,p:V(0,-2.24),r:R1},{g:colgante,p:V(0,-1.84),r:R1},{g:colgante,p:V(0,-1.44),r:R1},{g:colgante,p:V(0,-.88),r:R2},{g:colgante,p:V(0,0),r:.4}];
+{let s=0;const pon=r=>piezas.push({g:rosario,p:curva.getPointAt(s/largo),t:curva.getTangentAt(s/largo),r});
+ for(let d=0;d<5;d++){if(d){s+=paso*1.55;pon(R2)}s+=paso*1.55;pon(R1);for(let k=1;k<10;k++){s+=paso;pon(R1)}}}
+
+/* Vidrio con luz propia: cada cuenta guarda su intensidad en el atributo "luz" */
+const vidrio=new THREE.MeshPhysicalMaterial({color:'#fff',roughness:.12,metalness:0,clearcoat:1,clearcoatRoughness:.05,envMapIntensity:1.1});
+const conLuz=m=>{m.onBeforeCompile=s=>{s.uniforms.uLuz=uLuz;s.uniforms.uBase=uBase;
+ s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nattribute float luz;varying float vLz;').replace('#include <begin_vertex>','#include <begin_vertex>\nvLz=luz;');
+ s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nuniform vec3 uLuz,uBase;varying float vLz;')
+ .replace('#include <color_fragment>','diffuseColor.rgb=mix(uBase*.32,uLuz*.6,min(vLz,1.));')
+ .replace('#include <emissivemap_fragment>',`float cara=clamp(dot(normalize(vViewPosition),normal),0.,1.);
+  totalEmissiveRadiance+=uBase*(pow(1.-cara,2.5)*.55+.05)+uLuz*vLz*(.25+1.15*pow(cara,1.6));`)}};conLuz(vidrio);
+const O=new THREE.Object3D(),luces=[];
+function cuentas(grupo,ids){
+ const g=new THREE.SphereGeometry(1,40,28),m=new THREE.InstancedMesh(g,vidrio,ids.length),a=new THREE.InstancedBufferAttribute(new Float32Array(ids.length),1);
+ g.setAttribute('luz',a);const tapa=new THREE.InstancedMesh(new THREE.TorusGeometry(.36,.13,10,24),oro,ids.length*2);
+ ids.forEach((id,i)=>{const p=piezas[id],t=p.t||V(0,1);O.position.copy(p.p);O.quaternion.identity();O.scale.setScalar(p.r);O.updateMatrix();m.setMatrixAt(i,O.matrix);luces[id]={a,i};
+  [-1,1].forEach((s,j)=>{O.position.copy(p.p).addScaledVector(t,s*p.r*.93);O.quaternion.setFromUnitVectors(V(0,0,1),t);O.updateMatrix();tapa.setMatrixAt(i*2+j,O.matrix)})});
+ m.frustumCulled=tapa.frustumCulled=false;grupo.add(m,tapa)}
+cuentas(colgante,[1,2,3,4,5]);cuentas(rosario,piezas.map((_,i)=>i).slice(7));
+
+/* Cadena de eslabones */
+{const pts=[];const n=Math.round(largo/.085);for(let i=0;i<=n;i++)pts.push([rosario,curva.getPointAt(i/n),curva.getTangentAt(i/n)]);
+ for(let y=-.38;y>-3.32;y-=.085)pts.push([colgante,V(0,y),V(0,1)]);
+ for(const G of [rosario,colgante]){const l=pts.filter(p=>p[0]===G),m=new THREE.InstancedMesh(new THREE.TorusGeometry(.042,.012,6,14),oro,l.length);
+  l.forEach(([,p,t],i)=>{O.position.copy(p);O.quaternion.setFromUnitVectors(V(0,1,0),t).multiply(new THREE.Quaternion().setFromAxisAngle(V(0,1,0),i%2?0:Math.PI/2));O.scale.set(.75,1.25,.75);O.updateMatrix();m.setMatrixAt(i,O.matrix)});m.frustumCulled=false;G.add(m)}}
+
+/* Cruz: oro biselado con una cruz de vidrio adentro */
+const unaLuz=(geo)=>{const a=new THREE.BufferAttribute(new Float32Array(geo.attributes.position.count),1);geo.setAttribute('luz',a);return a};
+{const forma=(b,an,al,ab,f)=>{const s=new THREE.Shape(),q=(x,y)=>s.lineTo(x,y);   // b: medio ancho del brazo, f: cuánto se abre la punta
+  s.moveTo(-b,b);s.quadraticCurveTo(-b,al*.7,-b-f,al);s.quadraticCurveTo(0,al+f*1.3,b+f,al);s.quadraticCurveTo(b,al*.7,b,b);
+  s.quadraticCurveTo(an*.7,b,an,b+f);s.quadraticCurveTo(an+f*1.3,0,an,-b-f);s.quadraticCurveTo(an*.7,-b,b,-b);
+  s.quadraticCurveTo(b,-ab*.8,b+f,-ab);s.quadraticCurveTo(0,-ab-f*1.3,-b-f,-ab);s.quadraticCurveTo(-b,-ab*.8,-b,-b);
+  s.quadraticCurveTo(-an*.7,-b,-an,-b-f);s.quadraticCurveTo(-an-f*1.3,0,-an,b+f);s.quadraticCurveTo(-an*.7,b,-b,b);return s};
+ const cruz=new THREE.Group();cruz.position.copy(piezas[0].p);cruz.position.y+=.12;
+ const e=new THREE.ExtrudeGeometry(forma(.15,.66,.8,1.3,.1),{depth:.12,bevelEnabled:true,bevelSize:.05,bevelThickness:.05,bevelSegments:5,curveSegments:20});e.translate(0,0,-.06);
+ const v=new THREE.ExtrudeGeometry(forma(.075,.55,.68,1.17,.06),{depth:.2,bevelEnabled:true,bevelSize:.025,bevelThickness:.04,bevelSegments:5,curveSegments:20});v.translate(0,0,-.1);
+ luces[0]={a:unaLuz(v),todo:true};
+ const aro=new THREE.Mesh(new THREE.TorusGeometry(.4,.032,14,72),oro),anilla=new THREE.Mesh(new THREE.TorusGeometry(.1,.028,10,28),oro);anilla.position.y=1.0;anilla.rotation.y=Math.PI/2;
+ cruz.add(new THREE.Mesh(e,oro),new THREE.Mesh(v,vidrio),aro,anilla);colgante.add(cruz)}
+
+/* Medalla: doce estrellas alrededor de una luz */
+{const m=new THREE.Group(),d=new THREE.Mesh(new THREE.CylinderGeometry(.4,.4,.1,64),oro);d.rotation.x=Math.PI/2;
+ const b=new THREE.Mesh(new THREE.TorusGeometry(.4,.045,14,72),oro),g=new THREE.SphereGeometry(.2,36,24);g.scale(1,1.25,.62);luces[6]={a:unaLuz(g),todo:true};
+ const e=new THREE.InstancedMesh(new THREE.OctahedronGeometry(.036),oro,24);
+ for(let i=0;i<24;i++){const a=i%12/12*6.2832;O.position.set(Math.cos(a)*.315,Math.sin(a)*.315,i<12?.065:-.065);O.rotation.set(0,0,a);O.scale.setScalar(1);O.updateMatrix();e.setMatrixAt(i,O.matrix)}
+ m.add(d,b,new THREE.Mesh(g,vidrio),e);colgante.add(m)}
+
+/* La Virgen, en el centro del lazo */
+const virgen=new THREE.Mesh(new THREE.PlaneGeometry(5.35,8.03),new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false}));
+virgen.position.set(0,.62,-.75);virgen.renderOrder=1;rosario.add(virgen);
+new THREE.TextureLoader().load(virgenURL,t=>{t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;virgen.material.map=t;virgen.material.needsUpdate=true;virgen.userData.lista=true});
+
+/* Halo de la cuenta actual */
+const halo=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.ShaderMaterial({transparent:true,depthWrite:false,depthTest:false,blending:THREE.AdditiveBlending,uniforms:{uLuz,uT,f:{value:0}},
+ vertexShader:'varying vec2 u;void main(){u=uv*2.-1.;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+ fragmentShader:`varying vec2 u;uniform vec3 uLuz;uniform float uT,f;void main(){float r=length(u),a=atan(u.y,u.x);
+  float rayos=.75+.25*sin(a*7.+uT*.25)*sin(a*4.-uT*.17);float g=exp(-r*r*7.)*.3+exp(-r*4.)*.35*rayos;gl_FragColor=vec4(uLuz*g*f*smoothstep(1.,.6,r),1.);}`}));
+halo.renderOrder=5;escena.add(halo);
+
+/* Destello al pasar de cuenta */
+const uD={value:9};
+const chispa=(()=>{const N=90,p=new Float32Array(N*3);for(let i=0;i<N;i++){const a=Math.random()*6.283,z=Math.random()*2-1,r=Math.sqrt(1-z*z),k=.3+Math.random()*.7;p.set([Math.cos(a)*r*k,Math.sin(a)*r*k,z*k],i*3)}
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(p,3));
+ const m=new THREE.Points(g,new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,uniforms:{uD,uPx,uLuz},
+ vertexShader:'uniform float uD,uPx;varying float a;void main(){float k=1.-exp(-uD*2.2);vec4 v=modelViewMatrix*vec4(position*k*1.1+vec3(0.,uD*uD*.08,0.),1.);a=max(0.,1.-uD/1.8);gl_Position=projectionMatrix*v;gl_PointSize=uPx*.045/-v.z;}',
+ fragmentShader:'uniform vec3 uLuz;varying float a;void main(){float r=length(gl_PointCoord-.5)*2.;gl_FragColor=vec4(uLuz*exp(-r*r*4.)*a*a*1.5,1.);}'}));m.frustumCulled=false;escena.add(m);return m})();
+
+/* ————— Constelaciones: un dibujo de estrellas por misterio, dentro del lazo ————— */
+const n2=v=>v.toFixed(2),
+ circ=(x,y,r)=>`M${x-r},${y}a${r},${r} 0 1,0 ${2*r},0a${r},${r} 0 1,0 ${-2*r},0`,
+ rayos=(x,y,a,b,n,d=0,h=360)=>Array.from({length:n},(_,i)=>{const t=(d+(h-d)*i/(h-d===360?n:n-1))*Math.PI/180,c=Math.cos(t),s=Math.sin(t);return`M${n2(x+c*a)},${n2(y+s*a)}L${n2(x+c*b)},${n2(y+s*b)}`}).join(''),
+ estrella=(x,y,r,k=4,q=.35)=>Array.from({length:k*2+1},(_,i)=>{const t=i/(k*2)*6.2832-1.5708,s=i%2?r*q:r;return(i?'L':'M')+n2(x+Math.cos(t)*s)+','+n2(y+Math.sin(t)*s)}).join(''),
+ corazon=(x,y,s)=>`M${x},${y+s}C${x-s*1.7},${y-s*.1} ${x-s*.8},${y-s*1.2} ${x},${y-s*.35}C${x+s*.8},${y-s*1.2} ${x+s*1.7},${y-s*.1} ${x},${y+s}`,
+ cruzL=(x,y,h)=>`M${x},${y}L${x},${y-h}M${x-h*.3},${y-h*.68}L${x+h*.3},${y-h*.68}`,
+ llama=(x,y,s)=>`M${x},${y}C${x-s*.75},${y-s*.35} ${x-s*.35},${y-s*.95} ${x+s*.08},${y-s*1.7}C${x+s*.12},${y-s*1.15} ${x+s*.75},${y-s*.55} ${x},${y}`;
+const espinas=(()=>{let r='';for(let f=0;f<2;f++){for(let i=0;i<=90;i++){const a=i/90*6.2832,k=1+.1*Math.sin(a*8+f*Math.PI);r+=(i?'L':'M')+n2(50+Math.cos(a)*36*k)+','+n2(50+Math.sin(a)*22*k)}}
+ for(let i=0;i<16;i++){const a=i/16*6.2832+.2,b=a+(i%2?.16:-.16);r+=`M${n2(50+Math.cos(a)*36)},${n2(50+Math.sin(a)*22)}L${n2(50+Math.cos(b)*47)},${n2(50+Math.sin(b)*33)}`}return r})();
+const olivo=(()=>{let r='M22,90C36,72 56,52 74,12';for(let i=0;i<6;i++){const x=28+i*8,y=80-i*11.5;r+=`M${x},${y}q-14,-3 -17,-15q14,1 17,15M${x+3},${y-3}q14,3 21,-5q-10,-10 -21,5`}return r+circ(47,66,3.5)+circ(60,44,3.5)})();
+const DIBUJOS={gozosos:[
+ 'M50,60C32,48 34,26 50,10C66,26 68,48 50,60M50,60C34,62 17,46 15,26C34,28 45,42 50,60M50,60C66,62 83,46 85,26C66,28 55,42 50,60M50,60L50,94M50,86C40,87 31,80 27,70C40,70 48,76 50,86',
+ corazon(36,48,20)+corazon(64,54,20)+rayos(50,18,3,8,8),
+ estrella(50,26,20,4,.28)+rayos(50,26,9,14,4,45,405)+'M24,68L76,68L68,84L32,84ZM38,84L28,95M62,84L72,95M28,68C36,57 64,57 72,68',
+ llama(50,42,17)+'M42,46L58,46L58,86L42,86ZM30,88C34,96 66,96 70,88Z'+rayos(50,26,24,32,9,170,370),
+ 'M14,40L50,16L86,40ZM18,46L82,46M24,46L24,80M32,46L32,80M46,46L46,80M54,46L54,80M68,46L68,80M76,46L76,80M16,80L84,80M10,88L90,88'],
+luminosos:[
+ 'M50,10C40,28 33,38 33,48a17,17 0 0,0 34,0C67,38 60,28 50,10M12,74q9.5,-9 19,0t19,0t19,0t19,0M12,86q9.5,-9 19,0t19,0t19,0t19,0',
+ 'M36,12L64,12M41,12L41,26C18,36 22,72 39,88L61,88C78,72 82,36 59,26L59,12M38,28C20,20 14,38 26,48M62,28C80,20 86,38 74,48M27,54q11.5,-7 23,0t23,0',
+ 'M28,64a22,22 0 0,1 44,0M8,64L92,64'+rayos(50,64,28,46,11,185,355)+'M8,78q21,-12 42,0t42,0M16,88q17,-9 34,0t34,0',
+ 'M8,90L50,44L92,90ZM34,62L43,69L50,60L58,68L66,62'+circ(50,24,8)+rayos(50,24,13,24,12),
+ circ(50,20,13)+'M50,12L50,28M42,20L58,20M28,42C28,66 42,70 50,70C58,70 72,66 72,42ZM47,70L47,84M53,70L53,84M32,92C36,83 64,83 68,92Z'],
+dolorosos:[olivo,
+ 'M28,12L72,12L67,24L33,24ZM37,24L37,80M46,24L46,80M54,24L54,80M63,24L63,80M33,80L67,80L74,92L26,92ZM35,44L65,52M35,49L65,57M65,57q10,6 4,18',
+ espinas,
+ 'M22,84L66,16M30,24L70,50M8,92C30,80 60,96 92,76M60,82q14,-20 26,-12',
+ cruzL(50,74,60)+cruzL(22,80,38)+cruzL(78,80,38)+'M6,92C24,74 76,74 94,92'],
+gloriosos:[
+ 'M24,90L24,50a26,26 0 0,1 52,0L76,90M14,90L88,90'+circ(50,58,9)+rayos(50,58,13,22,12)+circ(86,78,11),
+ 'M24,86a11,11 0 0,1 0,-22a14,14 0 0,1 24,-7a13,13 0 0,1 24,6a11.5,11.5 0 0,1 4,23Z'+estrella(50,16,10,4,.3)+rayos(50,16,16,36,7,50,130),
+ llama(50,72,32)+llama(24,82,17)+llama(76,82,17)+llama(52,68,15),
+ circ(50,24,8)+'M50,12C36,12 37,30 34,44C30,58 26,68 32,76C42,82 58,82 68,76C74,68 70,58 66,44C63,30 64,12 50,12M42,44C46,50 54,50 58,44M18,72C30,98 70,98 82,72C68,86 32,86 18,72'+[[12,46],[16,26],[88,46],[84,26]].map(([x,y])=>estrella(x,y,4)).join(''),
+ 'M24,78L17,44L36,60L50,34L64,60L83,44L76,78ZM24,85L76,85'+Array.from({length:12},(_,i)=>{const a=(195+i*150/11)*Math.PI/180;return estrella(+n2(50+Math.cos(a)*44),+n2(50+Math.sin(a)*40),3.4)}).join('')]};
+const NC=1300,uM={value:1},uC={value:0};
+const consta=(()=>{const g=new THREE.BufferGeometry(),q=new Float32Array(NC).map(Math.random);
+ for(const k of['position','b'])g.setAttribute(k,new THREE.BufferAttribute(new Float32Array(NC*3),3));g.setAttribute('q',new THREE.BufferAttribute(q,1));
+ const m=new THREE.Points(g,new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,uniforms:{uT,uPx,uLuz,uM,uC},
+ vertexShader:`attribute vec3 b;attribute float q;uniform float uT,uPx,uM,uC;uniform vec3 uLuz;varying vec3 c;
+ void main(){float k=smoothstep(q*.45,q*.45+.55,uM);vec3 p=mix(position,b,k);float s=sin(k*3.1416);p+=s*vec3(sin(q*90.),cos(q*70.),sin(q*50.))*.9;
+ p+=(1.-uC)*vec3(sin(q*61.),cos(q*47.),sin(q*33.))*1.6;p.xy+=.018*vec2(sin(uT+q*80.),cos(uT*.9+q*60.));
+ vec4 v=modelViewMatrix*vec4(p,1.);float br=.55+.45*sin(uT*1.6+q*100.);c=mix(uLuz,vec3(1.),step(.9,q)*.7)*br*uC*uC;gl_Position=projectionMatrix*v;gl_PointSize=uPx*(q>.93?.15:.062)/-v.z;}`,
+ fragmentShader:'varying vec3 c;void main(){float r=length(gl_PointCoord-.5)*2.;gl_FragColor=vec4(c*exp(-r*r*4.5)*1.1,1.);}'}));m.frustumCulled=false;m.position.set(0,.35,-.1);rosario.add(m);return m})();
+function puntos(d){const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',d);const L=p.getTotalLength(),r=new Float32Array(NC*3);
+ for(let i=0;i<NC;i++){const a=p.getPointAtLength(L*((i*.618034)%1));r.set([(a.x-50)*.05+(Math.random()-.5)*.03,(50-a.y)*.05+(Math.random()-.5)*.03,(Math.random()-.5)*.12],i*3)}return r}
+let dibujo='';
+function dibujar(f,d){const c=f+d;if(c===dibujo)return;const{position:a,b}=consta.geometry.attributes;a.array.set(b.array);b.array.set(puntos(DIBUJOS[f][d]));a.needsUpdate=b.needsUpdate=true;uM.value=dibujo?0:1;dibujo=c}
+
+/* ————— Cámara y encuadre ————— */
+const comp=new EffectComposer(render,new THREE.WebGLRenderTarget(4,4,{type:THREE.HalfFloatType,samples:4}));
+const brillo=new UnrealBloomPass(new THREE.Vector2(4,4),.42,.55,.82);comp.addPass(new RenderPass(escena,camara));comp.addPass(brillo);comp.addPass(new OutputPass());
+let W=1,H=1,zona={w:1,h:1,x:0,y:0},densidad=Math.min(devicePixelRatio,1.75);
+function medir(){W=innerWidth;H=innerHeight;const pan=$(E.paso<0?'inicio':'rezo').getBoundingClientRect(),abajo=W<=820;
+ const alto=pan.top+(E.paso<0?2:16);zona=abajo?{w:W,h:alto,x:W/2,y:alto/2}:{w:pan.left,h:H,x:pan.left/2,y:H/2};
+ render.setPixelRatio(densidad);render.setSize(W,H,false);comp.setPixelRatio(densidad);comp.setSize(W,H);uPx.value=H*densidad/Math.tan(16*Math.PI/180);
+ camara.aspect=W/H;camara.updateProjectionMatrix()}
+addEventListener('resize',()=>{medir();encuadrar()});
+const fin={m:V(0,-2.7),d:20,g:.0,x:W/2,y:H/2},va={m:V(0,-2.7),d:26,g:.0,x:null,y:0};
+const luzMeta=new Float32Array(piezas.length),luzVa=new Float32Array(piezas.length),cLuz=K('#fff'),cBase=K('#fff'),aux=V(0,0);
+const lugar=(id,v)=>v.copy(piezas[id].p).applyMatrix4(piezas[id].g.matrixWorld);
+const cabe=(w,h)=>Math.max(h*H/zona.h,w*H/zona.w)/(2*Math.tan(16*Math.PI/180));
+let actual=-1,anterior=-1;
+function encuadrar(){const p=PASOS[E.paso];fin.x=zona.x;fin.y=zona.y;
+ if(p?.i===6&&!E.entero){fin.m.set(0,.15,0);fin.d=cabe(8.6,10.6);fin.g=0}
+ else if(!p||E.entero){fin.m.set(0,-2.72,0);fin.d=cabe(9.2,16.2);fin.g=p?.1:.22}
+ else if(p.t==='mist'){fin.m.set(0,.15,0);fin.d=cabe(8.6,10.6);fin.g=0}
+ else{rosario.updateMatrixWorld(true);const id=p.i;fin.m.copy(piezas[id].p);if(piezas[id].g===colgante)fin.m.y-=4.35;
+  fin.d=id===0?cabe(3.6,4.4):cabe(3.5,3.7);fin.g=id===0?.35:-Math.sign(fin.m.x||-1)*.42}}
+mudar.push(()=>{const f=FAMILIAS[E.fam],p=PASOS[E.paso];cLuz.set(f.luz);cBase.set(f.base);
+ if(p)piezas.forEach((_,i)=>luzMeta[i]=PASOS.findIndex(s=>s.i===i)<E.paso?.42:.0);else luzMeta.fill(.3);
+ actual=p?p.i:-1;if(p)luzMeta[p.i]=1;
+ if(actual!==anterior&&p&&anterior!==-2)uD.value=0;anterior=actual;
+ if(p?.d>=0)dibujar(f.id,p.d);
+ medir();encuadrar()});
+
+/* Arrastrar gira el rosario; tocar una cuenta va a esa oración */
+const giro={x:0,y:0,vx:0,vy:0};let toque=null;
+lienzo.addEventListener('pointerdown',e=>{toque={x:e.clientX,y:e.clientY,l:0};lienzo.setPointerCapture(e.pointerId)});
+lienzo.addEventListener('pointermove',e=>{if(!toque)return;const dx=e.clientX-toque.x,dy=e.clientY-toque.y;toque.x=e.clientX;toque.y=e.clientY;toque.l+=Math.abs(dx)+Math.abs(dy);giro.y+=dx*.006;giro.x=Math.max(-.7,Math.min(.7,giro.x+dy*.004))});
+lienzo.addEventListener('pointercancel',()=>toque=null);
+lienzo.addEventListener('pointerup',e=>{const t=toque;toque=null;if(!t||t.l>8)return;let mejor=-1,dm=26;
+ piezas.forEach((p,i)=>{lugar(i,aux).project(camara);const d=Math.hypot((aux.x+1)/2*W-e.clientX,(1-aux.y)/2*H-e.clientY)-(i===0?24:0);if(d<dm){dm=d;mejor=i}});
+ if(mejor>=0){E.solo=false;ir(PASOS.reduce((a,s,k)=>s.i===mejor&&!s.op&&(a<0||E.paso>=CIERRE&&k>=CIERRE&&a<CIERRE)?k:a,-1))}});
+
+function mover(dt,t){uT.value=t;const k=quieto?1:1-Math.exp(-dt*2.6),k2=quieto?1:1-Math.exp(-dt*4);
+ if(!toque){giro.y-=Math.round(giro.y/6.2832)*6.2832;giro.x*=1-k*.35;giro.y*=1-k*.35}
+ const s=quieto?0:1,cerca=va.d<12?.45:1;
+ rosario.rotation.set(giro.x+Math.sin(t*.31)*.03*s*cerca,giro.y+va.g+Math.sin(t*.23)*.13*s*cerca,Math.sin(t*.4)*.012*s);
+ colgante.rotation.set(Math.sin(t*.7+.6)*.03*s*cerca,Math.sin(t*.37)*.14*s*cerca,Math.sin(t*.55)*.028*s*cerca);
+ rosario.updateMatrixWorld(true);
+ // se sigue a la cuenta en su lugar real, aun mientras el rosario se mece
+ const p=PASOS[E.paso];if(p&&!E.entero&&p.t!=='mist'&&p.i!==6)lugar(p.i,fin.m);
+ va.m.lerp(fin.m,k);va.d+=(fin.d-va.d)*k;va.g+=(fin.g-va.g)*k;if(va.x===null){va.x=fin.x;va.y=fin.y}va.x+=(fin.x-va.x)*k;va.y+=(fin.y-va.y)*k;
+ camara.position.set(va.m.x,va.m.y+va.d*.03,va.m.z+va.d);camara.lookAt(va.m);camara.setViewOffset(W,H,W/2-va.x,H/2-va.y,W,H);
+ uLuz.value.lerp(cLuz,k);uBase.value.lerp(cBase,k);
+ for(let i=0;i<piezas.length;i++){const o=luces[i];luzVa[i]+=(luzMeta[i]-luzVa[i])*k2;const v=luzVa[i]*(i===actual?1+.12*Math.sin(t*2)*s:1)+(actual<0?.12*Math.sin(t*1.1-i*.22)*s:0);
+  if(o.todo)o.a.array.fill(v*.8);else o.a.array[o.i]=v;o.a.needsUpdate=true}
+ uD.value+=dt;uM.value=Math.min(1,uM.value+(quieto?1:dt*.55));const c=p?.t==='mist'&&!E.entero;uC.value+=((c?1:0)-uC.value)*k;consta.visible=uC.value>.01;
+ const vo=virgen.userData.lista&&(!p||E.entero||p.i===6)?1:0;virgen.material.opacity+=(vo-virgen.material.opacity)*k;virgen.visible=virgen.material.opacity>.01;
+ const h=halo.material.uniforms.f;h.value+=((actual>=0?1:0)-h.value)*k2;if(actual>=0){lugar(actual,halo.position);chispa.position.copy(halo.position);const r=actual===0?4.4:piezas[actual].r*11;halo.scale.setScalar(halo.scale.x+(r-halo.scale.x)*k2)}halo.quaternion.copy(camara.quaternion)}
+
+let antes=0,lentos=0,cuadros=0;
+function vivir(ms){requestAnimationFrame(vivir);if(window.rosario.parar)return;const dt=Math.min(.05,(ms-antes)/1000);
+ if(++cuadros>60){lentos=lentos*.97+(ms-antes)*.03;if(lentos>30&&densidad>.8&&cuadros%60===0){densidad=Math.max(.8,densidad*.82);medir()}}else lentos=16;
+ antes=ms;mover(dt,ms/1000);comp.render()}
+window.rosario={ir,E,PASOS,render:(n=1,dt=.05,t0=3)=>{for(let i=0;i<n;i++)mover(dt,t0+i*dt);comp.render()},info:()=>({densidad,lentos})};
+uLuz.value.set(FAMILIAS[E.fam].luz);uBase.value.set(FAMILIAS[E.fam].base);anterior=-2;mudar[0]();
+document.fonts?.ready.then(()=>{medir();encuadrar()});
+render.compile(escena,camara);requestAnimationFrame(vivir);
+</script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

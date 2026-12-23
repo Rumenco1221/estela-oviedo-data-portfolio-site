@@ -1,5 +1,22 @@
 [
   {
+    "name": "Rosario de Luz · App 3D",
+    "repo": "rosario-de-luz",
+    "demo": "https://estela-oviedo-data.github.io/estela-oviedo-data-portfolio-site/demos/rosario-de-luz/",
+    "code": "https://github.com/estela-oviedo-data/estela-oviedo-data-portfolio-site/tree/main/demos/rosario-de-luz",
+    "area": "Web",
+    "summary": "App instalable para rezar el Santo Rosario: un rosario 3D que se ilumina cuenta por cuenta, 20 misterios con meditación, oraciones completas, rezo guiado y uso sin internet.",
+    "tech": [
+      "Three.js",
+      "GLSL",
+      "JavaScript",
+      "PWA",
+      "Web Audio"
+    ],
+    "metric": "Instalable y sin internet",
+    "date": "2026-12-23"
+  },
+  {
     "name": "Leona Café · Recorrido 3D",
     "repo": "leona-cafe",
     "demo": "https://estela-oviedo-data.github.io/estela-oviedo-data-portfolio-site/demos/leona-cafe/",

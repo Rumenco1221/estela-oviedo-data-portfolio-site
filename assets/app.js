@@ -17,7 +17,7 @@ function card(p) {
   // Repositorios privados: en lugar del enlace (daría 404) se muestra una nota
   const codigo = p.private
     ? `<span class="private">Código privado · disponible bajo solicitud</span>`
-    : `<a class="repo" href="https://github.com/${GITHUB_USER}/${encodeURIComponent(p.repo)}" target="_blank" rel="noopener">Ver código →</a>`;
+    : `<a class="repo" href="${p.code ? escapeHtml(p.code) : `https://github.com/${GITHUB_USER}/${encodeURIComponent(p.repo)}`}" target="_blank" rel="noopener">Ver código →</a>`;
   return `<article class="card">
     <span class="area">${escapeHtml(p.area)}</span>
     <h3>${escapeHtml(p.name)}</h3>

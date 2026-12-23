@@ -1,5 +1,10 @@
 # Changelog
 
+## [1.5.0] - 2026-12-23
+### Added
+- Proyecto Rosario de Luz (app 3D instalable) con demo y código en `demos/rosario-de-luz/`
+- Campo opcional `code` en `projects.json` para enlazar el código de un proyecto dentro de una carpeta
+
 ## [1.4.0] - 2026-12-23
 ### Added
 - Proyecto Nexus Digital (agencia ficticia en 3D) con demo en vivo en `demos/nexus-digital/`
