@@ -2,7 +2,7 @@
 
 # 🌐 Estela Oviedo · Data Portfolio Site
 
-**Portafolio web en 3D: 1.500 cubos que pasan del desorden a un gráfico distinto en cada sección, alimentado por un JSON y publicado automáticamente con GitHub Pages.**
+**Portafolio web en 3D: una apertura con 30.000 partículas y 1.500 cubos que pasan del desorden a un gráfico distinto en cada sección, alimentado por un JSON y publicado automáticamente con GitHub Pages.**
 
 ![HTML](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
 ![CSS](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
@@ -58,7 +58,7 @@ python -m http.server 8000      # abrir http://localhost:8000
 
 ```
 projects.json ──► assets/app.js (fetch + render + filtros) ──► index.html
-      │                    └─► assets/escena.js (gráfico 3D)
+      │                    └─► assets/escena.js (gráfico 3D) · assets/hola.js (apertura) · assets/neon.js (paleta)
       │
  git push ──► GitHub Actions (valida JSON) ──► GitHub Pages
 ```

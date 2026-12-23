@@ -2,15 +2,20 @@
 // Cada sección tiene un ".hueco": el dibujo se encuadra ahí, así nunca tapa el texto.
 import * as THREE from "three";
 import { RoundedBoxGeometry } from "./lib/RoundedBoxGeometry.js";
+import { EffectComposer } from "./lib/postprocessing/EffectComposer.js";
+import { RenderPass } from "./lib/postprocessing/RenderPass.js";
+import { UnrealBloomPass } from "./lib/postprocessing/UnrealBloomPass.js";
+import { OutputPass } from "./lib/postprocessing/OutputPass.js";
+import { NEON } from "./neon.js";
 
 const N = 1500, P = 0.32;                         // cantidad de cubos y distancia entre ellos
 const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const lienzo = document.getElementById("escena"), rotulos = document.getElementById("rotulos");
-const C = { blanco: "#ffffff", cielo: "#8fd0ff", medio: "#5f8bff", hondo: "#2f55ea", sol: "#ffe62e" };
+const C = { blanco: "#f2f4ff", cielo: "#22cfff", medio: "#7a4dff", hondo: "#33208f", rosa: "#ff35ab", sol: "#ffe62e" };
 const COLOR = Object.fromEntries(Object.entries(C).map(([k, v]) => [k, new THREE.Color(v)]));
 
 let render;
-try { render = new THREE.WebGLRenderer({ canvas: lienzo, antialias: true, alpha: true, powerPreference: "high-performance" }); }
+try { render = new THREE.WebGLRenderer({ canvas: lienzo, powerPreference: "high-performance" }); }
 catch (e) { document.documentElement.classList.add("sin3d"); throw e; }
 render.shadowMap.enabled = true;
 render.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -18,16 +23,15 @@ render.toneMapping = THREE.NeutralToneMapping;
 document.getElementById("pista").hidden = false;
 
 const escena = new THREE.Scene(), camara = new THREE.PerspectiveCamera(26, 1, 1, 200), grupo = new THREE.Group();
-escena.add(grupo, new THREE.HemisphereLight("#ffffff", "#9db4ff", 2.5));
-const sol = new THREE.DirectionalLight("#fff8e8", 2.7);
+escena.add(grupo, new THREE.HemisphereLight("#ffffff", "#7d5cff", 1.75));
+const sol = new THREE.DirectionalLight("#ffffff", 2.3);
 sol.position.set(-7, 15, 9); sol.castShadow = true;
-sol.shadow.mapSize.set(2048, 2048); sol.shadow.radius = 5; sol.shadow.bias = -0.0004; sol.shadow.normalBias = 0.03;
+sol.shadow.mapSize.set(1024, 1024); sol.shadow.radius = 5; sol.shadow.bias = -0.0004; sol.shadow.normalBias = 0.03;
 Object.assign(sol.shadow.camera, { left: -12, right: 12, top: 12, bottom: -12, near: 1, far: 45 });
 escena.add(sol);
-const piso = new THREE.Mesh(new THREE.PlaneGeometry(80, 80), new THREE.ShadowMaterial({ color: "#050d3a", opacity: 0.42 }));
-piso.rotation.x = -Math.PI / 2; piso.receiveShadow = true; escena.add(piso);
+[["#ff2fa8", -8, 3, 5], ["#16d4ff", 9, 5, 4]].forEach(([c, x, y, z]) => { const l = new THREE.PointLight(c, 48, 40, 1.7); l.position.set(x, y, z); escena.add(l); });
 
-const cubos = new THREE.InstancedMesh(new RoundedBoxGeometry(0.3, 0.3, 0.3, 2, 0.045), new THREE.MeshStandardMaterial({ roughness: 0.42 }), N);
+const cubos = new THREE.InstancedMesh(new RoundedBoxGeometry(0.3, 0.3, 0.3, 2, 0.045), new THREE.MeshStandardMaterial({ roughness: 0.34, metalness: 0.12 }), N);
 cubos.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(N * 3).fill(1), 3);
 cubos.castShadow = cubos.receiveShadow = true; cubos.frustumCulled = false; grupo.add(cubos);
 
@@ -55,10 +59,10 @@ const FORMAS = {
   datos() {
     const r = [], alturas = [5, 7, 6, 9, 8, 11, 10, 14, 13, 18];
     [1, 0.78, 0.58].forEach((f, k) => alturas.forEach((h, i) =>
-      bloque(r, (i - 4.5) * 0.95 + 0.7, k * 0.95 - 1.1, 2, 2, Math.round(h * f), i === 9 && k === 0 ? "sol" : ["blanco", "cielo", "medio"][k])));
+      bloque(r, (i - 4.5) * 0.95 + 0.7, k * 0.95 - 1.1, 2, 2, Math.round(h * f), i === 9 && k === 0 ? "sol" : ["cielo", "medio", "rosa"][k])));
     while (r.length < N) {
       const d = azar() ** 1.3, x = -4.4 - d * 2.3 + entre(-0.4, 0.4), atras = r.length % 3 === 0;
-      r.push(atras ? { x: entre(-6, 5.6), y: 0.16, z: 1.9 + azar() ** 1.6 * 1.7, g: entre(0, 6), plano: 1, c: azar() < 0.5 ? "cielo" : "medio" }
+      r.push(atras ? { x: entre(-6, 5.6), y: 0.16, z: 1.9 + azar() ** 1.6 * 1.7, g: entre(0, 6), plano: 1, c: ["cielo", "medio", "rosa"][(azar() * 3) | 0] }
         : { x, y: 0.16 + azar() ** 4 * 1.6, z: entre(-2.2, 2.8), g: entre(0, 6), plano: azar() < 0.7 ? 1 : 0, c: ["blanco", "cielo", "medio", "hondo"][(azar() * 4) | 0] });
     }
     return { ancho: 13.6, alto: 8.4, centro: 2.35, giro: -0.42, alza: 0.34, cubos: r };
@@ -69,7 +73,7 @@ const FORMAS = {
     const lado = proyectos.length * 64 <= N ? 4 : 3;
     areas.forEach((a, i) => {
       const x = (i - (cols - 1) / 2) * sep, suyos = proyectos.map((p, n) => [p, n]).filter(([p]) => p.area === a);
-      suyos.forEach(([, n], piso) => bloque(r, x, 0, lado, lado, lado, ["blanco", "cielo"][piso % 2], piso * (lado * P + 0.07), { p: n }));
+      suyos.forEach(([, n], piso) => bloque(r, x, 0, lado, lado, lado, ["cielo", "medio"][piso % 2], piso * (lado * P + 0.07), { p: n }));
       pines.push({ x, y: suyos.length * (lado * P + 0.07) + 0.62, z: 0, t: String(suyos.length), num: 1, area: a });
     });
     const alto = Math.max(...pines.map((p) => p.y), 3);
@@ -80,20 +84,20 @@ const FORMAS = {
     const r = [], pines = [], pasos = ["Administración", "Marketing digital", "Data Analytics", "Mi primer rol"];
     pasos.forEach((t, i) => {
       const x = (i - 1.5) * 6 * P, h = (i + 1) * 3;
-      bloque(r, x, 0, 6, 6, h, (a, y) => (y === h - 1 ? (i === 3 ? "sol" : "blanco") : ["hondo", "medio", "cielo", "cielo"][i]));
-      pines.push({ x, y: h * P + (i === 3 ? 2 : 0.55), z: 0, t, sol: i === 3 });
+      bloque(r, x, 0, 6, 6, h, (a, y) => (y === h - 1 ? (i === 3 ? "sol" : "blanco") : ["hondo", "medio", "rosa", "cielo"][i]));
+      pines.push({ x, y: h * P + (i === 3 ? 3.05 : 0.55), z: 0, t, sol: i === 3 });
     });
     bloque(r, 1.5 * 6 * P, 0, 3, 3, 3, "sol", 12 * P + 0.35, { flota: 1 });
-    return { ancho: 10.2, alto: 7.2, giro: -0.5, alza: 0.32, cubos: r, pines };
+    return { ancho: 11.6, alto: 9.4, centro: 3.4, giro: -0.42, alza: 0.28, cubos: r, pines, portal: [1.5 * 6 * P, 5.15, 0, 1.55] };
   },
   // Un modelo estrella de verdad: la tabla de hechos al centro y sus dimensiones conectadas
   modelo() {
     const r = [], pines = [{ x: 0, y: 2.3, z: 0, t: "Datos y BI", sol: 1 }];
-    bloque(r, 0, 0, 9, 8, 4, (i, y) => (y === 3 ? "sol" : "blanco"));
+    bloque(r, 0, 0, 9, 8, 4, (i, y) => (y === 3 ? "sol" : "medio"));
     [["SQL", -4.3, -2.9], ["Código", 4.3, -2.9], ["IA", -4.3, 2.9], ["Negocio", 4.3, 2.9]].forEach(([t, x, z], n) => {
       bloque(r, x, z, 8, 6, 3, (i, y) => (y === 2 ? "blanco" : "cielo"));
       pines.push({ x, y: 1.75, z, t });
-      for (let i = 0; i < 42; i++) r.push({ x: 0, y: 0.22, z: 0, s: 0.55, c: n % 2 ? "cielo" : "blanco", viaje: [x, z, i / 42, n] });
+      for (let i = 0; i < 42; i++) r.push({ x: 0, y: 0.22, z: 0, s: 0.55, c: n % 2 ? "cielo" : "rosa", viaje: [x, z, i / 42, n] });
     });
     return { ancho: 13, alto: 7, giro: -0.32, alza: 0.55, cubos: r, pines };
   },
@@ -101,10 +105,10 @@ const FORMAS = {
   contacto() {
     const r = [], L = { E: ["11111", "1", "1", "1111", "1", "1", "11111"], O: ["01110", "10001", "10001", "10001", "10001", "10001", "01110"] }, u = 3 * P;
     [["E", 0], ["O", 6]].forEach(([l, x0]) => L[l].forEach((f, y) => [...f].forEach((v, x) => {
-      if (v === "1") bloque(r, (x + x0 - 6) * u, 0, 3, 3, 3, (a, b, k) => (k === 2 ? "blanco" : "cielo"), (6 - y) * u);
+      if (v === "1") bloque(r, (x + x0 - 6) * u, 0, 3, 3, 3, (a, b, k) => (k === 2 ? (l === "E" ? "cielo" : "rosa") : "medio"), (6 - y) * u);
     })));
     bloque(r, 6 * u, 0, 3, 3, 3, "sol");
-    return { ancho: 13.6, alto: 8, giro: -0.38, alza: 0.16, cubos: r };
+    return { ancho: 13.6, alto: 8, giro: -0.3, alza: 0.14, cubos: r, portal: [2 * u, 3.5 * u, 0, 1.02] };
   }
 };
 
@@ -113,7 +117,7 @@ const de = new Float32Array(N * 3), a = new Float32Array(N * 3), va = new Float3
 const giroDe = new Float32Array(N), giroA = new Float32Array(N), giroVa = new Float32Array(N);
 const tamDe = new Float32Array(N), tamA = new Float32Array(N), tamVa = new Float32Array(N);
 const demora = new Float32Array(N), plano = new Uint8Array(N), saca = new Float32Array(N), tinte = Array.from({ length: N }, () => new THREE.Color("#fff"));
-let forma = null, datos = null, reloj = 9, activo = -1, area = "Todos", pines = [];
+let listo = false, forma = null, datos = null, reloj = 9, activo = -1, area = "Todos", pines = [];
 
 function cambiar(nombre) {
   forma = nombre; datos = FORMAS[nombre]();
@@ -127,6 +131,8 @@ function cambiar(nombre) {
     demora[i] = RITMO[i] * 0.45 + (c ? c.y * 0.05 : 0);
   }
   reloj = quieto ? 9 : 0;
+  if (listo && !quieto) U.uD.value = nombre === "caos" ? 1 : 0.45;           // cada cambio llega con un estallido de color
+  portal.pasa = datos.portal ? 1 : 0; if (datos.portal) U.uPortal.value.set(...datos.portal);
   pintar();
   rotulos.textContent = "";
   pines = (datos.pines || []).map((p) => {
@@ -143,13 +149,88 @@ function pintar() {
   });
 }
 
+/* ——— Fondo líquido: vive detrás del dibujo y se apaga hacia el texto para que se lea bien ——— */
+const FONDOS = { datos: ["#07041c", 1, 1], areas: ["#04081d", 0.35, 0.7], camino: ["#0c0420", 0.3, 0.8], modelo: ["#030b1c", 0.3, 0.6], contacto: ["#0b031d", 0.8, 1], caos: ["#07041c", 1, 1] };
+const U = { uR: { value: 0 }, uAsp: { value: 1 }, uPx: { value: 1 }, uC: { value: new THREE.Vector2() }, uRad: { value: 0.6 }, uBase: { value: new THREE.Color("#07041c") }, uLiq: { value: 1 }, uOla: { value: 1 }, uD: { value: 0 },
+  uPortal: { value: new THREE.Vector4(0, 4, 0, 1.5) }, uK: { value: 0 } };
+const tela = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ uniforms: U, depthTest: false, depthWrite: false,
+  vertexShader: "varying vec2 v;void main(){v=position.xy;gl_Position=vec4(position.xy,1.,1.);}",
+  fragmentShader: `varying vec2 v;uniform float uR,uAsp,uRad,uLiq,uOla,uD;uniform vec2 uC;uniform vec3 uBase;${NEON}
+  float campo(vec2 p){ float s=0.; for(int i=0;i<7;i++){ float k=float(i),t=uR*.32; vec2 q=uC+uRad*vec2(sin(t*(.7+k*.12)+k*2.1)*1.05,cos(t*(.95-k*.07)+k*1.7)*.85); float r=uRad*(.24+.1*sin(k*3.)); s+=r*r/(dot(p-q,p-q)+.002); } return s; }
+  void main(){
+    vec2 p=v*vec2(uAsp,1.); float lejos=length(p-uC)/uRad, cerca=smoothstep(2.1,.5,lejos);
+    float e=.012,F=campo(p); vec2 g=vec2(campo(p+vec2(e,0.))-F,campo(p+vec2(0.,e))-F)/e;
+    float cuerpo=smoothstep(.96,1.06,F); float ras=min(1.,1./max(F,1.)); vec3 n=vec3(-g/(length(g)+.35)*sqrt(ras),sqrt(1.-ras*.98));      // relieve de esfera
+    vec3 tinta=neon(p.x*.24+p.y*.2+uR*.035); float brillo=pow(max(dot(n,normalize(vec3(-.4,.65,.7))),0.),22.), canto=pow(1.-n.z,1.3);
+    vec3 col=uBase+tinta*(.05+.05*sin(p.x*1.3+p.y*2.+uR*.3))*cerca;
+    col+=(tinta*smoothstep(.2,1.,F)*.10+cuerpo*(tinta*(.10+.30*canto)+brillo*.32))*uLiq*cerca;
+    for(int i=0;i<4;i++){ float k=float(i),y=sin(p.x*(1.1+k*.35)+uR*(.45+k*.14)+k*2.)*.3+(k-1.5)*.46; col+=neon(k*.22+p.x*.1+uR*.05)*(.0028/(abs(p.y-y)+.009))*uOla*(.16+.84*cerca); }
+    float o=1.-exp(-(1.-uD)*2.6); col+=neon(atan(p.y-uC.y,p.x-uC.x)*.159+uR*.1)*uD*uD*(.16*cerca+exp(-pow((lejos*.5-o)*9.,2.))*.5);
+    gl_FragColor=vec4(col*(1.-.3*smoothstep(.8,1.7,length(v))),1.);
+  }` }));
+tela.frustumCulled = false; tela.renderOrder = -9; escena.add(tela);
+
+/* ——— Portal: el polvo que flota en todo el sitio se vuelve un anillo cuando la sección lo pide ——— */
+const NP = innerWidth < 700 ? 3500 : 7000, portal = { pasa: 0 }, gp = new THREE.BufferGeometry();
+gp.setAttribute("position", new THREE.BufferAttribute(Float32Array.from({ length: NP * 3 }, (_, i) => (Math.random() - 0.5) * [26, 15, 14][i % 3] + [0, 4, -3][i % 3]), 3));
+gp.setAttribute("q", new THREE.BufferAttribute(Float32Array.from({ length: NP * 4 }, Math.random), 4));
+const polvo = new THREE.Points(gp, new THREE.ShaderMaterial({ uniforms: U, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+  vertexShader: `attribute vec4 q;uniform float uR,uPx,uK,uD;uniform vec4 uPortal;varying vec3 c;${NEON}
+  void main(){ vec3 u=position+vec3(sin(uR*.2+q.x*40.),cos(uR*.17+q.y*40.),sin(uR*.13+q.z*40.))*.5; u*=1.+uD*.35*q.x;
+    float R=uPortal.w, an=step(q.w,.66), rad=R*mix(.35+1.5*pow(q.y,.7),1.+(q.y-.5)*abs(q.y-.5)*1.1,an);
+    float a=uR*(2.1/(.4+rad/R))+(an>.5?q.z*6.2832:floor(q.z*4.)*1.5708+rad/R*1.5+q.x*.5);
+    vec3 p=uPortal.xyz+vec3(cos(a)*rad,sin(a)*rad,(q.x-.5)*.35-max(0.,R-rad)*.7); float va=step(q.x,.93), k=smoothstep(q.y*.5,q.y*.5+.5,uK)*va;
+    vec4 v=modelViewMatrix*vec4(mix(u,p,k),1.); gl_Position=projectionMatrix*v; float b=.5+.5*sin(uR*(.8+q.y*2.)+q.z*50.);
+    c=mix(mix(neon(q.z),vec3(.8,.88,1.),.4)*b*(q.x>.5?.5:0.),neon(a*.159+rad/R*.2)*.75,k); gl_PointSize=uPx*mix(.05+.07*q.w*q.w,.055,k)/-v.z; }`,
+  fragmentShader: "varying vec3 c;void main(){float r=length(gl_PointCoord-.5)*2.;gl_FragColor=vec4(c*exp(-r*r*3.4)*step(r,1.),1.);}" }));
+polvo.frustumCulled = false; grupo.add(polvo);
+
+/* ——— Rayos: cintas quebradas entre dos puntos, siempre de cara a la cámara ——— */
+const RN = 7, RP = 16, cinta = new Float32Array(RN * RP * 18), tono = new Float32Array(RN * RP * 6), vida = new Float32Array(RN), gr = new THREE.BufferGeometry();
+gr.setAttribute("position", new THREE.BufferAttribute(cinta, 3)); gr.setAttribute("h", new THREE.BufferAttribute(tono, 1));
+const rayos = new THREE.Mesh(gr, new THREE.ShaderMaterial({ transparent: true, depthTest: false, depthWrite: false, side: 2, blending: THREE.AdditiveBlending,
+  vertexShader: "attribute float h;varying float v;void main(){v=h;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}",
+  fragmentShader: `varying float v;${NEON}void main(){gl_FragColor=vec4(mix(neon(v),vec3(.85,.95,1.),.5)*1.2,1.);}` }));
+rayos.frustumCulled = false; grupo.add(rayos);
+const v1 = new THREE.Vector3(), v2 = new THREE.Vector3(), lado = new THREE.Vector3(), ojo = new THREE.Vector3(), punta = (x, y, z) => new THREE.Vector3(x, y, z), al = (x) => (Math.random() - 0.5) * x;
+function trazar(n, a, b, w = 0.028) {
+  const largo = a.distanceTo(b) || 1, pts = [];
+  for (let i = 0; i <= RP; i++) { const f = i / RP, m = Math.sin(f * Math.PI) * largo * 0.13; pts.push(punta(a.x + (b.x - a.x) * f + al(m), a.y + (b.y - a.y) * f + al(m) , a.z + (b.z - a.z) * f + al(m))); }
+  ojo.copy(camara.position); grupo.worldToLocal(ojo); const h = Math.random();
+  for (let i = 0; i < RP; i++) { const p = pts[i], s = pts[i + 1], j = (n * RP + i) * 18; lado.subVectors(s, p).cross(v1.subVectors(ojo, p)).normalize().multiplyScalar(w * (1 - (i / RP) * 0.55));
+    cinta.set([p.x - lado.x, p.y - lado.y, p.z - lado.z, p.x + lado.x, p.y + lado.y, p.z + lado.z, s.x + lado.x, s.y + lado.y, s.z + lado.z, p.x - lado.x, p.y - lado.y, p.z - lado.z, s.x + lado.x, s.y + lado.y, s.z + lado.z, s.x - lado.x, s.y - lado.y, s.z - lado.z], j); tono.fill(h, j / 3, j / 3 + 6); }
+}
+// De dónde a dónde salta la corriente en cada sección (null: esta vez, ninguno)
+const CORRIENTE = {
+  datos: () => Math.random() < 0.3 ? [punta(4.7 + al(0.6), 5.8, -1.1), punta(1.5 + al(5), 2.5 + al(1.5), al(2))] : null,
+  areas() {
+    const c = datos.cubos.find((q) => q.p === activo); if (!c) return null;
+    const k = 0.72, x = c.x + 1.5 * P, y = c.y + 1.5 * P, z = 1.5 * P + 0.75, e = (Math.random() * 4) | 0, f = [[-1, -1, 1, -1], [1, -1, 1, 1], [1, 1, -1, 1], [-1, 1, -1, -1]][e];
+    return Math.random() < 0.2 ? [punta(x, y + k, z), punta(x + al(4), y + 1.5 + Math.random(), z)] : [punta(x + f[0] * k, y + f[1] * k, z), punta(x + f[2] * k, y + f[3] * k, z)];
+  },
+  camino() { const [x, y, z, R] = datos.portal, a = Math.random() * 6.283, s = 0.6 + Math.random() * 0.8; return Math.random() < 0.55 ? [punta(x + Math.cos(a) * R, y + Math.sin(a) * R, z), punta(x + Math.cos(a + s) * R, y + Math.sin(a + s) * R, z)] : null; },
+  modelo() { const d = [[-4.3, -2.9], [4.3, -2.9], [-4.3, 2.9], [4.3, 2.9]][(Math.random() * 4) | 0]; return Math.random() < 0.75 ? [punta(d[0] * 0.3, 0.9, d[1] * 0.38), punta(d[0] * 0.75, 0.9, d[1] * 0.75)] : null; },
+  contacto() { const [x, y, z, R] = datos.portal, a = Math.random() * 6.283; return Math.random() < 0.3 ? [punta(-1.2, 1 + Math.random() * 5, 0.4), punta(0.3, 1 + Math.random() * 5, 0.4)] : Math.random() < 0.4 ? [punta(x + Math.cos(a) * R, y + Math.sin(a) * R, z), punta(x - Math.cos(a) * R, y - Math.sin(a) * R, z)] : null; }
+};
+function chispas(dt) {
+  if (quieto) { rayos.visible = false; return; }
+  for (let n = 0; n < RN; n++) if ((vida[n] -= dt) < 0) {
+    vida[n] = 0.05 + Math.random() * 0.1; const c = reloj > 1.3 && CORRIENTE[forma]?.();
+    if (c) trazar(n, c[0], c[1]); else cinta.fill(0, n * RP * 18, (n + 1) * RP * 18);
+  }
+  gr.attributes.position.needsUpdate = gr.attributes.h.needsUpdate = true;
+}
+const comp = new EffectComposer(render, new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples: 4 }));
+comp.addPass(new RenderPass(escena, camara)); comp.addPass(new UnrealBloomPass(new THREE.Vector2(4, 4), 0.34, 0.5, 0.62)); comp.addPass(new OutputPass());
+
 /* ——— Encuadre: el hueco de la sección actual manda ——— */
-const huecos = [...document.querySelectorAll("section")].map((s) => ({ s, h: s.querySelector(".hueco"), f: s.dataset.escena }));
-let W = 1, H = 1, densidad = Math.min(devicePixelRatio, 1.75), seccion = null;
+const hola = document.getElementById("hola"), huecos = [...document.querySelectorAll("section[data-escena]")].map((s) => ({ s, h: s.querySelector(".hueco"), f: s.dataset.escena }));
+let W = 1, H = 1, densidad = Math.min(devicePixelRatio, 1.5), seccion = null;
 const vista = { x: null, y: 0, d: 30, giro: 0, alza: 0.3, medio: 3 };
 function medir() {
   W = lienzo.clientWidth; H = lienzo.clientHeight;
-  render.setPixelRatio(densidad); render.setSize(W, H, false);
+  render.setPixelRatio(densidad); render.setSize(W, H, false); comp.setPixelRatio(densidad); comp.setSize(W, H);
+  U.uAsp.value = W / H; U.uPx.value = (H * densidad) / (2 * Math.tan((camara.fov * Math.PI) / 360));
   camara.aspect = W / H; camara.updateProjectionMatrix();
 }
 addEventListener("resize", medir);
@@ -220,6 +301,11 @@ function mover(dt, t) {
   camara.position.set(0, medio + Math.sin(al) * vista.d, Math.cos(al) * vista.d); camara.lookAt(0, medio, 0);
   camara.setViewOffset(W, H, W / 2 - vista.x, H / 2 - vista.y, W, H); camara.updateMatrixWorld();
 
+  U.uR.value = quieto ? 4 : t; U.uD.value *= Math.exp(-dt * 2.6); U.uK.value += (portal.pasa - U.uK.value) * (quieto ? 1 : 1 - Math.exp(-dt * 1.8));
+  const [base, liq, ola] = FONDOS[forma]; U.uBase.value.lerp(COL.set(base), k); U.uLiq.value += (liq - U.uLiq.value) * k; U.uOla.value += (ola - U.uOla.value) * k;
+  U.uC.value.set(((vista.x / W) * 2 - 1) * U.uAsp.value, 1 - (vista.y / H) * 2); U.uRad.value += (Math.min(r.width, r.height) / H * 0.95 - U.uRad.value) * k;
+  chispas(dt);
+
   const lista = datos.cubos;
   for (let i = 0; i < N; i++) {
     const j = i * 3, c = lista[i], u = Math.min(1, Math.max(0, (reloj - demora[i]) / 1.15)), e = suave(u), arco = Math.sin(u * Math.PI);
@@ -250,21 +336,24 @@ function mover(dt, t) {
   }
 }
 
-let listo = false, previo = 0, lento = 16, n = 0;
+let previo = 0, lento = 16, n = 0;
 function vivir(ms) {
   requestAnimationFrame(vivir);
   if (escenaApi.parar) return;
   const dt = Math.min(0.05, (ms - previo) / 1000 || 0.016); previo = ms;
+  const tapa = hola.getBoundingClientRect().bottom;          // mientras la apertura tapa todo, acá no se dibuja nada
+  document.body.classList.toggle("en-hola", tapa > 60);
+  if (tapa >= H * 1.02) return;
+  if (!listo && tapa < H * 0.6) { listo = true; elegir(); cambiar(seccion.f); }
   if (++n > 90) { lento += (dt * 1000 - lento) * 0.03; if (lento > 28 && densidad > 0.8 && n % 60 === 0) { densidad *= 0.84; medir(); } }
-  mover(dt, ms / 1000); render.render(escena, camara);
+  mover(dt, ms / 1000); comp.render();
 }
-const escenaApi = (window.escenaApi = { parar: false, cambiar, info: () => ({ densidad, lento, forma }), avanzar(s = 3, t0 = 5) { for (let i = 0; i < s * 20; i++) mover(0.05, t0 + i * 0.05); render.render(escena, camara); } });
+const escenaApi = (window.escenaApi = { parar: false, cambiar, info: () => ({ densidad, lento, forma }), avanzar(s = 3, t0 = 5) { if (!listo) { listo = true; elegir(); cambiar(seccion.f); } for (let i = 0; i < s * 20; i++) mover(0.05, t0 + i * 0.05); comp.render(); } });
 
 if (window.PROYECTOS) { ponerProyectos(window.PROYECTOS); activo = window.ESTADO["proyecto-activo"] ?? -1; area = window.ESTADO.area ?? "Todos"; }
 medir();
 // Al entrar: primero el desorden, después el gráfico
-cambiar("caos"); reloj = 9; mover(0.016, 0); listo = true;
+cambiar("caos"); reloj = 9; mover(0.016, 0);
 for (let i = 0; i < N; i++) tinte[i].toArray(cubos.instanceColor.array, i * 3);
-setTimeout(() => cambiar(seccion.f), quieto ? 0 : 750);
 document.fonts.ready.then(medir);
 requestAnimationFrame(vivir);

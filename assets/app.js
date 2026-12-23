@@ -99,3 +99,21 @@ fetch("projects.json")
     render(projects, "Todos");
   })
   .catch(() => { grid.innerHTML = "<p>No se pudieron cargar los proyectos. Abrí el sitio con un servidor local (ver README).</p>"; });
+
+// Los títulos se derriten y se ordenan al aparecer (filtro SVG "liquido")
+if (matchMedia("(prefers-reduced-motion: no-preference)").matches && "IntersectionObserver" in window) {
+  const mapa = document.querySelector("#liquido feDisplacementMap");
+  let turno = 0;
+  const ver = new IntersectionObserver((lista) => lista.forEach(({ target: h, isIntersecting }) => {
+    if (!isIntersecting) return;
+    ver.unobserve(h);
+    const inicio = performance.now(), mio = ++turno;
+    h.style.filter = "url(#liquido)";
+    (function paso(ms) {
+      const k = Math.min(1, Math.max(0, (ms - inicio) / 1100));
+      if (mio === turno) mapa.setAttribute("scale", (90 * (1 - k) ** 3).toFixed(1));
+      if (k < 1 && mio === turno) requestAnimationFrame(paso); else h.style.filter = "";
+    })(inicio);
+  }), { threshold: 0.6 });
+  document.querySelectorAll("h2").forEach((h) => ver.observe(h));
+}

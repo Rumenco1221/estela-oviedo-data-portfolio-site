@@ -1,5 +1,15 @@
 # Changelog
 
+## [3.0.0] - 2026-12-23
+### Added
+- Apertura "Hola, soy Estela" con partículas (`assets/hola.js`): universo, portal, explosión y nombre en neón que responde al mouse
+- Otras tres aperturas que se ven con "Ver otra apertura": colores líquidos, letras eléctricas y portal dimensional
+- Efectos por sección: esferas líquidas, rayos sobre el proyecto activo, portal en "Sobre mí" y en "Contacto", corriente entre las tablas del Stack
+### Changed
+- Paleta oscura con neones y títulos con degradado
+
+El diseño azul anterior quedó en la rama `version-2`.
+
 ## [2.0.0] - 2026-12-23
 ### Changed
 - Rediseño completo en 3D con Three.js: 1.500 cubos que forman un gráfico distinto en cada sección
