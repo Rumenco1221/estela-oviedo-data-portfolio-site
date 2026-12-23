@@ -13,8 +13,9 @@ body[data-escena=contacto]{--fondo:#0b031d}
 h1,h2,h3,p,ul,dl,dd{margin:0;padding:0}
 h1,h2{font-weight:800;line-height:1.04;letter-spacing:-.025em;text-wrap:balance}
 h1{font-size:clamp(38px,4.7vw,68px)}
-h2{font-size:clamp(36px,4.6vw,66px);padding-bottom:.12em;margin-bottom:-.12em;width:fit-content;background:var(--neon);background-size:220% 100%;background-clip:text;-webkit-background-clip:text;color:transparent;animation:fluir 9s ease-in-out infinite alternate}
-@keyframes fluir{to{background-position:100% 0}}
+h2{font-size:clamp(36px,4.6vw,66px);padding-bottom:.12em;margin-bottom:-.12em;width:fit-content;background:var(--neon);background-size:220% 100%;background-clip:text;-webkit-background-clip:text;color:transparent;background-position:60% 0;transform-origin:20% 100%}
+.gota{animation:gota 1.1s cubic-bezier(.2,.8,.2,1)}
+@keyframes gota{0%{transform:translateY(-.5em) scale(.86,2.1) skewX(-16deg);opacity:0;background-position:0 0}45%{transform:scale(1.07,.76) skewX(7deg);opacity:1}72%{transform:scale(.98,1.09) skewX(-2deg)}100%{transform:none;background-position:60% 0}}
 h3{font-weight:800;font-size:21px;line-height:1.2}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--sol);outline-offset:3px;border-radius:6px}

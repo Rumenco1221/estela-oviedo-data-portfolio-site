@@ -2,6 +2,7 @@
 // Todo ocurre en la placa de video: cada partícula conoce sus cuatro lugares y el reloj decide en cuál está.
 import * as THREE from "three";
 import { NEON } from "./neon.js";
+import { Telon } from "./telon.js";
 import { EffectComposer } from "./lib/postprocessing/EffectComposer.js";
 import { RenderPass } from "./lib/postprocessing/RenderPass.js";
 import { UnrealBloomPass } from "./lib/postprocessing/UnrealBloomPass.js";
@@ -28,7 +29,7 @@ const U = {
 };
 
 /* ——— Fondo: esferas de color líquido que se fusionan. En el modo 1 también forman las letras ——— */
-const fondo = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({
+const fondo = new Telon(new THREE.ShaderMaterial({
   uniforms: U, depthTest: false, depthWrite: false,
   vertexShader: "varying vec2 v;void main(){v=position.xy;gl_Position=vec4(position.xy,1.,1.);}",
   fragmentShader: `varying vec2 v;uniform float uR,uT,uE,uM,uDestello,uLetras,uAsp,uFuerza;uniform vec2 uCaja,uCaja0;uniform vec3 uMouse;uniform sampler2D uTexto;${NEON}
@@ -66,7 +67,7 @@ const fondo = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMate
     }
     col*=1.-.42*smoothstep(.6,1.6,length(v)); gl_FragColor=vec4(col,1.);
   }` }));
-fondo.frustumCulled = false; fondo.renderOrder = -5; escena.add(fondo);
+escena.add(fondo.malla);
 
 /* ——— Partículas ——— */
 const chico = Math.min(innerWidth, innerHeight) < 600, N = chico ? 15000 : 30000;
@@ -264,6 +265,7 @@ function medir() {
   const vertical = innerWidth / innerHeight < 0.85;
   if (vertical !== girada) { girada = vertical; escribir(); macizas(vertical); }
   render.setPixelRatio(densidad); render.setSize(W, H, false); comp.setPixelRatio(densidad); comp.setSize(W, H);
+  brillo.setSize(W * densidad * 0.5, H * densidad * 0.5); fondo.medir(W, H, modo === 1 ? densidad : Math.min(0.5, densidad * 0.4));      // las letras líquidas sí van a tamaño real
   camara.aspect = W / H; camara.updateProjectionMatrix();
   const tan = Math.tan((camara.fov * Math.PI) / 360); lejos = Math.max((ancho * 1.3) / (2 * tan * camara.aspect), (alto * 1.75) / (2 * tan));
   const medioAlto = lejos * tan;                              // media pantalla, en unidades del mundo
@@ -282,9 +284,10 @@ seccion.addEventListener("pointerdown", (e) => { if (!e.target.closest("a,button
 let t = 0, r = 0, previo = 0, n = 0, lento = 16;
 if (quieto) t = 12;
 const suave = (a, b, x) => { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
+let avisado = false;
 function rotulo() {
   const listo = t > FIN - 0.6, x = listo ? "Ver mi portafolio" : "Saltar intro"; if (entrar.textContent !== x) entrar.textContent = x; otra.hidden = !listo;
-  if (listo) try { sessionStorage.setItem("hola", "1"); } catch { /* no hace falta */ }
+  if (listo && !avisado) { avisado = true; dispatchEvent(new Event("hola-lista")); try { sessionStorage.setItem("hola", "1"); } catch { /* no hace falta */ } }
 }
 function mover(dt) {
   rotulo();
@@ -308,12 +311,13 @@ function mover(dt) {
   raton.vel *= Math.exp(-dt * 1.5); U.uFuerza.value += (raton.vel * f - U.uFuerza.value) * Math.min(1, dt * 7);
   if (!quieto) electricidad(dt, t);
 }
+function dibujar() { fondo.dibujar(render); comp.render(); }
 function vivir(ms) {
   requestAnimationFrame(vivir);
   const dt = Math.min(0.05, (ms - previo) / 1000 || 0.016); previo = ms;
   if (holaApi.parar || seccion.getBoundingClientRect().bottom < 0) return;
-  if (++n > 60) { lento += (dt * 1000 - lento) * 0.04; if (lento > 27 && densidad > 0.7 && n % 45 === 0) { densidad *= 0.82; medir(); } }
-  mover(dt); comp.render();
+  if (++n > 60) { lento += (dt * 1000 - lento) * 0.04; if (lento > 36 && densidad > 0.7 && n % 45 === 0) { densidad *= 0.82; medir(); } }
+  mover(dt); dibujar();
 }
 otra.onclick = () => { elegir((modo % 4) + 1); n = 0; };            // 4 → 1 → 2 → 3 → 4
 function elegir(m) {
@@ -321,5 +325,5 @@ function elegir(m) {
   particulas.visible = true; escribir(); medir();
   brillo.strength = m === 1 ? 0.16 : 0.45;
 }
-const holaApi = (window.holaApi = { elegir, parar: false, ir(a) { t = Math.max(0, a - 0.5); for (let i = 0; i < 10; i++) mover(0.05); comp.render(); }, raton, info: () => ({ t, densidad, lento, N }) });
+const holaApi = (window.holaApi = { elegir, parar: false, ir(a) { t = Math.max(0, a - 0.5); for (let i = 0; i < 10; i++) mover(0.05); dibujar(); }, raton, info: () => ({ t, densidad, lento, N }) });
 Promise.allSettled([document.fonts.load("800 100px Schibsted"), fetch(new URL("letras.json", import.meta.url)).then((q) => q.json()).then((d) => (tipografia = new Font(d)))]).then(() => { medir(); elegir(4); try { if (!quieto && sessionStorage.getItem("hola")) t = ESTALLA + 0.6; } catch { /* sin almacenamiento, se ve completa */ } requestAnimationFrame(vivir); holaApi.listo = true; });

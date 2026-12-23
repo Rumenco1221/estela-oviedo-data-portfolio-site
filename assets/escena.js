@@ -7,6 +7,7 @@ import { RenderPass } from "./lib/postprocessing/RenderPass.js";
 import { UnrealBloomPass } from "./lib/postprocessing/UnrealBloomPass.js";
 import { OutputPass } from "./lib/postprocessing/OutputPass.js";
 import { NEON } from "./neon.js";
+import { Telon } from "./telon.js";
 
 const N = 1500, P = 0.32;                         // cantidad de cubos y distancia entre ellos
 const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -18,6 +19,7 @@ let render;
 try { render = new THREE.WebGLRenderer({ canvas: lienzo, powerPreference: "high-performance" }); }
 catch (e) { document.documentElement.classList.add("sin3d"); throw e; }
 render.shadowMap.enabled = true;
+render.shadowMap.autoUpdate = false;              // la sombra se rehace cada tres cuadros
 render.shadowMap.type = THREE.PCFSoftShadowMap;
 render.toneMapping = THREE.NeutralToneMapping;
 document.getElementById("pista").hidden = false;
@@ -31,7 +33,7 @@ Object.assign(sol.shadow.camera, { left: -12, right: 12, top: 12, bottom: -12, n
 escena.add(sol);
 [["#ff2fa8", -8, 3, 5], ["#16d4ff", 9, 5, 4]].forEach(([c, x, y, z]) => { const l = new THREE.PointLight(c, 48, 40, 1.7); l.position.set(x, y, z); escena.add(l); });
 
-const cubos = new THREE.InstancedMesh(new RoundedBoxGeometry(0.3, 0.3, 0.3, 2, 0.045), new THREE.MeshStandardMaterial({ roughness: 0.34, metalness: 0.12 }), N);
+const cubos = new THREE.InstancedMesh(new RoundedBoxGeometry(0.3, 0.3, 0.3, 1, 0.04), new THREE.MeshStandardMaterial({ roughness: 0.34, metalness: 0.12 }), N);
 cubos.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(N * 3).fill(1), 3);
 cubos.castShadow = cubos.receiveShadow = true; cubos.frustumCulled = false; grupo.add(cubos);
 
@@ -153,7 +155,7 @@ function pintar() {
 const FONDOS = { datos: ["#07041c", 1, 1], areas: ["#04081d", 0.35, 0.7], camino: ["#0c0420", 0.3, 0.8], modelo: ["#030b1c", 0.3, 0.6], contacto: ["#0b031d", 0.8, 1], caos: ["#07041c", 1, 1] };
 const U = { uR: { value: 0 }, uAsp: { value: 1 }, uPx: { value: 1 }, uC: { value: new THREE.Vector2() }, uRad: { value: 0.6 }, uBase: { value: new THREE.Color("#07041c") }, uLiq: { value: 1 }, uOla: { value: 1 }, uD: { value: 0 },
   uPortal: { value: new THREE.Vector4(0, 4, 0, 1.5) }, uK: { value: 0 } };
-const tela = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ uniforms: U, depthTest: false, depthWrite: false,
+const tela = new Telon(new THREE.ShaderMaterial({ uniforms: U, depthTest: false, depthWrite: false,
   vertexShader: "varying vec2 v;void main(){v=position.xy;gl_Position=vec4(position.xy,1.,1.);}",
   fragmentShader: `varying vec2 v;uniform float uR,uAsp,uRad,uLiq,uOla,uD;uniform vec2 uC;uniform vec3 uBase;${NEON}
   float campo(vec2 p){ float s=0.; for(int i=0;i<7;i++){ float k=float(i),t=uR*.32; vec2 q=uC+uRad*vec2(sin(t*(.7+k*.12)+k*2.1)*1.05,cos(t*(.95-k*.07)+k*1.7)*.85); float r=uRad*(.24+.1*sin(k*3.)); s+=r*r/(dot(p-q,p-q)+.002); } return s; }
@@ -161,14 +163,14 @@ const tela = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMater
     vec2 p=v*vec2(uAsp,1.); float lejos=length(p-uC)/uRad, cerca=smoothstep(2.1,.5,lejos);
     float e=.012,F=campo(p); vec2 g=vec2(campo(p+vec2(e,0.))-F,campo(p+vec2(0.,e))-F)/e;
     float cuerpo=smoothstep(.96,1.06,F); float ras=min(1.,1./max(F,1.)); vec3 n=vec3(-g/(length(g)+.35)*sqrt(ras),sqrt(1.-ras*.98));      // relieve de esfera
-    vec3 tinta=neon(p.x*.24+p.y*.2+uR*.035); float brillo=pow(max(dot(n,normalize(vec3(-.4,.65,.7))),0.),22.), canto=pow(1.-n.z,1.3);
+    vec3 tinta=neon(p.x*.24+p.y*.2+uR*.035); float brillo=pow(max(dot(n,normalize(vec3(-.4,.65,.7))),0.),22.)*smoothstep(.05,.2,ras), canto=pow(1.-n.z,1.3);
     vec3 col=uBase+tinta*(.05+.05*sin(p.x*1.3+p.y*2.+uR*.3))*cerca;
     col+=(tinta*smoothstep(.2,1.,F)*.10+cuerpo*(tinta*(.10+.30*canto)+brillo*.32))*uLiq*cerca;
     for(int i=0;i<4;i++){ float k=float(i),y=sin(p.x*(1.1+k*.35)+uR*(.45+k*.14)+k*2.)*.3+(k-1.5)*.46; col+=neon(k*.22+p.x*.1+uR*.05)*(.0028/(abs(p.y-y)+.009))*uOla*(.16+.84*cerca); }
     float o=1.-exp(-(1.-uD)*2.6); col+=neon(atan(p.y-uC.y,p.x-uC.x)*.159+uR*.1)*uD*uD*(.16*cerca+exp(-pow((lejos*.5-o)*9.,2.))*.5);
     gl_FragColor=vec4(col*(1.-.3*smoothstep(.8,1.7,length(v))),1.);
   }` }));
-tela.frustumCulled = false; tela.renderOrder = -9; escena.add(tela);
+escena.add(tela.malla);
 
 /* ——— Portal: el polvo que flota en todo el sitio se vuelve un anillo cuando la sección lo pide ——— */
 const NP = innerWidth < 700 ? 3500 : 7000, portal = { pasa: 0 }, gp = new THREE.BufferGeometry();
@@ -220,8 +222,8 @@ function chispas(dt) {
   }
   gr.attributes.position.needsUpdate = gr.attributes.h.needsUpdate = true;
 }
-const comp = new EffectComposer(render, new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples: 4 }));
-comp.addPass(new RenderPass(escena, camara)); comp.addPass(new UnrealBloomPass(new THREE.Vector2(4, 4), 0.34, 0.5, 0.62)); comp.addPass(new OutputPass());
+const comp = new EffectComposer(render, new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples: 2 })), brillo = new UnrealBloomPass(new THREE.Vector2(4, 4), 0.34, 0.5, 0.62);
+comp.addPass(new RenderPass(escena, camara)); comp.addPass(brillo); comp.addPass(new OutputPass());
 
 /* ——— Encuadre: el hueco de la sección actual manda ——— */
 const hola = document.getElementById("hola"), huecos = [...document.querySelectorAll("section[data-escena]")].map((s) => ({ s, h: s.querySelector(".hueco"), f: s.dataset.escena }));
@@ -230,6 +232,7 @@ const vista = { x: null, y: 0, d: 30, giro: 0, alza: 0.3, medio: 3 };
 function medir() {
   W = lienzo.clientWidth; H = lienzo.clientHeight;
   render.setPixelRatio(densidad); render.setSize(W, H, false); comp.setPixelRatio(densidad); comp.setSize(W, H);
+  brillo.setSize(W * densidad * 0.5, H * densidad * 0.5); tela.medir(W, H, Math.min(0.5, densidad * 0.45));
   U.uAsp.value = W / H; U.uPx.value = (H * densidad) / (2 * Math.tan((camara.fov * Math.PI) / 360));
   camara.aspect = W / H; camara.updateProjectionMatrix();
 }
@@ -336,6 +339,8 @@ function mover(dt, t) {
   }
 }
 
+let cuadro = 0;
+function dibujar() { if (cuadro++ % 3 === 0 || quieto) render.shadowMap.needsUpdate = true; tela.dibujar(render); comp.render(); }
 let previo = 0, lento = 16, n = 0;
 function vivir(ms) {
   requestAnimationFrame(vivir);
@@ -345,10 +350,10 @@ function vivir(ms) {
   document.body.classList.toggle("en-hola", tapa > 60);
   if (tapa >= H * 1.02) return;
   if (!listo && tapa < H * 0.6) { listo = true; elegir(); cambiar(seccion.f); }
-  if (++n > 90) { lento += (dt * 1000 - lento) * 0.03; if (lento > 28 && densidad > 0.8 && n % 60 === 0) { densidad *= 0.84; medir(); } }
-  mover(dt, ms / 1000); comp.render();
+  if (++n > 90) { lento += (dt * 1000 - lento) * 0.03; if (lento > 36 && densidad > 0.7 && n % 60 === 0) { densidad *= 0.84; medir(); } }
+  mover(dt, ms / 1000); dibujar();
 }
-const escenaApi = (window.escenaApi = { parar: false, cambiar, info: () => ({ densidad, lento, forma }), avanzar(s = 3, t0 = 5) { if (!listo) { listo = true; elegir(); cambiar(seccion.f); } for (let i = 0; i < s * 20; i++) mover(0.05, t0 + i * 0.05); comp.render(); } });
+const escenaApi = (window.escenaApi = { parar: false, cambiar, info: () => ({ densidad, lento, forma }), avanzar(s = 3, t0 = 5) { if (!listo) { listo = true; elegir(); cambiar(seccion.f); } for (let i = 0; i < s * 20; i++) mover(0.05, t0 + i * 0.05); dibujar(); } });
 
 if (window.PROYECTOS) { ponerProyectos(window.PROYECTOS); activo = window.ESTADO["proyecto-activo"] ?? -1; area = window.ESTADO.area ?? "Todos"; }
 medir();
@@ -356,4 +361,4 @@ medir();
 cambiar("caos"); reloj = 9; mover(0.016, 0);
 for (let i = 0; i < N; i++) tinte[i].toArray(cubos.instanceColor.array, i * 3);
 document.fonts.ready.then(medir);
-requestAnimationFrame(vivir);
+render.compileAsync(escena, camara).finally(() => requestAnimationFrame(vivir));

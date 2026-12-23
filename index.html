@@ -17,7 +17,11 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#05030f">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%231e3a8a%22/%3E%3Ctext x=%2250%22 y=%2266%22 font-size=%2248%22 text-anchor=%22middle%22 fill=%22white%22 font-family=%22sans-serif%22 font-weight=%22bold%22%3EEO%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="assets/styles.css?v=4">
+  <link rel="stylesheet" href="assets/styles.css?v=5">
+  <script type="importmap">{"imports":{"three":"./assets/lib/three.module.min.js"}}</script>
+  <link rel="modulepreload" href="assets/lib/three.module.min.js">
+  <link rel="modulepreload" href="assets/lib/three.core.min.js">
+  <link rel="preload" href="assets/fuentes/schibsted-grotesk-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -39,7 +43,6 @@
 <a class="saltar" href="#proyectos">Saltar a proyectos</a>
 <canvas id="escena" aria-hidden="true"></canvas>
 <div id="rotulos" aria-hidden="true"></div>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="liquido" x="-10%" y="-40%" width="120%" height="180%"><feTurbulence type="fractalNoise" baseFrequency=".012 .03" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="0" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
 
 <header>
   <a class="logo" href="#hola" aria-label="Estela Oviedo, inicio">EO<i>.</i></a>
@@ -129,9 +132,15 @@
 
 <footer>© <span id="year"></span> Estela Oviedo Cortez. Hecho con HTML, CSS, JavaScript y Three.js, publicado en GitHub Pages.</footer>
 
-<script src="assets/app.js?v=4"></script>
-<script type="importmap">{"imports":{"three":"./assets/lib/three.module.min.js"}}</script>
-<script type="module" src="assets/hola.js?v=4"></script>
-<script type="module" src="assets/escena.js?v=4"></script>
+<script src="assets/app.js?v=5"></script>
+<script type="module">
+  // Primero la apertura; el gráfico de cubos se carga al terminar o apenas la persona baja
+  let pedida = false;
+  const escena = () => { if (!pedida) { pedida = true; removeEventListener("scroll", escena); import("./assets/escena.js?v=5").catch(console.warn); } };
+  addEventListener("scroll", escena, { passive: true });
+  addEventListener("hola-lista", escena);
+  if (scrollY > 0 || location.hash) escena();
+  import("./assets/hola.js?v=5").catch(escena);
+</script>
 </body>
 </html>
