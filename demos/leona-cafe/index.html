@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Leona Café</title>
+<meta name="claude:search" content="Web 3D de Leona Café, cafetería de Entre Ríos 2411, Mar del Plata. Se recorre el local en 3D con una tacita animada que camina por la barra: logo dorado de la leona, cuadros con fotos, estante de tazas, comida, horarios, carta y pedidos por WhatsApp. Paredes verde lima, estilo retro. Sitio de cafetería hecho con Three.js.">
+<meta name="description" content="Leona Café, el café de todas tus mañanas. Entre Ríos 2411, Mar del Plata. Desayunos, almuerzos y café.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Leona Café">
+<meta property="og:description" content="El café de todas tus mañanas. Entre Ríos 2411, Mar del Plata.">
+<meta property="og:url" content="https://estela-oviedo-data.github.io/estela-oviedo-data-portfolio-site/demos/leona-cafe/">
+<meta property="og:image" content="https://estela-oviedo-data.github.io/estela-oviedo-data-portfolio-site/demos/leona-cafe/compartir.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#A9D044">
+<link rel="icon" href="./icono.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Figtree:wght@400;500;600&display=swap">
+  <script type="module" crossorigin src="./assets/index-CcDr1sV1.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-Dl6vvCp4.css">
+</head>
+<body>
+<canvas id="escena" aria-hidden="true"></canvas>
+<a class="saltar" href="#carta">Saltar a la carta</a>
+<header><a class="marca" href="#inicio">Leona</a>
+  <nav aria-label="Principal"><a href="#carta">Carta</a><a href="#visita">Dónde estamos</a><a class="pedir" href="https://wa.me/message/ZH425YHC6BYJE1" target="_blank" rel="noopener">Pedir</a></nav></header>
+
+<main>
+  <section id="inicio" data-x="0" data-y="3.05" data-lejos="10.9" data-lado="1">
+    <div class="portada"><h1><span id="good">Good</span> cafecito</h1>
+      <p>Leona, el café de todas tus mañanas. En Entre Ríos 2411, Mar del Plata.</p>
+      <div class="acciones"><a class="boton" href="https://wa.me/message/ZH425YHC6BYJE1" target="_blank" rel="noopener">Hacé tu pedido</a><a class="boton claro" href="#momentos">Entrá al local</a></div></div>
+  </section>
+
+  <section id="momentos" data-x="11" data-y="2.7" data-lejos="12" data-lado="-1">
+    <div class="afiche der"><h2>Momentos de Leona</h2><p>Tocá un cuadro de la pared para verlo de cerca.</p><div id="miniaturas"></div></div>
+  </section>
+
+  <section id="tazas" data-x="21" data-y="2.45" data-lejos="10.6" data-lado="1">
+    <div class="afiche izq"><h2>¿Qué taza te toca hoy?</h2><p>Tocá una del estante para hacerla girar.</p></div>
+  </section>
+
+  <section id="carta" data-x="29.4" data-y="2.05" data-lejos="9.9" data-lado="-1">
+    <div class="afiche der ancho"><h2>La carta</h2>
+      <div id="solapas" role="group" aria-label="Partes de la carta"></div><ul id="platos" aria-live="polite"></ul>
+      <a class="boton" href="https://queresto.com/leonacafe/" target="_blank" rel="noopener">Ver carta y precios</a></div>
+  </section>
+
+  <section id="visita" data-x="38" data-y="2.65" data-lejos="9" data-lado="1">
+    <div class="afiche izq"><h2 id="estado">Te esperamos</h2>
+      <dl><div><dt>Lunes a viernes</dt><dd>7:30 a 15:00</dd></div><div><dt>Sábados</dt><dd>8:00 a 13:00</dd></div><div><dt>Domingos</dt><dd>Cerrado</dd></div><div><dt>Teléfono</dt><dd><a href="tel:+542233011019">223 301-1019</a></dd></div></dl>
+      <div class="acciones"><a class="boton" href="https://www.google.com/maps/search/?api=1&query=Leona+Caf%C3%A9+Entre+R%C3%ADos+2411+Mar+del+Plata" target="_blank" rel="noopener">Cómo llegar</a><a class="boton claro" href="https://www.instagram.com/leona.cafe/" target="_blank" rel="noopener">Instagram</a></div>
+      <button id="pausa" class="texto" type="button">Pausar animación</button></div>
+  </section>
+</main>
+<footer><p>Leona Café, Entre Ríos 2411, Mar del Plata</p><p>Diseño y desarrollo: <a href="https://github.com/estela-oviedo-data" target="_blank" rel="noopener">Estela Oviedo Cortez</a></p></footer>
+<dialog id="visor" aria-label="Foto ampliada"><img id="visor-foto" alt=""><p id="visor-texto"></p><div class="acciones"><button id="otra" class="boton" type="button">Siguiente</button><button id="cerrar" class="boton claro" type="button">Cerrar</button></div></dialog>
+</body>
+</html>
