@@ -4,7 +4,7 @@ const GITHUB_USER = "estela-oviedo-data"; // ← cambiá por tu usuario de GitHu
 // Enlace para redes (…/demo/): mismo portafolio, sin botones que lleven al código
 const SOLO_DEMO = new URLSearchParams(location.search).get("ver") === "demo";
 if (SOLO_DEMO) document.querySelectorAll('a[href*="github.com"]').forEach((a) => a.remove());
-const enlaceDemo = (url) => (SOLO_DEMO && url.includes("/estela-oviedo-data-portfolio-site/demos/") ? url + "?ver=demo" : url);
+const enlaceDemo = (url) => (SOLO_DEMO && url.includes("estela-oviedo-data.github.io/") ? url + "?ver=demo" : url);
 
 const grid = document.getElementById("grid");
 const filters = document.getElementById("filters");
