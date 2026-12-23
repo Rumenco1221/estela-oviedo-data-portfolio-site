@@ -2,6 +2,8 @@
   {
     "name": "Rosario de Luz · App 3D",
     "repo": "rosario-de-luz",
+    "image": "assets/proyectos/rosario-de-luz.webp",
+    "focus": "22% 0",
     "demo": "https://estela-oviedo-data.github.io/estela-oviedo-data-portfolio-site/demos/rosario-de-luz/",
     "code": "https://github.com/estela-oviedo-data/estela-oviedo-data-portfolio-site/tree/main/demos/rosario-de-luz",
     "area": "Web",
@@ -19,6 +21,8 @@
   {
     "name": "Leona Café · Recorrido 3D",
     "repo": "leona-cafe",
+    "image": "assets/proyectos/leona-cafe.webp",
+    "focus": "20% 50%",
     "demo": "https://estela-oviedo-data.github.io/estela-oviedo-data-portfolio-site/demos/leona-cafe/",
     "private": true,
     "area": "Web",
@@ -30,6 +34,8 @@
   {
     "name": "Nexus Digital · Agencia 3D",
     "repo": "nexus-digital",
+    "image": "assets/proyectos/nexus-digital.webp",
+    "focus": "70% 50%",
     "demo": "https://estela-oviedo-data.github.io/estela-oviedo-data-portfolio-site/demos/nexus-digital/",
     "private": true,
     "area": "Web",
@@ -41,6 +47,8 @@
   {
     "name": "Pupitos Petshop · Inicio 3D",
     "repo": "pupitos-petshop",
+    "image": "assets/proyectos/pupitos-petshop.webp",
+    "focus": "55% 50%",
     "demo": "https://estela-oviedo-data.github.io/pupitos-petshop/inicio-3d/",
     "area": "Web",
     "summary": "Página de inicio en 3D para un petshop: partículas que forman una galaxia espiral, un planeta con anillo y el nombre del local, con viajes en remolino, resplandor (bloom) y diseño responsive.",
@@ -51,6 +59,7 @@
   {
     "name": "RENALIA · App para pacientes renales",
     "repo": "renalia",
+    "image": "assets/proyectos/renalia.webp",
     "demo": "https://estela-oviedo-data.github.io/estela-oviedo-data-portfolio-site/demos/renalia/",
     "private": true,
     "area": "HealthTech",
@@ -62,6 +71,8 @@
   {
     "name": "ElectroHogar · Dashboard de ventas",
     "repo": "ElectroHogar-Dashboard-Ventas",
+    "image": "assets/proyectos/electrohogar.webp",
+    "focus": "0% 0",
     "area": "Power BI",
     "summary": "22.000 transacciones de una cadena de electrodomésticos: limpieza de datos en Python y Power Query (duplicados, 3 formatos de fecha, metas mal cargadas), KPIs en DAX y pronóstico a 12 meses.",
     "tech": ["Power BI", "DAX", "Power Query", "Python", "pandas"],
@@ -71,6 +82,8 @@
   {
     "name": "AI Data Analyst Agent",
     "repo": "ai-data-analyst-agent-text-to-sql",
+    "image": "assets/proyectos/ai-data-analyst-agent-text-to-sql.webp",
+    "focus": "0% 0",
     "area": "IA",
     "summary": "Preguntas en español → SQL seguro → respuesta de negocio. Capa semántica, abstención cuando faltan datos, guardrails, auditoría y evaluaciones en CI.",
     "tech": ["Python", "SQL", "Claude API", "SQLite", "GitHub Actions"],
@@ -80,6 +93,8 @@
   {
     "name": "Retail KPI Semantic Model",
     "repo": "powerbi-retail-kpi-semantic-model",
+    "image": "assets/proyectos/powerbi-retail-kpi-semantic-model.webp",
+    "focus": "0% 0",
     "area": "Power BI",
     "summary": "Modelo estrella listo para Copilot: Power Query parametrizado, calendario dinámico, 24 medidas DAX y valores de validación calculados en Python.",
     "tech": ["Power BI", "DAX", "Power Query", "Modelado de datos"],
@@ -89,6 +104,8 @@
   {
     "name": "SQL Revenue Intelligence",
     "repo": "sql-revenue-intelligence-cohorts-rfm",
+    "image": "assets/proyectos/sql-revenue-intelligence-cohorts-rfm.webp",
+    "focus": "0% 0",
     "area": "SQL",
     "summary": "Retención por cohortes, segmentación RFM, LTV por canal, crecimiento mensual y Pareto con CTE y funciones de ventana. Consultas documentadas y testeadas.",
     "tech": ["SQL", "Window functions", "SQLite", "Python", "pytest"],
@@ -98,6 +115,8 @@
   {
     "name": "Excel Report Autopilot",
     "repo": "excel-report-autopilot-python",
+    "image": "assets/proyectos/excel-report-autopilot-python.webp",
+    "focus": "0% 0",
     "area": "Automatización",
     "summary": "Consolida Excel y CSV de sucursales con encabezados distintos, valida 5 reglas de calidad de datos y genera el reporte ejecutivo con formato y el resumen para email.",
     "tech": ["Python", "pandas", "openpyxl", "Jinja2", "Excel"],
@@ -107,6 +126,8 @@
   {
     "name": "SQL Ventas Analytics",
     "repo": "sql-ventas-analytics",
+    "image": "assets/proyectos/sql-ventas-analytics.webp",
+    "focus": "0% 0",
     "area": "SQL",
     "summary": "15 consultas de negocio sobre una base de ventas: JOIN, CTE, subconsultas y funciones de ventana, con tests automatizados.",
     "tech": ["SQL", "SQLite", "Python"],
@@ -116,6 +137,8 @@
   {
     "name": "API de Tareas",
     "repo": "api-tareas-fastapi",
+    "image": "assets/proyectos/api-tareas-fastapi.webp",
+    "focus": "0% 0",
     "area": "Backend",
     "summary": "API REST en Python con registro e inicio de sesión (JWT), base de datos SQLite, CRUD de tareas y tests con pytest.",
     "tech": ["Python", "FastAPI", "JWT", "SQLite", "pytest"],
@@ -125,6 +148,8 @@
   {
     "name": "Fuga Neón",
     "repo": "fuga-neon",
+    "image": "assets/proyectos/fuga-neon.webp",
+    "focus": "50% 50%",
     "demo": "https://estela-oviedo-data.github.io/fuga-neon/",
     "area": "Web",
     "summary": "Juego arcade en JavaScript puro y Canvas: ciudad generada con semilla, patrulleros con pathfinding (BFS) y 30 tests con integración continua.",
@@ -135,6 +160,8 @@
   {
     "name": "Portfolio Neón",
     "repo": "portfolio-neon",
+    "image": "assets/proyectos/portfolio-neon.webp",
+    "focus": "25% 50%",
     "demo": "https://estela-oviedo-data.github.io/portfolio-neon/",
     "area": "Web",
     "summary": "Mi portfolio de desarrollo web, hecho desde cero: proyectos filtrables, animaciones en canvas y diseño responsive.",
@@ -145,10 +172,16 @@
   {
     "name": "Data Portfolio Site",
     "repo": "estela-oviedo-data-portfolio-site",
+    "image": "assets/proyectos/portafolio.webp",
     "area": "Web",
-    "summary": "Este sitio: portafolio estático, accesible y sin dependencias, alimentado por un JSON y publicado con GitHub Pages.",
-    "tech": ["HTML", "CSS", "JavaScript", "GitHub Pages"],
-    "metric": "0 dependencias",
+    "summary": "Este mismo sitio: un gráfico 3D que se reordena en cada sección y muestra los proyectos por área, leídos de un JSON y publicados solos con GitHub Actions.",
+    "tech": [
+      "Three.js",
+      "JavaScript",
+      "CSS",
+      "GitHub Actions"
+    ],
+    "metric": "1.500 cubos ordenados con datos reales",
     "date": "2026-11-26"
   }
 ]

@@ -12,8 +12,12 @@
   <meta property="og:url" content="https://estela-oviedo-data.github.io/estela-oviedo-data-portfolio-site/">
   <meta property="og:title" content="Estela Oviedo Cortez · Analista de Datos Jr y Desarrolladora Web">
   <meta property="og:description" content="Proyectos reales de Power BI, SQL, Python, automatización e IA aplicada al negocio.">
+  <meta property="og:locale" content="es_AR">
+  <meta property="og:image" content="https://estela-oviedo-data.github.io/estela-oviedo-data-portfolio-site/assets/compartir.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#1d3fd8">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%231e3a8a%22/%3E%3Ctext x=%2250%22 y=%2266%22 font-size=%2248%22 text-anchor=%22middle%22 fill=%22white%22 font-family=%22sans-serif%22 font-weight=%22bold%22%3EEO%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="assets/styles.css">
+  <link rel="stylesheet" href="assets/styles.css?v=2">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -31,79 +35,95 @@
   }
   </script>
 </head>
-<body>
-  <a class="skip" href="#proyectos">Saltar a proyectos</a>
-  <header class="hero">
-    <nav class="nav">
-      <span class="logo">EO<span>.</span></span>
-      <div>
-        <a href="#proyectos">Proyectos</a>
-        <a href="#sobre-mi">Sobre mí</a>
-        <a href="#stack">Stack</a>
-        <a href="#contacto">Contacto</a>
+<body data-escena="datos">
+<a class="saltar" href="#proyectos">Saltar a proyectos</a>
+<canvas id="escena" aria-hidden="true"></canvas>
+<div id="rotulos" aria-hidden="true"></div>
+
+<header>
+  <a class="logo" href="#inicio" aria-label="Estela Oviedo, inicio">EO<i>.</i></a>
+  <nav aria-label="Secciones">
+    <a href="#proyectos">Proyectos</a>
+    <a href="#sobre-mi">Sobre mí</a>
+    <a href="#stack">Stack</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+</header>
+
+<main>
+  <section id="inicio" data-escena="datos">
+    <div>
+      <p class="rol">Analista de Datos Jr y Desarrolladora Web en Mar del Plata, Argentina</p>
+      <h1>Convierto datos desordenados en decisiones y tareas repetitivas en sistemas.</h1>
+      <p class="bajada">Soy Estela Oviedo Cortez. Limpio y valido datos, diseño modelos y dashboards en Power BI, escribo SQL y automatizo reportes con Python. Vengo de la administración (UTN) y hoy curso la Carrera de Data Analytics en Coderhouse.</p>
+      <div class="botones">
+        <a class="boton sol" href="#proyectos">Ver proyectos</a>
+        <a class="boton" href="https://www.linkedin.com/in/estela-oviedo-cortez-796303228" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="boton" href="https://github.com/estela-oviedo-data" target="_blank" rel="noopener">GitHub</a>
       </div>
-    </nav>
-    <div class="hero-body">
-      <p class="eyebrow">Analista de Datos Jr · Desarrolladora Web · Mar del Plata, Argentina</p>
-      <h1>Convierto datos desordenados en <em>decisiones</em> y tareas repetitivas en <em>sistemas</em>.</h1>
-      <p class="lead">Soy Estela Oviedo Cortez. Limpio y valido datos, diseño modelos y dashboards en Power BI, escribo SQL y automatizo reportes con Python. Vengo de la administración (UTN) y hoy curso la Carrera de Data Analytics en Coderhouse.</p>
-      <div class="cta">
-        <a class="btn primary" href="#proyectos">Ver proyectos</a>
-        <a class="btn" href="https://www.linkedin.com/in/estela-oviedo-cortez-796303228" target="_blank" rel="noopener">LinkedIn</a>
-        <a class="btn" href="https://github.com/estela-oviedo-data" target="_blank" rel="noopener">GitHub</a>
-      </div>
-      <dl class="stats" id="stats"></dl>
+      <dl id="stats"></dl>
+      <p class="pista" id="pista" hidden>Tocá el gráfico para desordenar los datos y ver cómo se vuelven a ordenar.</p>
     </div>
-  </header>
+    <div class="hueco toca"></div>
+  </section>
 
-  <main>
-    <section id="proyectos">
-      <div class="section-head">
-        <h2>Proyectos</h2>
-        <div class="filters" role="group" aria-label="Filtrar por área" id="filters"></div>
-      </div>
-      <div class="grid" id="grid" aria-live="polite"></div>
-    </section>
+  <section id="proyectos" data-escena="areas">
+    <div class="fijo">
+      <h2>Proyectos</h2>
+      <div id="filters" role="group" aria-label="Filtrar por área"></div>
+      <div class="hueco toca"></div>
+      <p class="pista">Cada bloque es un proyecto y cada columna, un área. El amarillo es el que estás viendo.</p>
+    </div>
+    <div id="grid" aria-live="polite"></div>
+  </section>
 
-    <section id="sobre-mi">
+  <section id="sobre-mi" data-escena="camino">
+    <div class="hueco"></div>
+    <div>
       <h2>Sobre mí</h2>
-      <div class="about">
-        <div>
-          <p>Me formé en Administración en la UTN y trabajé en marketing digital, donde empecé a seguir métricas y armar reportes de resultados. Esa curiosidad por los números me llevó al análisis de datos.</p>
-          <p>Hoy trabajo con Power BI, Power Query, DAX, SQL, Python y Excel: limpio y valido datos, armo modelos estrella, defino KPIs y diseño tableros que ayudan a decidir. También desarrollo sitios y herramientas web con JavaScript, y automatizo tareas repetitivas con Python.</p>
-          <p><strong>Busco mi primer rol</strong> como Analista de Datos, Analista BI o Desarrolladora Web Jr, en remoto o en Mar del Plata. También tomo proyectos freelance de dashboards, automatización de reportes y sitios web para pymes.</p>
-        </div>
-        <div class="stack">
-          <div><h3>Carrera de Data Analytics</h3><p>Coderhouse · oct. 2026 a abr. 2027 (en curso). Excel, Tableau y Power BI, con proyecto integrador final.</p></div>
-          <div><h3>Administración</h3><p>Universidad Tecnológica Nacional (UTN). Costos, procesos y gestión: la mirada de negocio detrás de cada análisis.</p></div>
-        </div>
+      <p class="bajada">Me formé en Administración en la UTN y trabajé en marketing digital, donde empecé a seguir métricas y armar reportes de resultados. Esa curiosidad por los números me llevó al análisis de datos.</p>
+      <p class="bajada">Hoy trabajo con Power BI, Power Query, DAX, SQL, Python y Excel: limpio y valido datos, armo modelos estrella, defino KPIs y diseño tableros que ayudan a decidir. También desarrollo sitios y herramientas web con JavaScript, y automatizo tareas repetitivas con Python.</p>
+      <p class="bajada"><strong>Busco mi primer rol</strong> como Analista de Datos, Analista BI o Desarrolladora Web Jr, en remoto o en Mar del Plata. También tomo proyectos freelance de dashboards, automatización de reportes y sitios web para pymes.</p>
+      <div class="lista">
+        <div><h3>Carrera de Data Analytics</h3><p>Coderhouse · oct. 2026 a abr. 2027 (en curso). Excel, Tableau y Power BI, con proyecto integrador final.</p></div>
+        <div><h3>Administración</h3><p>Universidad Tecnológica Nacional (UTN). Costos, procesos y gestión: la mirada de negocio detrás de cada análisis.</p></div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section id="stack">
+  <section id="stack" data-escena="modelo">
+    <div>
       <h2>Stack</h2>
-      <div class="stack">
-        <div><h3>Datos y BI</h3><p>Power BI · DAX · Power Query (M) · modelado estrella · Excel avanzado · ETL · limpieza de datos</p></div>
-        <div><h3>SQL</h3><p>JOIN · CTE · subconsultas · funciones de ventana · cohortes · segmentación RFM</p></div>
-        <div><h3>Código</h3><p>Python · pandas · openpyxl · pytest · JavaScript · HTML · CSS · Git y GitHub · GitHub Actions</p></div>
-        <div><h3>IA</h3><p>Agentes · text-to-SQL · Claude / OpenAI APIs · guardrails · evaluaciones</p></div>
-        <div><h3>Negocio</h3><p>KPIs · retención · rentabilidad · automatización de reportes · control de gestión</p></div>
+      <div class="lista">
+        <div><h3>Datos y BI</h3><p>Power BI, DAX, Power Query (M), modelado estrella, Excel avanzado, ETL y limpieza de datos</p></div>
+        <div><h3>SQL</h3><p>JOIN, CTE, subconsultas, funciones de ventana, cohortes y segmentación RFM</p></div>
+        <div><h3>Código</h3><p>Python, pandas, openpyxl, pytest, JavaScript, Three.js, HTML, CSS, Git y GitHub, GitHub Actions</p></div>
+        <div><h3>IA</h3><p>Agentes, text-to-SQL, Claude / OpenAI APIs, guardrails y evaluaciones</p></div>
+        <div><h3>Negocio</h3><p>KPIs, retención, rentabilidad, automatización de reportes y control de gestión</p></div>
       </div>
-    </section>
+    </div>
+    <div class="hueco"></div>
+  </section>
 
-    <section id="contacto" class="contact">
+  <section id="contacto" data-escena="contacto">
+    <div>
       <h2>¿Trabajamos juntos?</h2>
-      <p>Disponible para puestos de Analista de Datos, Analista BI o Desarrolladora Web Jr (remoto o Mar del Plata) y para proyectos freelance.</p>
-      <div class="cta">
-        <a class="btn primary" href="mailto:oviedoestella17@gmail.com">oviedoestella17@gmail.com</a>
-        <a class="btn" href="https://www.linkedin.com/in/estela-oviedo-cortez-796303228" target="_blank" rel="noopener">LinkedIn</a>
-        <a class="btn" href="https://github.com/estela-oviedo-data" target="_blank" rel="noopener">GitHub</a>
-        <a class="btn" href="https://estela-oviedo-data.github.io/portfolio-neon/" target="_blank" rel="noopener">Portfolio de desarrollo web</a>
+      <p class="bajada">Disponible para puestos de Analista de Datos, Analista BI o Desarrolladora Web Jr (remoto o Mar del Plata) y para proyectos freelance.</p>
+      <a class="correo" href="mailto:oviedoestella17@gmail.com">oviedoestella17@gmail.com</a>
+      <div class="botones">
+        <a class="boton" href="https://www.linkedin.com/in/estela-oviedo-cortez-796303228" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="boton" href="https://github.com/estela-oviedo-data" target="_blank" rel="noopener">GitHub</a>
+        <a class="boton" href="https://estela-oviedo-data.github.io/portfolio-neon/" target="_blank" rel="noopener">Portfolio de desarrollo web</a>
       </div>
-    </section>
-  </main>
+    </div>
+    <div class="hueco toca"></div>
+  </section>
+</main>
 
-  <footer>© <span id="year"></span> Estela Oviedo Cortez · Hecho con HTML, CSS y JavaScript · Publicado en GitHub Pages</footer>
-  <script src="assets/app.js"></script>
+<footer>© <span id="year"></span> Estela Oviedo Cortez. Hecho con HTML, CSS, JavaScript y Three.js, publicado en GitHub Pages.</footer>
+
+<script src="assets/app.js?v=2"></script>
+<script type="importmap">{"imports":{"three":"./assets/lib/three.module.min.js"}}</script>
+<script type="module" src="assets/escena.js?v=2"></script>
 </body>
 </html>

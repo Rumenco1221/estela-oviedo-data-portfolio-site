@@ -1,5 +1,16 @@
 # Changelog
 
+## [2.0.0] - 2026-12-23
+### Changed
+- Rediseño completo en 3D con Three.js: 1.500 cubos que forman un gráfico distinto en cada sección
+- El gráfico de proyectos se arma con `projects.json`: una columna por área y un bloque por proyecto
+### Added
+- Imagen en cada tarjeta (`image` y `focus` en `projects.json`)
+- Versión sin 3D para equipos sin WebGL y respeto por `prefers-reduced-motion`
+- Imagen para compartir en redes (`assets/compartir.jpg`)
+
+La versión anterior quedó guardada en la rama `version-1`.
+
 ## [1.5.1] - 2026-12-23
 ### Changed
 - Rosario de Luz: botón de instalar siempre visible y pasos para cada dispositivo
