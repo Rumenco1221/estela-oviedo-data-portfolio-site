@@ -1,6 +1,6 @@
 /* Guarda la app en el dispositivo para que abra sin internet.
    Al cambiar cualquier archivo, subí el número de VERSION. */
-const VERSION = 'rosario-de-luz-1';
+const VERSION = 'rosario-de-luz-2';
 const A = './lib/three/addons/';
 const ARCHIVOS = ['./', './app.js', './manifest.webmanifest', './iconos/icono.svg', './iconos/icono-192.png',
   './fuentes/marcellus-latin-400-normal.woff2', ...[400, 600, 700].map(p => `./fuentes/mulish-latin-${p}-normal.woff2`),

@@ -18,7 +18,7 @@
 
 ## Es una app instalable (PWA)
 
-Se instala desde el navegador en Android, Windows y Mac con "Instalar la app", y en iPhone con Compartir → "Agregar a inicio". Después de la primera visita funciona sin internet.
+Se instala desde el navegador en Android, Windows y Mac con el botón "Instalar app", y en iPhone con Compartir → "Agregar a inicio". Después de la primera visita funciona sin internet.
 
 ## Tecnología
 

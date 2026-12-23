@@ -6,15 +6,29 @@ const instalada = matchMedia('(display-mode: standalone)').matches || navigator.
 // 1. Sin internet
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(e => console.warn('Sin modo offline:', e.message));
 
-// 2. Botón de instalar: solo aparece donde se puede
+// 2. Botón de instalar. Si el navegador ofrece instalar, abre su aviso; si no, muestra los pasos.
 let pedido = null;
-addEventListener('beforeinstallprompt', e => { e.preventDefault(); pedido = e; ver('instalar').hidden = false; });
-addEventListener('appinstalled', () => { pedido = null; ver('instalar').hidden = true; });
+if (instalada) ver('instalar').hidden = true;
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); pedido = e; });
+addEventListener('appinstalled', () => { pedido = null; ver('ayuda').close(); ver('instalar').hidden = true; });
 const esApple = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-if (esApple && !instalada) ver('instalar').hidden = false;
+const PASOS_INSTALAR = {
+  android: ['Celular Android', ['Abrí esta página en Chrome.', 'Tocá los tres puntos ⋮ de arriba a la derecha.', 'Elegí "Instalar app" o "Agregar a la pantalla principal".']],
+  apple: ['iPhone o iPad', ['Abrí esta página en Safari.', 'Tocá el botón Compartir (el cuadrado con la flecha hacia arriba).', 'Elegí "Agregar a inicio".']],
+  compu: ['Computadora', ['Abrí esta página en Edge o Chrome.', 'En la barra de la dirección, a la derecha, hacé clic en el ícono de instalar, al lado de la estrella.', 'Confirmá con "Instalar".']]
+};
+const mio = esApple ? 'apple' : /Android/.test(navigator.userAgent) ? 'android' : 'compu';
+ver('pasos').innerHTML = [mio, ...Object.keys(PASOS_INSTALAR).filter(k => k !== mio)].map(k =>
+  `<h3>${PASOS_INSTALAR[k][0]}</h3><ol>${PASOS_INSTALAR[k][1].map(x => `<li>${x}</li>`).join('')}</ol>`).join('') +
+  '<p>Si abriste el enlace desde WhatsApp, Instagram o Facebook, copialo y pegalo en Chrome o Safari.</p><button class="otro" id="copiar">Copiar enlace</button>' +
+  '<p>Si ya la instalaste, buscá el ícono "Rosario" entre tus aplicaciones.</p>';
+ver('copiar').onclick = async () => {
+  try { await navigator.clipboard.writeText(location.origin + location.pathname); ver('copiar').textContent = 'Enlace copiado'; }
+  catch { ver('copiar').textContent = 'No se pudo: copialo de la barra de arriba'; }
+};
 ver('instalar').onclick = async () => {
   if (!pedido) return ver('ayuda').showModal();
-  const p = pedido; pedido = null; ver('instalar').hidden = true;
+  const p = pedido; pedido = null;
   await p.prompt();
 };
 ver('cerrarAyuda').onclick = () => ver('ayuda').close();
