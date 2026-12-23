@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.3.0] - 2026-12-23
+### Added
+- Proyecto Leona Café (web 3D para una cafetería) con demo en vivo en `demos/leona-cafe/`
+
 ## [1.2.0] - 2026-12-22
 ### Added
 - Proyecto Pupitos Petshop · Inicio 3D (three.js) con demo en vivo
