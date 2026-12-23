@@ -56,5 +56,11 @@
 </main>
 <footer><p>Leona Café, Entre Ríos 2411, Mar del Plata</p><p>Diseño y desarrollo: <a href="https://github.com/estela-oviedo-data" target="_blank" rel="noopener">Estela Oviedo Cortez</a></p></footer>
 <dialog id="visor" aria-label="Foto ampliada"><img id="visor-foto" alt=""><p id="visor-texto"></p><div class="acciones"><button id="otra" class="boton" type="button">Siguiente</button><button id="cerrar" class="boton claro" type="button">Cerrar</button></div></dialog>
+<script>
+if (new URLSearchParams(location.search).get("ver") === "demo") {
+  const quitar = () => document.querySelectorAll('a[href*="github.com"]').forEach((a) => a.remove());
+  quitar(); new MutationObserver(quitar).observe(document.body, { childList: true, subtree: true });
+}
+</script>
 </body>
 </html>

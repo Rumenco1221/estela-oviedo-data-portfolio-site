@@ -104,5 +104,11 @@
 </main>
 
 <footer><p class="marca">Nexus Digital</p><p>Agencia ficticia. Proyecto de portafolio de Estela Oviedo Cortez, hecho con Three.js y Vite.</p></footer>
+<script>
+if (new URLSearchParams(location.search).get("ver") === "demo") {
+  const quitar = () => document.querySelectorAll('a[href*="github.com"]').forEach((a) => a.remove());
+  quitar(); new MutationObserver(quitar).observe(document.body, { childList: true, subtree: true });
+}
+</script>
 </body>
 </html>

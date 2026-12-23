@@ -1,5 +1,9 @@
 # Changelog
 
+## [3.1.0] - 2026-12-23
+### Added
+- Enlace para redes en `demo/`: el mismo portafolio, solo con las demos
+
 ## [3.0.0] - 2026-12-23
 ### Added
 - Apertura "Hola, soy Estela" con partículas (`assets/hola.js`): universo, portal, explosión y nombre en neón que responde al mouse

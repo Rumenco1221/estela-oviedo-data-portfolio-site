@@ -1,6 +1,11 @@
 // Portafolio dinámico: los proyectos viven en projects.json → agregar un proyecto = agregar un objeto.
 const GITHUB_USER = "estela-oviedo-data"; // ← cambiá por tu usuario de GitHub
 
+// Enlace para redes (…/demo/): mismo portafolio, sin botones que lleven al código
+const SOLO_DEMO = new URLSearchParams(location.search).get("ver") === "demo";
+if (SOLO_DEMO) document.querySelectorAll('a[href*="github.com"]').forEach((a) => a.remove());
+const enlaceDemo = (url) => (SOLO_DEMO && url.includes("/estela-oviedo-data-portfolio-site/demos/") ? url + "?ver=demo" : url);
+
 const grid = document.getElementById("grid");
 const filters = document.getElementById("filters");
 const stats = document.getElementById("stats");
@@ -13,10 +18,12 @@ let todos = [];
 function card(p) {
   // Si el proyecto tiene una demo publicada, se muestra un segundo enlace
   const demo = p.demo
-    ? `<a class="repo" href="${escapeHtml(p.demo)}" target="_blank" rel="noopener">Ver demo →</a>`
+    ? `<a class="repo" href="${escapeHtml(enlaceDemo(p.demo))}" target="_blank" rel="noopener">Ver demo →</a>`
     : "";
   // Repositorios privados: en lugar del enlace (daría 404) se muestra una nota
-  const codigo = p.private
+  const codigo = SOLO_DEMO
+    ? ""
+    : p.private
     ? `<span class="private">Código privado · disponible bajo solicitud</span>`
     : `<a class="repo" href="${p.code ? escapeHtml(p.code) : `https://github.com/${GITHUB_USER}/${encodeURIComponent(p.repo)}`}" target="_blank" rel="noopener">Ver código →</a>`;
   const imagen = p.image
