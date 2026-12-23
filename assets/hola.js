@@ -259,6 +259,7 @@ onda.scale.setScalar(15); escena.add(onda);
 /* ——— Cámara, tamaño y puntero ——— */
 const comp = new EffectComposer(render), brillo = new UnrealBloomPass(new THREE.Vector2(4, 4), 0.5, 0.55, 0.2);
 comp.addPass(new RenderPass(escena, camara)); comp.addPass(brillo); comp.addPass(new OutputPass());
+let bajas = 0;                                     // si el equipo no llega, baja la resolución hasta dos veces
 let W = 1, H = 1, densidad = Math.min(devicePixelRatio, chico ? 2 : 1.5), lejos = 14, girada = null;
 function medir() {
   W = lienzo.clientWidth; H = lienzo.clientHeight;
@@ -316,7 +317,7 @@ function vivir(ms) {
   requestAnimationFrame(vivir);
   const dt = Math.min(0.05, (ms - previo) / 1000 || 0.016); previo = ms;
   if (holaApi.parar || seccion.getBoundingClientRect().bottom < 0) return;
-  if (++n > 60) { lento += (dt * 1000 - lento) * 0.04; if (lento > 36 && densidad > 0.7 && n % 45 === 0) { densidad *= 0.82; medir(); } }
+  if (++n > 60) { lento += (dt * 1000 - lento) * 0.04; if (lento > 25 && bajas < 2 && n % 45 === 0) { bajas++; densidad *= 0.84; medir(); } }
   mover(dt); dibujar();
 }
 otra.onclick = () => { elegir((modo % 4) + 1); n = 0; };            // 4 → 1 → 2 → 3 → 4

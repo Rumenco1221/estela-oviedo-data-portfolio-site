@@ -227,6 +227,7 @@ comp.addPass(new RenderPass(escena, camara)); comp.addPass(brillo); comp.addPass
 
 /* ——— Encuadre: el hueco de la sección actual manda ——— */
 const hola = document.getElementById("hola"), huecos = [...document.querySelectorAll("section[data-escena]")].map((s) => ({ s, h: s.querySelector(".hueco"), f: s.dataset.escena }));
+let bajas = 0;                                     // si el equipo no llega, baja la resolución hasta dos veces
 let W = 1, H = 1, densidad = Math.min(devicePixelRatio, 1.5), seccion = null;
 const vista = { x: null, y: 0, d: 30, giro: 0, alza: 0.3, medio: 3 };
 function medir() {
@@ -350,7 +351,7 @@ function vivir(ms) {
   document.body.classList.toggle("en-hola", tapa > 60);
   if (tapa >= H * 1.02) return;
   if (!listo && tapa < H * 0.6) { listo = true; elegir(); cambiar(seccion.f); }
-  if (++n > 90) { lento += (dt * 1000 - lento) * 0.03; if (lento > 36 && densidad > 0.7 && n % 60 === 0) { densidad *= 0.84; medir(); } }
+  if (++n > 90) { lento += (dt * 1000 - lento) * 0.03; if (lento > 25 && bajas < 2 && n % 60 === 0) { bajas++; densidad *= 0.84; medir(); } }
   mover(dt, ms / 1000); dibujar();
 }
 const escenaApi = (window.escenaApi = { parar: false, cambiar, info: () => ({ densidad, lento, forma }), avanzar(s = 3, t0 = 5) { if (!listo) { listo = true; elegir(); cambiar(seccion.f); } for (let i = 0; i < s * 20; i++) mover(0.05, t0 + i * 0.05); dibujar(); } });
