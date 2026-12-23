@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.5.1] - 2026-12-23
+### Changed
+- Rosario de Luz: botón de instalar siempre visible y pasos para cada dispositivo
+
 ## [1.5.0] - 2026-12-23
 ### Added
 - Proyecto Rosario de Luz (app 3D instalable) con demo y código en `demos/rosario-de-luz/`
